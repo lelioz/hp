@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="腦迴迷走的原創作品《殞星之下》《梗與白枳》：角色介紹、人際關係圖和相關創作。">
+<title>原創作品｜腦迴迷走</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="../assets/archive.css">
+<style>
+.ihead{padding:18px 2px 2px}
+.ihead h1{margin:4px 0 0;font:900 30px/1.25 "Noto Serif TC",serif}
+.search{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:16px;margin-top:14px}
+.wtabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:22px}
+.wtab{min-height:42px;padding:0 16px;border:0;border-radius:10px 12px 0 0;background:var(--folder2);color:var(--mute);font:500 12px "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.08em;cursor:pointer}
+.wtab[aria-pressed=true]{background:var(--folder);color:var(--ink)}
+.wtab[aria-pressed=true]::before{content:"● ";color:var(--acc)}
+.drawer{position:relative;margin-top:40px;background:var(--folder);border-radius:0 14px 14px 14px;padding:16px 14px 18px}
+.drawer+.drawer{margin-top:44px}
+.dtab{position:absolute;left:0;top:-28px;width:84px;height:30px;background:var(--folder);border-radius:10px 14px 0 0}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 4px}
+.dh h2{margin:0;font:700 20px "Noto Serif TC",serif}
+.wdesc{margin:0 2px 12px;font-size:13px;color:var(--mute);line-height:1.6}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+@media(min-width:760px){.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cf{display:block;padding:10px 10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:3px;box-shadow:0 10px 20px -14px var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s}
+.cf:hover{transform:translateY(-2px) rotate(-.4deg)}
+.cf .photo{aspect-ratio:3/4;margin:6px 4px 12px;transform:rotate(-1.5deg)}
+.cf:nth-child(even) .photo{transform:rotate(1.4deg)}
+.cf h3{margin:4px 0 0;font:900 19px/1.3 "Noto Serif TC",serif}
+.cf p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.admrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.ctags{margin-top:4px;gap:4px}
+.ctags .stamp{font-size:11px;padding:0 6px}
+.tagbox{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:48px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--field)}
+.tagbox:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.tg{display:inline-flex;align-items:center;gap:2px;padding:0 2px 0 10px;border:1px solid var(--gray);border-radius:999px;font-size:14px;background:var(--paper)}
+.tg button{width:30px;height:30px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:13px}
+.tagin{flex:1;min-width:8em;min-height:36px;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
+.sugl{font-size:12px;color:var(--mute);align-self:center}
+.picks{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.picks>span{font-size:12px;color:var(--mute)}
+.pick{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px 0 4px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13px;cursor:pointer}
+.pick i{width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--stage);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--mute)}
+.pick i img{width:100%;height:100%;object-fit:cover}
+.pick[aria-pressed=true]{border-color:var(--acc);background:var(--acc-soft);font-weight:700}
+.drag{flex:none;width:36px;min-height:44px;border:0;border-radius:6px;background:transparent;color:var(--gray);font-size:20px;line-height:1;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.drag:hover,.drag:focus-visible{background:var(--folder);color:var(--ink)}
+.dragging{position:relative;z-index:3;outline:2px solid var(--acc);outline-offset:2px;box-shadow:0 14px 30px -10px rgba(0,0,0,.35);opacity:.96}
+body.sorting,body.sorting *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.blocks{display:grid;gap:14px}
+.blocks>.sheet+.sheet{margin-top:0}
+.isdraft{outline:1.5px dashed var(--gray);outline-offset:-1px;background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(128,120,100,.08) 10px 20px)}
+.drb{display:inline-block;padding:0 7px;border:1px dashed var(--mute);border-radius:3px;color:var(--mute);font:500 11px/1.8 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.06em}
+.drbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;padding:10px 12px;border-radius:6px;background-color:var(--paper)}
+.stx{flex:1;font-size:14px;color:var(--mute);min-width:12em}
+.strow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:6px;background-color:var(--bg)}
+.bpub{border:0;background:var(--acc);color:var(--acc-ink)}
+.bsave.sec{background:var(--folder);color:var(--ink);border:1px solid var(--line)}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 24px 0 0;margin:0 0 0 -4px;padding-left:4px;font-size:14px!important;text-decoration:none}
+.back:hover{color:var(--ink)}
+.ctabs{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.ctab{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:10px 12px 0 0;background:var(--folder2);color:var(--mute);font-size:14px;text-decoration:none;white-space:nowrap}
+.ctab.on{background:var(--folder);color:var(--ink);font-weight:700}
+.ctab.on::before{content:"●";color:var(--acc);font-size:10px;margin-right:6px}
+.dossier{position:relative;margin-top:36px;background:var(--folder);border-radius:0 14px 14px 14px;padding:14px}
+.dossier>.dtab{position:absolute;left:0;top:-28px;width:84px;height:30px;background:var(--folder);border-radius:10px 14px 0 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;grid-template-areas:"hero" "vw" "txt"}
+.cols>.sheet{margin-top:0}
+.cols>.hcard{grid-area:hero}.cols>.vw,.cols>.vcolw{grid-area:vw}.cols>.txt{grid-area:txt}
+@media(min-width:820px){.cols{grid-template-columns:minmax(0,11fr) minmax(0,10fr);grid-template-areas:"hero vw" "txt vw";grid-template-rows:auto 1fr;align-items:start}.cols>.vw,.cols>.vcolw{position:sticky;top:12px}}
+.hcard{position:relative}.hcard .afflogo{position:absolute;right:14px;bottom:14px;width:56px;height:56px;object-fit:contain;pointer-events:none}
+.hcard:has(.afflogo){padding-bottom:78px}
+.hero{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}
+.hero .photo{width:104px;height:130px}
+.hero h2{margin:2px 0 6px;font:900 clamp(28px,8vw,38px)/1.15 "Noto Serif TC",serif}
+.intro{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;white-space:pre-line}
+.txt{display:grid;gap:12px}
+.txt .sheet+.sheet{margin-top:0}
+.bh{display:flex;align-items:baseline;gap:10px;padding-bottom:6px;margin-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.bh h3{margin:0;font:700 19px "Noto Serif TC",serif}
+.sheet ul{margin:0;padding:0 0 0 1.2em}
+.sheet li{margin:5px 0;font-size:15px}
+.sheet li::marker{color:var(--acc)}
+.para{margin:0;font-size:15px;white-space:pre-line}
+.r{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.r:last-child{border-bottom:0}
+.r .k{font-size:13px;color:var(--mute);padding-top:2px}
+.r .v{font-size:15px;white-space:pre-line}
+.rel{padding:10px 0;border-bottom:1px dashed var(--line)}
+.rel:last-child{border-bottom:0}
+.rel b{font:700 17px "Noto Serif TC",serif}
+.rel b a{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.rel .stamp{margin-left:8px;vertical-align:2px}
+.rel p{margin:4px 0 0;font-size:15px;white-space:pre-line}
+.upd{text-align:right}
+.vw{padding:10px}
+.stage{position:relative;height:min(64vh,460px);border:1px solid var(--line);background:var(--stage);
+  background-image:linear-gradient(rgba(0,0,0,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.035) 1px,transparent 1px);background-size:24px 24px;
+  overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+@media(min-width:820px){.stage{height:min(calc(100vh - 250px),640px)}}
+.stage.nozoom{cursor:default}.stage.zoomed{cursor:grab}.stage.grabbing{cursor:grabbing}
+.stage img{position:absolute;max-width:none;max-height:none;display:block;-webkit-user-drag:none;pointer-events:none;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.stage img.anim{transition:width .18s ease-out,height .18s ease-out,left .18s ease-out,top .18s ease-out}
+.zl{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:3px;background:var(--acc);color:var(--acc-ink);font:500 11px "Noto Sans TC","PingFang TC",sans-serif;opacity:0;transition:opacity .2s}
+.stage.zoomed .zl{opacity:1}
+.vbar{display:flex;align-items:center;gap:6px;margin-top:10px}
+.vcap{flex:1;font-size:14px;line-height:1.45}
+.vcap .lab{display:block}
+.vbar .ib{font-size:18px}
+.vbar .ib.t{font-size:13px}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.who:empty{display:none}
+.wc{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px 0 4px;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);font-size:14px;font-weight:700;text-decoration:none}
+.wc i{width:28px;height:28px;border-radius:50%;background:var(--stage);overflow:hidden;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--mute)}
+.wc i img{width:100%;height:100%;object-fit:cover}
+.wc em{font-style:normal;color:var(--acc)}
+.wc.no{border:1px dashed var(--gray);color:var(--mute);font-weight:400;padding-left:12px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:10px}
+.thumbs button{padding:0;border:2px solid transparent;background:var(--stage);overflow:hidden;aspect-ratio:1;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+.maplink{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px;white-space:nowrap}
+.dh{align-items:center}
+.stamp.aff{border-left:4px solid var(--oc);color:var(--ink)}
+.relmap{position:relative;margin:14px calc(50% - 50vw) 0;padding:12px;border-radius:0;overflow:hidden;
+  background:linear-gradient(160deg,#E4E2DC,#D3D1CB);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.relmap.org{background:linear-gradient(160deg,#E6E4DE,#D6D4CE);box-shadow:inset 0 0 0 2px var(--oc)}
+.mapin{position:relative;margin:0 auto}
+.relmap.org{box-shadow:inset 0 3px 0 var(--oc),inset 0 -3px 0 var(--oc)}
+.mapin svg{position:absolute;left:0;top:0;overflow:visible}
+.orgnode{position:absolute;display:block;text-decoration:none;color:inherit}
+.orgnode:hover .plate,.orgnode:focus-visible .plate{background:var(--oc)}
+.ologo{position:absolute;display:grid;place-items:center;opacity:.9}
+.oav{position:absolute;border-radius:50%;overflow:hidden;background:#fff;box-shadow:0 0 0 3px #fff,0 6px 14px -6px rgba(0,0,0,.45);display:grid;place-items:center}
+.oav img{width:100%;height:100%;object-fit:cover;object-position:top}
+.oav b{font:900 calc(var(--r,40px)*.4) "Noto Serif TC",serif;color:var(--gray)}
+.plate .pl{width:22px;height:22px;object-fit:contain}
+.orgh{position:absolute;display:flex;align-items:center;gap:8px;z-index:1}
+.orgh img,.orgh .ol{width:44px;height:44px;object-fit:contain;display:grid;place-items:center;font:900 22px "Noto Serif TC",serif;color:var(--oc)}
+.sname{position:absolute;left:0;right:0;text-align:center;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ologo img{width:100%;height:100%;object-fit:contain}
+.ologo b{font:900 30px "Noto Serif TC",serif;color:inherit;opacity:.75}
+.orgnode .ologo b{font-size:calc(var(--r,40px)*.7)}
+.orgnode .plate b{font-size:max(15px,calc(var(--r,40px)*.24))}
+.orgnode .plate{padding:calc(var(--r,40px)*.06 + 2px) calc(var(--r,40px)*.15 + 4px)}
+.plate{position:absolute;display:inline-flex;align-items:center;gap:6px;max-width:220px;padding:3px 10px 4px;background:#2B2A27;color:#fff;border-bottom:3px solid var(--oc);box-shadow:0 4px 10px -4px rgba(0,0,0,.4);white-space:nowrap;transition:background .15s}
+.plate b{font:900 15px/1.3 "Noto Serif TC",serif;overflow:hidden;text-overflow:ellipsis}
+.plate.unitp b{font-size:max(13px,calc(var(--r,50px)*.2))}
+.plate.ctr{transform:translateX(-50%)}
+.plate .ul{width:20px;height:20px;object-fit:contain;filter:brightness(0) invert(1)}
+.plate.lg{position:static;padding:6px 14px 7px}
+.plate.lg b{font-size:22px}
+.orghead{display:flex;align-items:center;gap:12px;margin-top:16px}
+.ologo.big{position:static;width:58px;height:58px;color:var(--oc)}
+.ologo.big b{font-size:40px}
+.ccard{position:absolute;padding:3px 3px 0;border:0;background:#fff;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);cursor:pointer;display:flex;flex-direction:column;align-items:stretch}
+.ccard img,.ccard .ph2{display:block;width:100%;aspect-ratio:1.1;object-fit:cover;object-position:top;background:var(--stage)}
+.ccard .ph2{display:grid;place-items:center;font:900 22px "Noto Serif TC",serif;color:var(--gray)}
+.ccard b{display:block;font-size:max(11px,min(14px,calc(var(--r,50px)*.22)));line-height:1.7;text-align:center;color:#2B2A27;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ccard:hover,.ccard:focus-visible{outline:2px solid var(--acc);outline-offset:1px;z-index:2}
+.rlabel{position:absolute;transform:translate(-50%,-50%);padding:3px 8px;border:1.4px solid #2B2A27;background:#FBFAF6;color:#2B2A27;font-size:12px;font-weight:700;border-radius:4px;line-height:1.4;cursor:pointer;z-index:1;white-space:nowrap}
+.rlabel:hover,.rlabel:focus-visible{color:var(--acc-dark);border-color:var(--acc)}
+.rlabel .rh{position:absolute;left:50%;top:0;transform:translate(-50%,-62%);width:20px;height:20px;display:block;pointer-events:none}
+.rlabel .rh svg{width:20px;height:20px;display:block}
+.rlabel.solo{padding:3px 5px}.rlabel.solo .rh{position:static;transform:none}
+.hrt{color:var(--warn);font-size:1.05em;line-height:1}
+.hrt+*{margin-left:2px}
+.stamp .hrt,.rlabel .hrt,.extr em .hrt,.sn em .hrt{margin-right:3px}
+.lovebtn{flex:none;font-size:14px}
+.lovebtn[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn);font-weight:700}
+.relh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.relh h1{font-size:30px}
+.rsub{font:700 18px "Noto Serif TC",serif;color:var(--mute)}
+.hint2{margin:8px 2px 0;font-size:12px;color:var(--mute)}
+.sec2{margin-top:24px}
+.h2s{margin:0 2px 8px;font:700 18px "Noto Serif TC",serif}
+.glist{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:700px){.glist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gcard p{margin:4px 0 0;font-size:14px;color:var(--mute);white-space:pre-line}
+.gname{font:700 16px "Noto Serif TC",serif}
+.gmem{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gmem a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:14px}
+.gmem small{display:block;font-size:11px;color:var(--mute);border-left:3px solid var(--oc);padding-left:4px;line-height:1.3}
+.mav{flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;background:var(--stage);display:inline-grid;place-items:center;font-style:normal;font-size:13px;color:var(--mute);box-shadow:0 0 0 1px var(--line)}
+.mav img{width:100%;height:100%;object-fit:cover;object-position:top}
+.extl{display:grid;gap:8px}
+.extr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto minmax(0,1fr);align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);text-align:left;cursor:pointer;color:var(--ink)}
+.extr b{font-size:14px}.extr small{display:block;font-size:11px;color:var(--mute);border-left:3px solid var(--oc);padding-left:4px}
+.extr em{font-style:normal;font-size:12px;padding:1px 8px;background:#2B2A27;color:#fff;border-radius:2px;white-space:nowrap}
+.rel2{padding:12px 0;border-bottom:1px dashed var(--line)}
+.rel2:last-child{border-bottom:0}
+.who2{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin-right:8px}
+.who2 b{font:700 17px "Noto Serif TC",serif}
+.q{margin:8px 0 0;padding:6px 10px;border-left:3px solid var(--acc);background:var(--bg);font-size:15px;white-space:pre-line}
+.q.them{border-left-color:var(--gray)}
+.q span{display:block;font-size:12px;color:var(--mute)}
+.about{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mute);margin-bottom:6px}
+.about a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.about b{font:700 16px "Noto Serif TC",serif}
+.say{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;align-items:start;margin-top:12px}
+.say.r{grid-template-columns:minmax(0,1fr) 48px}
+.say.r .sav{order:2}.say.r .sb{order:1}
+.sav{width:48px;height:48px;border-radius:50%;overflow:hidden;background:var(--stage);display:grid;place-items:center;color:var(--mute);text-decoration:none;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--line)}
+.sav img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sb{position:relative;min-width:0;padding:8px 14px 11px;background:#fff;border:1.5px solid #CFCAC0;border-radius:4px 16px 16px 16px;box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
+.sb::before,.sb::after{content:"";position:absolute;top:12px;border-style:solid}
+.sb::before{left:-13px;border-width:8px 13px 8px 0;border-color:transparent #CFCAC0 transparent transparent}
+.sb::after{left:-10px;top:13.5px;border-width:6.5px 11px 6.5px 0;border-color:transparent #fff transparent transparent}
+.say.r .sb{background:var(--acc-soft);border-color:var(--acc-line);border-radius:16px 4px 16px 16px}
+.say.r .sb::before{left:auto;right:-13px;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--acc-line)}
+.say.r .sb::after{left:auto;right:-10px;border-width:6.5px 0 6.5px 11px;border-color:transparent transparent transparent var(--acc-soft)}
+.sn{display:flex;align-items:baseline;gap:8px;font-size:13px;font-weight:700;color:var(--ink)}
+.say.r .sn{justify-content:flex-end}
+.sn em{font-style:normal;font-weight:400;font-size:11px;color:var(--mute)}
+.sb p{margin:2px 0 0;font-size:15px;line-height:1.75;white-space:pre-line}
+.psub{margin-top:14px;padding-top:4px;border-top:1px solid var(--line)}
+.rpanel{position:fixed;inset:0;z-index:25;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,28,24,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.rpanel.on{opacity:1;pointer-events:auto}
+.rpbox{position:relative;width:100%;max-width:560px;max-height:78vh;overflow:auto;background:var(--paper);border-radius:14px 14px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+#rpx{position:absolute;top:10px;right:10px}
+.rph{display:flex;gap:14px;align-items:center;padding-right:44px;margin-bottom:8px}
+.rph .photo{width:76px;height:94px;flex:none}
+.rph>div{flex:1;min-width:0}.rph .afflogo{flex:none;width:48px;height:48px;object-fit:contain;align-self:flex-end}
+.rph .maplink{display:inline-block;margin:8px 0 0;font-size:14px}
+.rph h3{margin:0 0 6px;font:900 22px "Noto Serif TC",serif}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;margin-top:8px}
+.pairh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-right:44px;margin-bottom:6px}
+.pairh a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700}
+.affrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:6px 8px;border-left:4px solid var(--oc);background:var(--bg);border-radius:0 6px 6px 0}
+.pick.org{font-weight:700}
+.pick.blocked{background:var(--folder);color:var(--gray);border-style:dashed;cursor:not-allowed;opacity:.7}
+.pick.blocked i{filter:grayscale(1);opacity:.6}
+.pick.unit{font-size:12px;min-height:34px;padding:0 10px}
+.pick.org i{width:24px;height:24px;border-radius:0;background:none;box-shadow:none}
+.pick.org i img{object-fit:contain}
+.affc{padding:10px 0;border-bottom:1px dashed var(--line)}
+.affc:last-child{border-bottom:0}
+.affn{display:flex;align-items:center;gap:8px}
+.pal{display:flex;flex-wrap:wrap;gap:8px}
+.pal button{width:36px;height:36px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.hics{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hic{display:flex;flex-direction:column;align-items:center;gap:6px}
+.hicv{display:grid;place-items:center;width:64px;height:64px;border:1px solid var(--line);border-radius:6px;background:#E2DFD6;color:#76736B}
+.hicv i{display:block;width:44px;height:44px;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;transform:rotate(-5deg)}
+.hicv em{font-style:normal;font-size:12px}
+.hset{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-start;margin-top:6px}
+.hcrops{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-end;flex:1 1 300px;min-width:0}
+.hc{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.hc span{display:block;overflow:hidden;background:#000;border:1px solid var(--line)}
+.hc img{display:block;width:100%;height:100%;object-fit:cover}
+.hcw{flex:0 1 380px}.hcw span{width:100%;aspect-ratio:1005/448;border-radius:44px}
+.hcn span{height:170px;width:78px;border-radius:44px}
+.hc figcaption{font-size:13px;color:var(--mute);line-height:1.4}.hc figcaption b{color:var(--ink)}
+.hcrops .note{flex-basis:100%;margin:0}
+.hprev{position:relative;display:inline-block;max-width:100%;cursor:crosshair;line-height:0}
+.hprev img{max-width:100%;max-height:260px;border-radius:4px;border:1px solid var(--line)}
+.hprev i{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px var(--acc),0 2px 6px rgba(0,0,0,.4);pointer-events:none}
+.lgv{display:grid;place-items:center;width:64px;height:64px;border:1px dashed var(--line);font-size:12px;color:var(--mute);background:var(--paper)}
+.lgv img{width:100%;height:100%;object-fit:contain}
+.lgv.sm{width:40px;height:40px}
+.unitrow{grid-template-columns:auto minmax(0,1fr) auto;padding:6px 0;background:transparent}
+.rich .para+.para,.rich .rz+.para,.rich .para+.rz{margin-top:12px}
+.rz{margin:12px 0 0}
+.rzs{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--stage);touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.rzs.zoomed{cursor:grab}
+.rzs img{display:block;width:100%;height:auto;transform-origin:center center;-webkit-user-drag:none;pointer-events:none}
+.rzs img[style]{position:absolute;max-width:none}
+.rzs img.anim{transition:width .18s ease-out,height .18s ease-out,left .18s ease-out,top .18s ease-out}
+.rzb{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.rzb button{width:40px;height:40px;border:0;border-radius:50%;background:rgba(43,42,39,.72);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.rz figcaption{margin-top:6px;font-size:13px;color:var(--mute)}
+
+.pprev{margin-bottom:12px}
+.pstage{display:flex;align-items:center;justify-content:center;height:260px;background:var(--stage);border:1px solid var(--line);margin-bottom:10px}
+.pstage img{max-width:100%;max-height:100%;display:block;box-shadow:0 6px 18px -8px rgba(0,0,0,.25)}
+.pnot{margin:0 0 8px;font-size:13px;color:var(--mute)}
+.pprev>.tools{margin-top:12px}
+.pprev .picks{max-height:200px;overflow-y:auto}
+.pgrid{margin-top:0}
+.pgrid .pt{position:relative;aspect-ratio:1;border:2px solid transparent;background:var(--stage);overflow:hidden;cursor:pointer;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pgrid .pt[aria-current=true]{border-color:var(--acc)}
+.pgrid .pt img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;pointer-events:none}
+.pgrid .pt.dragging{opacity:.55;outline:2px dashed var(--ink);outline-offset:1px;cursor:grabbing}
+.wcg button{display:block;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.wcg button small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--mute)}
+@media(min-width:820px){.pstage{height:340px}}
+.cgal{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.cgal>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;align-content:center;cursor:pointer;font-size:14px}
+.cgal .sx{font-size:12px;color:var(--mute)}
+.wcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:min(60vh,520px);overflow-y:auto;padding:4px 2px}
+.wcg figure{margin:0}
+.wcg img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:top;border:1px solid var(--line);background:var(--stage)}
+.wcg figcaption{margin-top:3px;font-size:12px;line-height:1.4;font-weight:700}
+.wcg small{display:block;font-weight:400;color:var(--mute)}
+.rimg{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;align-items:center}
+.rimg img{width:88px;height:66px;object-fit:cover;border:1px solid var(--line);background:var(--stage)}
+.av{flex:none;width:72px;height:72px;border:1px solid var(--line);background:var(--stage);overflow:hidden;display:grid;place-items:center;font:900 28px "Noto Serif TC",serif;color:var(--gray)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.edtitle{font:900 24px "Noto Serif TC",serif}
+.ed .ty{font-size:11px}
+.li2{display:grid;grid-template-columns:36px minmax(0,1fr);grid-auto-rows:auto;gap:2px 4px;align-items:start;margin-top:6px;background:var(--paper)}
+.li2>.drag{grid-column:1;grid-row:1}.li2>:not(.drag):not(.del){grid-column:2;grid-row:1/span 2}.li2>.ta{min-height:82px}.li2>.del{grid-column:1;grid-row:2;width:36px;min-width:36px;min-height:36px;height:36px;padding:0;font-size:13px}
+.ed .li2 .ta,.ed .rpart .ta{padding:8px 6px}
+.li2 .dot{color:var(--acc);font-weight:700;padding-top:10px}
+.row2{display:grid;grid-template-columns:36px 5.6em minmax(0,1fr);gap:2px 6px;align-items:start;margin-top:6px;background:var(--paper)}
+.row2>.drag{grid-column:1;grid-row:1}.row2>.del{grid-column:1;grid-row:2;width:36px;min-width:36px;min-height:36px;height:36px;padding:0;font-size:13px}.row2>.in,.row2>.ta{grid-row:1/span 2;min-height:82px}
+.ed .row2 .in,.ed .row2 .ta{padding:8px 6px}.row2>.in{align-self:stretch}
+.pp .row2{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);margin-top:0;align-items:end;background:transparent}
+.pp .row2 .f{margin-top:0}
+.gi{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px}
+.gi>img{width:76px;height:76px;object-fit:cover;object-position:top;background:var(--stage)}
+.gi .tools{grid-column:1/-1}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mini button{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13px;cursor:pointer}
+.mini button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.avrow{display:flex;gap:12px;align-items:center}
+.picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media(min-width:620px){.picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.picker button{min-height:60px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);text-align:left;cursor:pointer;line-height:1.35}
+.picker button b{display:block;font-size:15px}
+.picker button small{font-size:12px;color:var(--mute)}
+.fdl{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:2px 4px;scrollbar-width:thin}
+details.it.fd{padding:0}details.it.fd+details.it.fd{margin-top:8px}
+details.fd>summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:4px 10px;cursor:pointer;list-style:none;font-size:14px}
+details.fd>summary::-webkit-details-marker{display:none}
+details.fd>summary .drag{flex:none}
+details.fd>summary .sx{flex:1;min-width:0;display:flex;align-items:center;gap:6px;flex-wrap:wrap;overflow:hidden}
+details.fd>summary .sx small{color:var(--mute);font-size:12px}
+details.fd>summary .si{width:28px;height:28px;object-fit:contain;flex:none}
+details.fd>summary .sdot{width:14px;height:14px;border-radius:50%;flex:none}
+details.fd>summary .chev{flex:none;font-style:normal;color:var(--gray);font-size:20px;transition:transform .15s}
+details.fd[open]>summary .chev{transform:rotate(90deg)}
+details.fd[open]>summary{border-bottom:1px solid var(--line)}
+.fdb{padding:10px 12px 12px}
+.sm2{display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}.sm2 .mav{width:24px;height:24px;flex:none}.sm2.none{color:var(--gray)}
+.rsum .rlab{padding:0 4px}.gav{display:inline-flex}.gav .mav{width:24px;height:24px;margin-right:-6px;border:2px solid var(--paper)}
+.chooser{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,28,24,.5);padding:16px}
+.chooser .box{width:100%;max-width:420px;max-height:80vh;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.chooser h3{margin:0 0 10px;font:700 17px "Noto Serif TC",serif}
+.chooser .clist{overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.chooser .clist button{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);text-align:left;cursor:pointer;font-size:15px}
+.chooser .clist button small{margin-left:auto;color:var(--mute);font-size:12px}
+.chooser .cx{margin-top:10px;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--folder);font-weight:700;cursor:pointer}
+.dlinks{margin-left:auto;display:flex;gap:14px}.dlinks .maplink{margin-left:0}
+.vcap .from{margin-left:6px;font-size:13px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px;white-space:nowrap}
+.galpage{max-width:760px;margin:16px auto 0}
+.gfil{padding:0 16px;margin-top:14px}
+.gfil>summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none}
+.gfil>summary::-webkit-details-marker{display:none}
+.gfil .gnow{flex:1;min-width:0;font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gfil>summary i{font-style:normal;color:var(--mute);transition:transform .2s}
+.gfil[open]>summary i{transform:rotate(180deg)}
+.gfil[open]{padding-bottom:14px}
+.gfil .gtabs{padding-top:4px;border-top:1px dashed var(--line);padding-top:10px}
+.gtabs,.gand{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gtabs .lab{margin-right:4px}
+.gand{margin-top:10px;font-size:13px;color:var(--mute)}
+.gseg{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13px;cursor:pointer}
+.gseg[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:700}
+.gfil .affrow,.gfil .picks{margin-top:10px}
+.gfil .picks{max-height:260px;overflow-y:auto}
+.galpage{display:flex;flex-direction:column}
+.galpage .gl{display:contents}
+#gfv{order:1}#gfbar{order:2}#gft{order:3}
+.gthumbs{padding:10px;margin-top:14px}.gthumbs .thumbs{margin-top:0}
+.gfil.sheet,.gthumbs.sheet,.galpage .vw.sheet{border:0;box-shadow:0 10px 24px -14px var(--shadow)}
+@media(min-width:820px){
+  .galpage{max-width:1240px;display:grid;grid-template-columns:minmax(300px,5fr) minmax(0,7fr);gap:20px;align-items:start}
+  .galpage .gl{display:block}
+  .gfil{margin:0 0 12px}
+  .gthumbs{margin-top:0}.gthumbs .thumbs{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+  #gfv{position:sticky;top:12px}
+  .galpage .stage{height:min(max(420px,calc(100vh - 400px)),780px)}
+}
+.vtx{display:block;white-space:pre-line}
+.vlink{display:inline-flex;align-items:center;gap:4px;min-height:36px;font-size:14px;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.serg+.serg{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.serg h3{margin:0 0 6px;font:700 15px "Noto Serif TC",serif}
+.gthumbs .serg .thumbs{margin-top:0}
+.serlist{display:grid;gap:8px}
+.seth{margin:18px 0 8px;padding-top:12px;border-top:1px dashed var(--line);font:700 16px "Noto Serif TC",serif}
+.pick.plain{padding:0 14px}
+.gfn{font:500 13px "Noto Sans TC","PingFang TC",sans-serif;color:var(--mute)}
+details.fd>summary .gth{width:44px;height:44px;object-fit:cover;border:1px solid var(--line)}
+
+.wfs{padding-top:8px;container-type:inline-size}
+.wf{position:relative;container-type:inline-size;margin-top:62px}
+.wf+.wf{margin-top:96px}
+.wfb{position:relative;padding:26px 18px 22px}
+.wfbg{position:absolute;inset:0;background:var(--folder);border-radius:0 18px 18px 18px;transform:rotate(-.5deg)}
+.wf:nth-child(even) .wfbg{transform:rotate(.5deg)}
+.wftab{position:absolute;left:0;top:-26px;width:104px;height:30px;background:var(--folder);border-radius:12px 14px 0 0}
+.wfdots{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.wfdots i{position:absolute;top:0;right:0;width:24%;height:100%;background:url(../img/dots-orange.png) 0 0/1198px 544px no-repeat}
+.wfdots i::after{content:"";position:absolute;left:0;right:0;top:544px;bottom:0;background:url(../img/dots-orange-tile.png) 0 0/1198px 15px repeat-y}
+.wftx{position:relative;z-index:2}
+.wftx h2{margin:0;font:900 40px/1.2 "Noto Serif TC",serif;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wftx p{margin:6px 0 0;height:calc(12.5px*1.7*2);font-size:12.5px;line-height:1.7;color:var(--mute);white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wflk{position:relative;z-index:2}
+.wflk a{display:table;margin-top:20px;color:var(--ink);text-decoration:none;white-space:nowrap;font:900 20px/1.3 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.02em;padding-bottom:1px;background:linear-gradient(var(--acc),var(--acc)) 0 100%/100% 4px no-repeat}
+.wflk a+a{margin-top:16px}
+.wflk a:hover{background-size:100% 7px}
+.wfic{position:relative;z-index:2;display:inline-flex;align-items:center;gap:14px;margin:22px 0 0 -28px;padding:10px 18px 10px 20px;background:var(--paper);border-left:14px solid var(--acc);box-shadow:0 14px 26px -16px var(--shadow);color:#76736B}
+.wfic span{display:block;width:26px;height:26px}
+.wfic svg,.wfic .oicm{display:block;width:100%;height:100%}
+.wfic .oicm{background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
+.wfv{position:relative;margin-top:22px}
+.wfph{position:relative;z-index:1;padding:2.6% 2.6% 5.4%;background:var(--paper);box-shadow:0 14px 26px -16px var(--shadow);transform:rotate(.4deg)}
+.wfph .im{display:block;aspect-ratio:665/440;overflow:hidden;background:#000}
+.wfph .im img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(10px)}
+.wfclip{position:absolute;right:2%;top:-24px;width:30px;height:62px;z-index:3;color:#2B2A27}
+.wfclip svg{width:100%;height:100%}
+.wfcs{position:relative;z-index:4;display:flex;justify-content:flex-end;gap:3%;margin:-22% 0 0;padding:0 1%}
+.wfcs .cf{width:46%;flex:none}
+.wfcs .cf .photo{transform:none}.wfcs .cf .photo::after{display:none}
+.wfcs .cf:nth-child(1){transform:rotate(-.6deg)}.wfcs .cf:nth-child(2){transform:rotate(.5deg)}
+.wfcs .cf:hover{transform:translateY(-3px)}
+@container (min-width:760px){
+  .wf{margin-top:56px}.wf+.wf{margin-top:calc(100cqw*175/1105)}
+  .wfb{--k:calc(100cqw/1105);height:calc(540*var(--k));padding:0}
+  .wfdots i{left:calc(712*var(--k));right:auto;width:calc(round(down,100% - 712*var(--k) - 14px,15px) + 14px);height:calc(round(down,100% - 6px,15px) + 6px)}
+  .wftx{position:absolute;left:calc(44*var(--k));top:calc(112*var(--k));width:calc(300*var(--k))}
+  .wftx h2{font-size:calc(64*var(--k))}
+  .wftx p{font-size:max(12px,calc(13*var(--k)))}
+  .wflk{position:absolute;left:calc(44*var(--k));top:calc(262*var(--k))}
+  .wflk a{position:absolute;left:0;top:0;margin:0;font-size:calc(24*var(--k))}.wflk a+a{top:calc(70*var(--k));margin:0}
+  .wfic{position:absolute;left:calc(-10*var(--k));top:calc(442*var(--k));height:calc(48*var(--k));margin:0;padding:0 calc(26*var(--k)) 0 calc(22*var(--k));gap:calc(14*var(--k));border-left-width:calc(17*var(--k))}
+  .wfic span{width:calc(27*var(--k));height:calc(27*var(--k))}
+  .wfv{position:static;margin:0}
+  .wfph{position:absolute;left:calc(370*var(--k));top:calc(13*var(--k));width:calc(705*var(--k));padding:calc(18*var(--k)) calc(18*var(--k)) calc(36*var(--k))}
+  .wfclip{left:calc(1037*var(--k));right:auto;top:calc(-20*var(--k));width:calc(40*var(--k));height:calc(66*var(--k))}
+  .wfcs{position:static;margin:0;padding:0;display:block}
+  .wfcs .cf{position:absolute;z-index:4;width:calc(208*var(--k))}
+  .wfcs .cf:nth-child(1){left:calc(677*var(--k));top:calc(241*var(--k))}
+  .wfcs .cf:nth-child(2){left:calc(897*var(--k));top:calc(244*var(--k));z-index:5}
+}
+
+.ghead{order:0}
+.ghead .ihead{padding:22px 0 8px;margin:0}
+.ghead .ihead h1{font-size:30px;line-height:1.25;margin:4px 0 0}
+.galpage .ghead .navrow{margin-top:0}
+.vw.lite .vcap{display:flex;align-items:center;gap:6px;min-width:0}
+.vw.lite .vcap .lab{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vw.lite .vtx{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vw.lite .vlink{flex:none;min-height:32px;min-width:32px;justify-content:center;text-decoration:none}
+.vw.lite .vlink svg{width:16px;height:16px}
+.vw.lite .vlink{flex-direction:column;gap:3px}
+.vw.lite .vlink::after{content:"";width:16px;height:2px;background:var(--acc)}
+.vw.lite .who{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+.vw.lite .who::-webkit-scrollbar{display:none}
+.vw.lite .who .wc{flex:none}
+@media(min-width:820px){
+    .wrap:has(.galpage){max-width:none;margin:0;padding-right:20px;padding-bottom:0}
+  .wrap .galpage{max-width:none;margin-left:0;margin-right:0;grid-template-columns:clamp(260px,36%,440px) minmax(0,1fr)}
+    .galpage{height:calc(100dvh - 42px);grid-template-rows:minmax(0,1fr)}
+  .galpage .gl{display:flex;flex-direction:column;min-height:0;height:100%}
+  .galpage .ghead,.galpage #gfbar{flex:none}
+  .galpage #gft{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px;scrollbar-width:none}
+  .galpage #gft::-webkit-scrollbar{display:none}
+  #gfv{position:static;height:100%;min-height:0;padding-top:6px}
+  #gfv .vw{height:100%;display:flex;flex-direction:column;margin:0}
+  .galpage .stage,.galpage .vw.lite .stage{flex:1;height:auto;min-height:0}
+}
+
+.vcolw{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vcolw>.sheet{margin:0}
+.vlist{padding:0 10px}
+.vlist>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-size:14px}
+.vlist>summary::-webkit-details-marker{display:none}
+.vlist>summary b{flex:1}
+.vlist>summary i{font-style:normal;color:var(--mute);transition:transform .2s}
+.vlist[open]>summary i{transform:rotate(180deg)}
+.vls{padding-bottom:10px}
+.vls .thumbs{margin-top:0}
+.vls .serg h3{margin:0 0 6px}
+@media(min-width:820px){
+        .cols>.vcolw{height:max(500px,calc(100dvh - 96px))}
+  .vcolw>.vw{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .vcolw>.vw>*{flex:none}
+  .vcolw>.vw .stage{flex:1 1 auto;height:auto;min-height:200px}
+  .vlist{flex:none;padding:10px;container-type:inline-size}
+  .vlist>summary{display:none}
+    .vls{max-height:min(calc((100cqw - 30px)/6*3 + 12px),max(calc((100cqw - 30px)/6 + 4px),calc(max(500px,100dvh - 96px) - 380px)));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:0}
+  .vls::-webkit-scrollbar{display:none}
+}
+@media(min-width:820px) and (max-height:596px){.cols>.vw,.cols>.vcolw{position:static}}
+
+.vnav{display:flex;gap:6px;flex:none}
+.vnav .ib{width:44px;min-width:44px;padding:0;display:grid;place-items:center}
+.vnav svg{width:18px;height:18px}
+</style>
+<link rel="stylesheet" href="../assets/paper.css">
+<script src="../assets/cover.js"></script>
+</head>
+<body>
+<div class="top"><a class="brand" href="../"><img class="logo" src="../img/logo.png" alt="腦迴迷走" style="height:105px;width:auto"></a></div>
+<div class="wrap" id="app"><p class="empty">載入中…</p></div>
+<div id="rp" class="rpanel" role="dialog" aria-modal="true" aria-label="關係"><div class="rpbox"><button id="rpx" class="ib" type="button" aria-label="關閉">✕</button><div id="rpin"></div></div></div>
+
+<script src="../assets/core.js"></script>
+<script>
+HP.open('oc',()=>{
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+const oops=(where,e)=>'<div class="oops">這部分暫時無法顯示，請稍後再試。</div>'
+const safe=(where,fn)=>{try{return fn()}catch(e){console.error(e)
+return oops(where,e)}}
+let D={works:[],characters:[]},works={},filter="all",q=""
+const upl={}
+const src=p=>upl[p]||p
+const visible=c=>!!c&&!0
+const byName=n=>{n=String(n||"").trim()
+return n?D.characters.find(c=>(c.name===n||(c.aliases||[]).includes(n))&&visible(c)):null}
+const indexWorks=()=>{works=Object.fromEntries((D.works||[]).map(w=>[w.id,w]))}
+const blockEmpty=b=>b.type==="rich"?!(b.parts||[]).some(p=>p.t==="img"?p.src:String(p.text||"").trim()):b.type==="list"?!(b.items||[]).some(x=>String(x).trim()):b.type==="text"?!String(b.text||"").trim():b.type==="fields"?!(b.rows||[]).some(r=>String(r[1]||"").trim()):!(b.people||[]).some(p=>String(p.name||"").trim())
+const photo=c=>`<div class="photo">${c.img?`<img src="${esc(src(c.img))}" alt="${esc(c.name)}" loading="lazy">`:`<div class="ph">${esc((c.name||"?")[0])}</div>`}</div>`
+const WF_ICONS=['<svg viewBox="0 0 48 48" fill="currentColor"><path d="M4 10l12-5 16 5 12-5v33l-12 5-16-5-12 5z"/><path d="M16 5v33M32 10v33" stroke="#FBFAF6" stroke-width="2.4"/></svg>','<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="24" cy="15" r="3.4" fill="currentColor"/><path d="M15 7a12 12 0 0 0 0 16M33 7a12 12 0 0 1 0 16M10 3a18 18 0 0 0 0 24M38 3a18 18 0 0 1 0 24"/><path d="M24 19l-7 26M24 19l7 26M19.5 35h9"/></svg>','<svg viewBox="0 0 48 48" fill="currentColor"><path d="M18 8h12a3 3 0 0 1 3 3v4h-4v-3H19v3h-4v-4a3 3 0 0 1 3-3z"/><rect x="4" y="15" width="40" height="27" rx="4"/><path d="M14 15v27M34 15v27" stroke="#FBFAF6" stroke-width="2.4"/></svg>']
+const WF_CLIP='<svg viewBox="0 0 40 66" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"><path d="M13 22V10a7 7 0 0 1 14 0v40a11 11 0 0 1-22 0V18"/><path d="M21 16v32"/></svg>'
+const wfCard=c=>`<a class="cf" href="#${esc(c.id)}">${photo(c)}<h3>${esc(c.name)}</h3>${affil(c).length?`<div class="stamps ctags">${affil(c).map(affStamp).join("")}</div>`:""}<p>${esc(c.tagline)}</p></a>`
+function renderFolders(){return(D.works||[]).filter(w=>!0).map(w=>{const cs=D.characters.filter(c=>c.work===w.id&&visible(c))
+if(!cs.length)return""
+const pick=(w.homeCards||[]).map(id=>cs.find(c=>c.id===id)).filter(Boolean),cards=(pick.length?pick:cs).slice(0,2)
+const H=w.home,big=H?.img?{u:src(H.img),pos:`${H.x??50}% ${H.y??50}%`}:(w.pics||[])[0]?{u:src(w.pics[0].src),pos:"50% 30%"}:null
+const icons=WF_ICONS.map((d,i)=>{const u=(w.homeIcons||[])[i]
+return`<span>${u?`<i class="oicm" style="-webkit-mask-image:url('${esc(src(u))}');mask-image:url('${esc(src(u))}')"></i>`:d}</span>`}).join("")
+return`<section class="wf" aria-label="${esc(w.name)}"><div class="wfb"><div class="wfbg" aria-hidden="true"><span class="wftab"></span><div class="wfdots"><i></i></div></div>\n      <div class="wftx"><h2>${esc(w.name)}</h2><p>${esc(String(w.desc||"").trim())}</p></div>\n      <div class="wflk"><a href="#rel-${esc(w.id)}">人際關係圖 →</a>${workGal(w).length?`<a href="#gal-${esc(w.id)}">相關創作 →</a>`:""}</div>\n      <div class="wfic" aria-hidden="true">${icons}</div>\n      <div class="wfv"><div class="wfph"><span class="im">${big?`<img src="${esc(big.u)}" alt="" style="object-position:${big.pos}">`:""}</span></div><span class="wfclip" aria-hidden="true">${WF_CLIP}</span>\n        <div class="wfcs">${cards.map(wfCard).join("")}</div></div>\n    </div></section>`}).join("")||'<div class="drawer"><span class="dtab" aria-hidden="true"></span><div class="empty">還沒有作品</div></div>'}function renderResults(){const words=q.trim().toLowerCase()
+if(!words)return`<div class="wfs">${renderFolders()}</div>`
+const match=c=>!words||[c.name,(c.aliases||[]).join(" "),c.tagline,affil(c).map(a=>a.org.name+" "+(a.unit?.name||"")).join(" "),works[c.work]?.name].join(" ").toLowerCase().includes(words)
+const groups=(D.works||[]).map(w=>{const cs=D.characters.filter(c=>c.work===w.id&&match(c)&&visible(c))
+return cs.length?`<div class="drawer"><span class="dtab" aria-hidden="true"></span><div class="dh"><h2>${esc(w.name)}</h2><span class="dlinks">${workGal(w).length?`<a class="maplink" href="#gal-${esc(w.id)}">相關創作 →</a>`:""}<a class="maplink" href="#rel-${esc(w.id)}">人際關係圖 →</a></span></div>${w.desc?`<p class="wdesc">${esc(w.desc)}</p>`:""}\n      <div class="cgrid">${cs.map(c=>`<a class="cf" href="#${esc(c.id)}">${photo(c)}<h3>${esc(c.name)}</h3>${affil(c).length?`<div class="stamps ctags">${affil(c).map(affStamp).join("")}</div>`:""}<p>${esc(c.tagline)}</p></a>`).join("")}</div></div>`:""}).join("")
+return groups||'<div class="drawer"><span class="dtab" aria-hidden="true"></span><div class="empty">找不到符合的角色</div></div>'}const renderList=()=>`<header class="ihead"><h1>原創作品</h1></header>\n  <input class="search" id="q" type="search" placeholder="搜尋角色、作品、組織" value="${esc(q)}" enterkeyhint="search"><div id="res">${safe("角色列表",renderResults)}</div>\n  `
+const refresh=()=>{const r=$("res")
+r&&(r.innerHTML=safe("角色列表",renderResults))}
+const nameLink=n=>{const c=byName(n)
+return c?`<a href="#${esc(c.id)}">${esc(n)}</a>`:esc(n)}
+function renderBlock(b,no){if(blockEmpty(b))return""
+const h=`<div class="bh"><h3>${esc(b.title)}</h3></div>`
+return b.type==="list"?`<div class="sheet">${h}<ul>${b.items.filter(x=>String(x).trim()).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:b.type==="text"?`<div class="sheet">${h}<p class="para">${esc(b.text)}</p></div>`:b.type==="rich"?`<div class="sheet rich">${h}${(b.parts||[]).map(p=>p.t==="img"?p.src?`<figure class="rz"><div class="rzs" data-z><img src="${esc(src(p.src))}" alt="${esc(p.cap||"")}" loading="lazy"><span class="rzb"><button type="button" data-zo aria-label="縮小">－</button><button type="button" data-zi aria-label="放大">＋</button></span></div>${p.cap?`<figcaption>${esc(p.cap)}</figcaption>`:""}</figure>`:"":String(p.text||"").trim()?`<p class="para">${esc(p.text)}</p>`:"").join("")}</div>`:b.type==="fields"?`<div class="sheet">${h}${b.rows.filter(r=>String(r[1]||"").trim()).map(([k,v])=>`<div class="r"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join("")}</div>`:b.type==="people"?`<div class="sheet">${h}${b.people.filter(p=>String(p.name||"").trim()).map(p=>`<div class="rel"><b>${nameLink(p.name)}</b>${p.role?`<span class="stamp">${esc(p.role)}</span>`:""}${p.text?`<p>${esc(p.text)}</p>`:""}</div>`).join("")}</div>`:""}const picOk=p=>{if(!p.by)return!0
+const u=D.characters.find(c=>c.id===p.by)
+return!u||visible(u)}
+const picWho=p=>(p.who||[]).map(id=>D.characters.find(c=>c.id===id)).filter(c=>c&&visible(c))
+function orderFor(cid,ord,pics){const pos=id=>{const k=(ord||[]).indexOf(id)
+return k<0?1e9:k}
+return pics.map((p,k)=>[p,k]).filter(([p])=>(p.who||[]).includes(cid)).sort((x,y)=>pos(x[0].id)-pos(y[0].id)||x[1]-y[1]).map(x=>x[0])}const galOf=c=>{const g=orderFor(c.id,c.picOrder,(works[c.work]?.pics||[]).filter(picOk)),ok=new Set((works[c.work]?.series||[]).map(x=>x.id))
+const ids=[]
+for(const p of g)ok.has(p.sid)&&!ids.includes(p.sid)&&ids.push(p.sid)
+return ids.length?[...ids.flatMap(id=>g.filter(p=>p.sid===id)),...g.filter(p=>!ok.has(p.sid))]:g}
+const bySeries=(pics,series)=>{const left=new Set(pics),out=[]
+for(const x of series||[])for(const p of pics)if(p.sid===x.id){out.push(p)
+left.delete(p)}return[...out,...pics.filter(p=>left.has(p))]}
+const workGal=w=>bySeries((w.pics||[]).filter(picOk),w.series)
+const thumbsOf=(g,from=0)=>`<div class="thumbs">${g.map((x,k)=>{const i=from+k
+return`<button type="button" data-g="${i}" aria-label="${esc(x.cap||"圖片 "+(i+1))}"><img src="${esc(src(x.thumb||x.src))}" alt="" loading="lazy"></button>`}).join("")}</div>`
+function thumbsBySeries(w,g){const m=new Map((w.series||[]).map(x=>[x.id,x]))
+if(!g.some(p=>m.has(p.sid)))return thumbsOf(g)
+const groups=[]
+g.forEach((p,i)=>{const id=m.has(p.sid)?p.sid:""
+let G=groups[groups.length-1]
+G&&G.id===id||groups.push(G={id:id,from:i,l:[]})
+G.l.push(p)})
+return groups.map(G=>`<section class="serg">${G.id?`<h3>${esc(m.get(G.id).name||"系列")}</h3>`:""}${thumbsOf(G.l,G.from)}</section>`).join("")}function renderViewer(c,list,noThumbs,lite){const g=list||galOf(c)
+if(!g.length)return""
+if(!list&&!noThumbs){const w=works[c.work]||{}
+return`<div class="vcolw">${renderViewer(c,g,!0,!0)}${g.length>1?`<details class="sheet vlist" open><summary aria-label="圖片列表"><b></b><i aria-hidden="true">▾</i></summary><div class="vls">${thumbsBySeries(w,g)}</div></details>`:""}</div>`}return`<div class="sheet vw${lite?" lite":""}">\n    <div class="stage" id="stage"><img id="vimg" alt=""><span class="zl" id="zl"></span></div>\n    <div class="vbar"><div class="vcap" id="vcap"></div>${g.length>1?'<span class="vnav"><button class="ib" type="button" id="vPrev" aria-label="上一張"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><button class="ib" type="button" id="vNext" aria-label="下一張"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></span>':""}\n</div>\n    <div class="who" id="who"></div>\n    ${g.length>1&&!noThumbs?thumbsOf(g):""}\n  </div>`}function renderChar(c){const w=works[c.work]
+D.characters.filter(x=>x.work===c.work&&visible(x))
+const hero=`<div class="sheet hcard"><div class="hero">${photo(c)}<div>${w?`<span class="lab">${esc(w.name)}</span>`:""}<h2>${esc(c.name)}</h2>\n    <div class="stamps">${affil(c).map(affStamp).join("")}</div></div></div>${c.intro?`<p class="intro">${esc(c.intro)}</p>`:""}${affLogo(c)?`<img class="afflogo" src="${esc(src(affLogo(c)))}" alt="">`:""}</div>`
+let t="",n=0
+for(const b of c.blocks||[]){blockEmpty(b)||n++
+t+=safe(b.title,()=>renderBlock(b,n))}const rl=safe("人際關係",()=>relList(c))
+t+=`<div class="sheet"><div class="bh"><h3>人際關係</h3><a class="maplink" href="#rel-${esc(c.work)}${affil(c)[0]?"-"+esc(affil(c)[0].org.id):""}">關係圖 →</a></div>${rl||'<p class="empty" style="padding:8px 0">還沒有設定關係</p>'}</div>`
+c.updated&&(t+=`<div class="upd lab">更新於 ${esc(c.updated)}</div>`)
+const dr=""
+return`<div class="navrow"><a class="back lab" href="#">← 全部作品</a></div>${dr}\n    <div class="dossier"><span class="dtab" aria-hidden="true"></span><div class="cols">${hero}${safe("圖片",()=>renderViewer(c))}<div class="txt">${t}</div></div></div>`}let GF={w:null,mode:"",org:"",ids:[],all:!0,open:!1}
+const inPic=x=>new Set(x.who||[])
+function galFiltered(w){const g=workGal(w)
+if(GF.mode==="org"&&GF.org){const[oid,uid]=GF.org.split("/")
+const ok=new Set(D.characters.filter(c=>c.work===w.id&&visible(c)&&(uid?(c.units||[]).includes(uid):(c.orgs||[]).includes(oid))).map(c=>c.id))
+return g.filter(x=>[...inPic(x)].some(id=>ok.has(id)))}return GF.mode==="char"&&GF.ids.length?g.filter(x=>{const p=inPic(x)
+return GF.all?GF.ids.every(id=>p.has(id)):GF.ids.some(id=>p.has(id))}):g}function galFilterBar(w){const chars=D.characters.filter(c=>c.work===w.id&&visible(c))
+const tab=(m,t)=>`<button type="button" class="gseg" data-gm="${m}" aria-pressed="${GF.mode===m}">${t}</button>`
+let body=""
+GF.mode==="org"&&(body=(w.orgs||[]).length?w.orgs.map(o=>`<div class="affrow" style="--oc:${colOf(o)}"><button type="button" class="pick org" data-go="${esc(o.id)}" aria-pressed="${GF.org===o.id}">${o.logo?`<i><img src="${esc(src(o.logo))}" alt=""></i>`:""}${esc(o.name)}</button>${(o.units||[]).map(u=>`<button type="button" class="pick unit" data-go="${esc(o.id+"/"+u.id)}" aria-pressed="${GF.org===o.id+"/"+u.id}">${esc(u.name)}</button>`).join("")}</div>`).join(""):'<p class="empty" style="padding:10px 0 0">這個作品還沒有組織</p>')
+GF.mode==="char"&&(body=`<div class="picks">${chars.map(c=>`<button type="button" class="pick" data-gc="${esc(c.id)}" aria-pressed="${GF.ids.includes(c.id)}"><i>${c.img?`<img src="${esc(src(c.img))}" alt="">`:esc(c.name[0]||"")}</i>${esc(c.name)}</button>`).join("")}</div>\n    ${GF.ids.length>1?`<div class="gand"><span>選了 ${GF.ids.length} 位：</span><button type="button" class="gseg" data-ga="1" aria-pressed="${GF.all}">and</button><button type="button" class="gseg" data-ga="0" aria-pressed="${!GF.all}">or</button></div>`:""}`)
+let now="全部圖片"
+if(GF.mode==="org"&&GF.org){const[oid,uid]=GF.org.split("/"),o=(w.orgs||[]).find(x=>x.id===oid)
+now=uid?(o?.units||[]).find(u=>u.id===uid)?.name||"":o?.name||""}GF.mode==="char"&&GF.ids.length&&(now=GF.ids.map(id=>charById(id)?.name||"").join("、")+(GF.ids.length>1?GF.all?"（全部都在）":"（任一位）":""))
+return`<details class="sheet gfil"${GF.open?" open":""}><summary><span class="lab">篩選</span><span class="gnow">${esc(now)}</span><i aria-hidden="true">▾</i></summary><div class="gtabs">${tab("","全部")}${tab("org","組織／單位")}${tab("char","角色")}</div>${body}</details>`}function paintGallery(w){const g=galFiltered(w)
+workGal(w).length
+$("gfbar").innerHTML=galFilterBar(w)
+$("gft").innerHTML=g.length>1||g.some(p=>p.sid)?`<div class="sheet gthumbs">${thumbsBySeries(w,g)}</div>`:""
+$("gfv").innerHTML=g.length?renderViewer({id:null},g,!0,!0):'<div class="drawer"><span class="dtab" aria-hidden="true"></span><div class="empty">沒有符合的圖片</div></div>'
+g.length&&setupViewer({id:null},g)}function setupGallery(w){GF.w!==w.id&&(GF={w:w.id,mode:"",org:"",ids:[],all:!0,open:!1})
+const bar=$("gfbar")
+if(bar){bar.addEventListener("toggle",e=>{e.target.matches(".gfil")&&(GF.open=e.target.open)},!0)
+bar.onclick=e=>{const b=e.target.closest("button")
+if(!b)return
+const d=b.dataset
+if("gm"in d){if(GF.mode===d.gm)return
+GF.mode=d.gm
+GF.org=""
+GF.ids=[]}else if("go"in d)GF.org=GF.org===d.go?"":d.go
+else if("gc"in d)GF.ids=GF.ids.includes(d.gc)?GF.ids.filter(x=>x!==d.gc):[...GF.ids,d.gc]
+else{if(!("ga"in d))return
+GF.all=d.ga==="1"}paintGallery(w)}
+paintGallery(w)}}function renderGallery(w){const g=workGal(w)
+const head=`<div class="navrow"><a class="back lab" href="#">← 全部作品</a></div>\n    <header class="ihead relh"><h1>${esc(w.name)}</h1></header>`
+return g.length?`<div class="galpage"><div class="gl"><div class="ghead">${head}</div><div id="gfbar"></div><div id="gft"></div></div><div id="gfv"></div></div>`:`${head}<div class="drawer"><span class="dtab" aria-hidden="true"></span><div class="empty">這個作品還沒有圖片</div></div>`}document.addEventListener("toggle",e=>{const d=e.target
+d.matches&&d.matches(".vlist")&&!d.open&&matchMedia("(min-width:820px)").matches&&(d.open=!0)},!0)
+matchMedia("(min-width:820px)").addEventListener("change",e=>{e.matches&&document.querySelectorAll(".vlist").forEach(d=>d.open=!0)})
+let V=null
+function setupViewer(c,list){V=null
+const stage=$("stage")
+if(!stage)return
+const lite=!!stage.closest(".lite")
+const img=$("vimg"),g=list||galOf(c)
+const Z={s:1,x:0,y:0}
+let gi=0
+const base=()=>{const W=stage.clientWidth,H=stage.clientHeight,nw=img.naturalWidth||W,nh=img.naturalHeight||H,k=Math.min(W/nw,H/nh,1)
+return[nw*k,nh*k,W,H]}
+const apply=anim=>{img.classList.toggle("anim",!!anim)
+placeImg(img,base(),Z)
+stage.classList.toggle("zoomed",Z.s>1.01)
+const mx=MAX()
+$("zl").textContent=Z.s>=mx-.01?"原尺寸":Math.round(Z.s/mx*100)+"%"
+if($("zIn")){$("zOut").disabled=Z.s<=1.01
+$("zIn").disabled=Z.s>=mx-.01
+$("zR").disabled=Z.s<=1.01}stage.classList.toggle("nozoom",mx<1.02)}
+const clamp=()=>{const[bw,bh,W,H]=base(),mx=Math.max(0,(bw*Z.s-W)/2),my=Math.max(0,(bh*Z.s-H)/2)
+Z.x=Math.min(mx,Math.max(-mx,Z.x))
+Z.y=Math.min(my,Math.max(-my,Z.y))}
+const MAX=()=>{const[bw]=base()
+return Math.max(1,(img.naturalWidth||bw)/HP.dpr()/bw)}
+const zoomAt=(ns,px,py,anim)=>{ns=Math.min(MAX(),Math.max(1,ns))
+Z.x=px-(px-Z.x)*ns/Z.s
+Z.y=py-(py-Z.y)*ns/Z.s
+Z.s=ns
+if(ns===1){Z.x=0
+Z.y=0}clamp()
+apply(anim)}
+const rel=(cx,cy)=>{const r=stage.getBoundingClientRect()
+return[cx-r.left-r.width/2,cy-r.top-r.height/2]}
+const reset=anim=>{Z.s=1
+Z.x=0
+Z.y=0
+apply(anim)}
+const show=i=>{gi=(i+g.length)%g.length
+const x=g[gi]
+const nsrc=src(x.src)
+if(img.getAttribute("src")!==nsrc){img.style.visibility="hidden"
+img.src=nsrc}reset(!1)
+img.alt=x.cap||""
+const se=x.sid&&(works[c.work||GF.w]?.series||[]).find(y=>y.id===x.sid),lk=HP.link(x.link)
+$("vcap").innerHTML=lite?`${c.id&&se&&se.name?`<span class="lab">${esc(se.name)}</span>`:""}${x.cap?`<span class="vtx" title="${esc(x.cap)}">${esc(x.cap)}</span>`:""}${lk?`<a class="vlink" href="${esc(lk.href)}" ${lk.attr} aria-label="詳細資訊">${lk.icon}</a>`:""}`:`${se&&se.name?`<span class="lab">${esc(se.name)}</span>`:""}${x.cap?`<span class="vtx">${esc(x.cap)}</span>`:""}${lk?`<a class="vlink" href="${esc(lk.href)}" ${lk.attr}>詳細資訊 ${lk.icon}</a>`:""}`
+const ws=picWho(x).filter(o=>o.id!==c.id),nm=(x.names||[]).map(n=>String(n).trim()).filter(Boolean)
+$("who").innerHTML=ws.length||nm.length?ws.map(o=>`<a class="wc" href="#${esc(o.id)}"><i>${o.img?`<img src="${esc(src(o.img))}" alt="">`:esc(o.name[0])}</i>${esc(o.name)}<em>→</em></a>`).join("")+nm.map(n=>`<span class="wc no" title="還沒有角色頁">${esc(n)}</span>`).join(""):""
+document.querySelectorAll(".thumbs [data-g]").forEach(b=>b.setAttribute("aria-current",+b.dataset.g===gi))
+{const L=document.querySelector(".vls"),b=L&&L.querySelector(`[data-g="${gi}"]`)
+if(b&&L.scrollHeight>L.clientHeight){const lt=L.getBoundingClientRect(),bt=b.getBoundingClientRect()
+bt.top<lt.top?L.scrollTop+=bt.top-lt.top-6:bt.bottom>lt.bottom&&(L.scrollTop+=bt.bottom-lt.bottom+6)}}}
+img.onload=()=>{clamp()
+apply(!1)
+img.style.visibility=""}
+if($("vPrev")){$("vPrev").onclick=()=>show(gi-1)
+$("vNext").onclick=()=>show(gi+1)}if($("zIn")){$("zIn").onclick=()=>zoomAt(Z.s*1.6,0,0,!0)
+$("zOut").onclick=()=>zoomAt(Z.s/1.6,0,0,!0)
+$("zR").onclick=()=>reset(!0)}{const wh=$("who")
+if(wh&&lite){let d=null
+wh.onpointerdown=e=>{e.pointerType==="mouse"&&(d={x:e.clientX,s:wh.scrollLeft,m:!1})}
+wh.onpointermove=e=>{if(!d)return
+const dx=e.clientX-d.x
+Math.abs(dx)>4&&(d.m=!0)
+wh.scrollLeft=d.s-dx}
+const up=()=>{setTimeout(()=>d=null,0)}
+wh.onpointerup=up
+wh.onpointerleave=up
+wh.addEventListener("click",e=>{if(d?.m){e.preventDefault()
+e.stopPropagation()}},!0)}}stage.addEventListener("wheel",e=>{e.preventDefault()
+const[px,py]=rel(e.clientX,e.clientY)
+zoomAt(Z.s*Math.exp(.0018*-e.deltaY),px,py,!1)},{passive:!1})
+stage.addEventListener("dblclick",e=>{const[px,py]=rel(e.clientX,e.clientY)
+Z.s>1.01?reset(!0):zoomAt(2.5,px,py,!0)})
+const P=new Map
+let pinch=null,swipe=null,lastTap=0
+stage.addEventListener("pointerdown",e=>{stage.setPointerCapture(e.pointerId)
+P.set(e.pointerId,{x:e.clientX,y:e.clientY})
+if(P.size===2){const[a,b]=[...P.values()]
+pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:Z.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}
+swipe=null}else if(P.size===1){swipe={x0:e.clientX,y0:e.clientY,type:e.pointerType,moved:!1}
+Z.s>1.01&&stage.classList.add("grabbing")}})
+stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId)
+if(!p)return
+const dx=e.clientX-p.x,dy=e.clientY-p.y
+p.x=e.clientX
+p.y=e.clientY
+if(P.size===2&&pinch){const[a,b]=[...P.values()]
+const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2
+Z.x+=mx-pinch.mx
+Z.y+=my-pinch.my
+pinch.mx=mx
+pinch.my=my
+const[px,py]=rel(mx,my)
+zoomAt(pinch.s*d/pinch.d,px,py,!1)
+return}if(swipe){Math.abs(e.clientX-swipe.x0)+Math.abs(e.clientY-swipe.y0)>8&&(swipe.moved=!0)
+if(Z.s>1.01){Z.x+=dx
+Z.y+=dy
+clamp()
+apply(!1)}else swipe.type!=="mouse"&&Math.abs(e.clientY-swipe.y0)>Math.abs(e.clientX-swipe.x0)&&scrollBy(0,-dy)}})
+const end=e=>{if(P.has(e.pointerId)){P.delete(e.pointerId)
+stage.classList.remove("grabbing")
+P.size<2&&(pinch=null)
+if(P.size===1){const[p]=[...P.values()]
+swipe={x0:p.x,y0:p.y,type:e.pointerType,moved:!0}}if(P.size===0&&swipe){const ddx=e.clientX-swipe.x0,ddy=e.clientY-swipe.y0
+if(Z.s<=1.01&&g.length>1&&swipe.type!=="mouse"&&Math.abs(ddx)>60&&Math.abs(ddx)>Math.abs(ddy)*1.3)show(gi+(ddx<0?1:-1))
+else if(!swipe.moved&&swipe.type!=="mouse"){const now=Date.now()
+if(now-lastTap<320){const[px,py]=rel(e.clientX,e.clientY)
+Z.s>1.01?reset(!0):zoomAt(2.5,px,py,!0)
+lastTap=0}else lastTap=now}swipe=null}}}
+stage.addEventListener("pointerup",end)
+stage.addEventListener("pointercancel",end)
+V={show:show,fit:()=>{clamp()
+apply(!1)}}
+show(0)}const placeImg=(img,[bw,bh,W,H],Z)=>{const w=bw*Z.s,h=bh*Z.s
+Object.assign(img.style,{width:w+"px",height:h+"px",left:(W-w)/2+Z.x+"px",top:(H-h)/2+Z.y+"px",transform:""})}
+function zoomable(stage){const img=stage.querySelector("img"),Z={s:1,x:0,y:0},MAX=()=>Math.max(1,(img.naturalWidth||1)/HP.dpr()/(stage.clientWidth||1))
+const base=()=>{const W=stage.clientWidth,H=stage.clientHeight
+return[W,H,W,H]}
+const apply=a=>{img.classList.toggle("anim",!!a)
+if(Z.s<=1.001&&!a){img.removeAttribute("style")
+stage.style.height=""}else{stage.style.height||(stage.style.height=stage.offsetHeight+"px")
+placeImg(img,base(),Z)}Z.s<=1.001&&a&&setTimeout(()=>{if(Z.s<=1.001){img.removeAttribute("style")
+stage.style.height=""}},200)
+stage.classList.toggle("zoomed",Z.s>1.01)}
+const clamp=()=>{const W=stage.clientWidth,H=stage.clientHeight,mx=(W*Z.s-W)/2,my=(H*Z.s-H)/2
+Z.x=Math.min(mx,Math.max(-mx,Z.x))
+Z.y=Math.min(my,Math.max(-my,Z.y))}
+const zoomAt=(ns,px,py,a)=>{ns=Math.min(MAX(),Math.max(1,ns))
+Z.x=px-(px-Z.x)*ns/Z.s
+Z.y=py-(py-Z.y)*ns/Z.s
+Z.s=ns
+if(ns===1){Z.x=0
+Z.y=0}clamp()
+apply(a)}
+const rel=(cx,cy)=>{const r=stage.getBoundingClientRect()
+return[cx-r.left-r.width/2,cy-r.top-r.height/2]}
+stage.querySelector("[data-zi]").onclick=e=>{e.stopPropagation()
+zoomAt(Z.s*1.6,0,0,!0)}
+stage.querySelector("[data-zo]").onclick=e=>{e.stopPropagation()
+zoomAt(Z.s/1.6,0,0,!0)}
+stage.addEventListener("dblclick",e=>{if(e.target.closest("button"))return
+const[px,py]=rel(e.clientX,e.clientY)
+Z.s>1.01?zoomAt(1,0,0,!0):zoomAt(2.5,px,py,!0)})
+stage.addEventListener("wheel",e=>{if(Z.s<=1.01&&!e.ctrlKey)return
+e.preventDefault()
+const[px,py]=rel(e.clientX,e.clientY)
+zoomAt(Z.s*Math.exp(.0018*-e.deltaY),px,py,!1)},{passive:!1})
+const P=new Map
+let pinch=null,sw=null,lastTap=0
+stage.addEventListener("pointerdown",e=>{if(!e.target.closest("button")){stage.setPointerCapture(e.pointerId)
+P.set(e.pointerId,{x:e.clientX,y:e.clientY})
+if(P.size===2){const[a,b]=[...P.values()]
+pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:Z.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}
+sw=null}else P.size===1&&(sw={x0:e.clientX,y0:e.clientY,type:e.pointerType,moved:!1})}})
+stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId)
+if(!p)return
+const dx=e.clientX-p.x,dy=e.clientY-p.y
+p.x=e.clientX
+p.y=e.clientY
+if(P.size===2&&pinch){const[a,b]=[...P.values()]
+const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2
+Z.x+=mx-pinch.mx
+Z.y+=my-pinch.my
+pinch.mx=mx
+pinch.my=my
+const[px,py]=rel(mx,my)
+zoomAt(pinch.s*d/pinch.d,px,py,!1)
+return}if(sw){Math.abs(e.clientX-sw.x0)+Math.abs(e.clientY-sw.y0)>8&&(sw.moved=!0)
+if(Z.s>1.01){Z.x+=dx
+Z.y+=dy
+clamp()
+apply(!1)}else sw.type!=="mouse"&&scrollBy(0,-dy)}})
+const end=e=>{if(P.has(e.pointerId)){P.delete(e.pointerId)
+P.size<2&&(pinch=null)
+if(P.size===0&&sw){if(!sw.moved&&sw.type!=="mouse"){const now=Date.now()
+if(now-lastTap<320){const[px,py]=rel(e.clientX,e.clientY)
+Z.s>1.01?zoomAt(1,0,0,!0):zoomAt(2.5,px,py,!0)
+lastTap=0}else lastTap=now}sw=null}}}
+stage.addEventListener("pointerup",end)
+stage.addEventListener("pointercancel",end)}const PAL=[{id:"red",c:"#C0584A",n:"紅"},{id:"teal",c:"#3E9C8F",n:"青"},{id:"blue",c:"#4A7FB5",n:"藍"},{id:"olive",c:"#93A83A",n:"黃綠"},{id:"gold",c:"#C9952E",n:"金"},{id:"purple",c:"#8569AE",n:"紫"},{id:"orange",c:"#E8862A",n:"橘"},{id:"gray",c:"#8E8B84",n:"灰"}]
+const colOf=o=>(PAL.find(p=>p.id===o?.color)||PAL[7]).c
+const hid=s=>{let h=7
+for(const ch of String(s))h=h*31+ch.codePointAt(0)>>>0
+return h.toString(36)}
+const UNIT_SEED={"天象圖":["外勤防衛部","監測部","資訊處理部","行政總務部","後勤裝備部"]}
+function migrate(R){for(const w of R.works||[]){const chars=R.characters.filter(c=>c.work===w.id)
+if(!w.orgs){w.orgs=[]
+const tags=[...new Set(chars.flatMap(c=>c.tags||[]))],unitOf={}
+for(const[o,us]of Object.entries(UNIT_SEED))if(tags.includes(o)||us.some(u=>tags.includes(u)))for(const u of us)unitOf[u]=o
+const getOrg=name=>{let o=w.orgs.find(x=>x.name===name)
+if(!o){o={id:"o"+hid(w.id+"/"+name),name:name,color:PAL[w.orgs.length%7].id,logo:"",units:[]}
+for(const u of UNIT_SEED[name]||[])o.units.push({id:"u"+hid(w.id+"/"+name+"/"+u),name:u,logo:""})
+w.orgs.push(o)}return o}
+for(const t of tags)getOrg(unitOf[t]||t)
+for(const c of chars){c.orgs=c.orgs||[]
+c.units=c.units||[]
+for(const t of c.tags||[]){const o=getOrg(unitOf[t]||t)
+c.orgs.includes(o.id)||c.orgs.push(o.id)
+if(unitOf[t]){const u=o.units.find(x=>x.name===t)
+u&&!c.units.includes(u.id)&&c.units.push(u.id)}}}}w.rels=w.rels||[]
+w.groups=w.groups||[]
+w.series=w.series||[]
+if(!w.pics){const pics=[],bySrc={},look=n=>{n=String(n||"").trim()
+return chars.find(x=>x.name===n||(x.aliases||[]).includes(n))}
+const add=(x,by)=>{let p=bySrc[x.src]
+if(!p){p={id:"p"+hid(x.src),src:x.src,thumb:x.thumb||"",cap:x.cap||"",who:[],names:[],by:by||null}
+bySrc[x.src]=p
+pics.push(p)}by&&!p.who.includes(by)&&p.who.push(by)
+for(const n of x.with||[]){const o=look(n)
+o?p.who.includes(o.id)||p.who.push(o.id):String(n).trim()&&!p.names.includes(String(n).trim())&&p.names.push(String(n).trim())}!p.cap&&x.cap&&(p.cap=x.cap)
+return p}
+for(const c of chars)c.picOrder=(c.gallery||[]).map(x=>add(x,c.id).id)
+for(const x of w.gallery||[])add(x,null)
+for(const c of chars)for(const p of pics)p.who.includes(c.id)&&!c.picOrder.includes(p.id)&&c.picOrder.push(p.id)
+w.pics=pics}delete w.gallery
+for(const c of chars){delete c.gallery
+c.picOrder=c.picOrder||[]}for(const c of chars){delete c.tags
+c.orgs=c.orgs||[]
+c.units=c.units||[]
+for(const b of c.blocks||[]){if(b.type!=="people")continue
+const keep=[]
+for(const p of b.people||[]){const n=String(p.name||"").trim(),o=n&&chars.find(x=>x.id!==c.id&&(x.name===n||(x.aliases||[]).includes(n)))
+if(!o){(n||p.text)&&keep.push(p)
+continue}let r=w.rels.find(x=>x.a===c.id&&x.b===o.id||x.a===o.id&&x.b===c.id)
+if(!r){r={id:"r"+hid(c.id+"|"+o.id),a:c.id,b:o.id,label:p.role||"",ab:"",ba:""}
+w.rels.push(r)}!r.label&&p.role&&(r.label=p.role)
+p.text&&(r[r.a===c.id?"ab":"ba"]=p.text)}b.people=keep
+b.title==="人際關係"&&(b.title="其他人物")}c.blocks=(c.blocks||[]).filter(b=>b.type!=="people"||b.people.length)}}return R}const orgById=(w,id)=>(w?.orgs||[]).find(o=>o.id===id)
+function affil(c){const w=works[c.work]
+if(!w)return[]
+const out=[]
+for(const oid of c.orgs||[]){const o=orgById(w,oid)
+if(!o)continue
+const us=o.units.filter(u=>(c.units||[]).includes(u.id))
+if(us.length)for(const u of us)out.push({org:o,unit:u})
+else out.push({org:o,unit:null})}return out}const affStamp=a=>`<span class="stamp aff" style="--oc:${colOf(a.org)}">${esc(a.org.name)}${a.unit?"・"+esc(a.unit.name):""}</span>`
+const affLogo=c=>{for(const a of affil(c)){const l=a.unit?.logo||a.org.logo
+if(l)return l}return""}
+const logoImg=(x,cls="")=>x?.logo?`<img class="${cls}" src="${esc(src(x.logo))}" alt="">`:""
+const relsOf=(w,id)=>(w?.rels||[]).filter(r=>r.a===id||r.b===id)
+const charById=id=>D.characters.find(c=>c.id===id&&visible(c))
+const say=(who,txt,label,right,love)=>`<div class="say${right?" r":""}"><a class="sav" href="#${esc(who.id)}">${who.img?`<img src="${esc(src(who.img))}" alt="">`:esc((who.name||"?")[0])}</a><div class="sb"><span class="sn">${esc(who.name)}${label||love?`<em>${love?HEART:""}${esc(label||"")}</em>`:""}</span><p>${esc(txt)}</p></div></div>`
+const HEART='<span class="hrt" role="img" aria-label="情侶">♥</span>'
+const RHEART='<span class="rh" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 8 3.4 4.5 6.9 4.5c2.1 0 3.5 1.2 5.1 3 1.6-1.8 3-3 5.1-3 3.5 0 5.5 3.5 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="#FBFAF6" stroke="#F74A64" stroke-width="2.2" stroke-linejoin="round"/></svg></span>'
+const LMIN=126
+const relTag=r=>r.love||r.label?`<span class="stamp">${r.love?HEART:""}${esc(r.label||"")}</span>`:""
+const mini=c=>`<i class="mav">${c.img?`<img src="${esc(src(c.img))}" alt="">`:esc((c.name||"?")[0])}</i>`
+function relList(c,mode="mine"){const w=works[c.work]
+let rs=relsOf(w,c.id).map(r=>({r:r,o:charById(r.a===c.id?r.b:r.a)})).filter(x=>x.o).map(x=>({...x,txt:mode==="theirs"?x.r.a===c.id?x.r.ba:x.r.ab:x.r.a===c.id?x.r.ab:x.r.ba}))
+mode==="theirs"&&(rs=rs.filter(x=>String(x.txt||"").trim()))
+const gs=(w?.groups||[]).filter(g=>(g.members||[]).includes(c.id))
+return rs.length||gs.length?`${rs.map(({r:r,o:o,txt:txt})=>mode==="theirs"?`<div class="rel2">${say(o,txt,r.label,!1,r.love)}</div>`:`<div class="rel2"><div class="about">對 <a href="#${esc(o.id)}">${mini(o)}<b>${esc(o.name)}</b></a>${relTag(r)}</div>${txt?say(c,txt):""}</div>`).join("")}\n    ${gs.map(g=>`<div class="rel2 grp"><b class="gname">${esc(g.name||"多人關係")}</b>${g.desc?`<p class="q">${esc(g.desc)}</p>`:""}<div class="gmem">${g.members.map(charById).filter(Boolean).map(m=>`<a href="#${esc(m.id)}">${mini(m)}${esc(m.name)}</a>`).join("")}</div></div>`).join("")}`:""}const mix=(hex,a,base="#DEDCD6")=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),c=p(hex),b=p(base)
+return"#"+c.map((v,i)=>Math.round(v*a+b[i]*(1-a)).toString(16).padStart(2,"0")).join("")}
+const dotPat=(id,color)=>`<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.1" fill="${color}" opacity=".5"/></pattern>`
+function pack(items,W,gap,top=0){let x=0,y=top,rowH=0,row=[]
+const rows=[]
+for(const it of items){if(row.length&&x+it.w>W){rows.push({row:row,rowH:rowH})
+y+=rowH+gap
+x=0
+rowH=0
+row=[]}it.x=x
+it.y=y
+x+=it.w+gap
+rowH=Math.max(rowH,it.h)
+row.push(it)}row.length&&rows.push({row:row,rowH:rowH})
+for(const{row:row}of rows){const used=row[row.length-1].x+row[row.length-1].w,off=(W-used)/2
+for(const it of row)it.x+=off}return y+rowH}function relMembers(w){return D.characters.filter(c=>c.work===w.id&&visible(c))}function renderRelOverview(w){const n=relMembers(w).length
+return`<div class="navrow"><a class="back lab" href="#">← 全部作品</a></div>\n    <header class="ihead relh"><h1>${esc(w.name)}</h1></header>\n    ${n?'<div class="relmap all" id="relmap"></div>':'<div class="drawer"><div class="empty">這個作品還沒有角色</div></div>'}\n    ${(w.groups||[]).length?`<section class="sec2"><div class="glist">${w.groups.map(g=>groupCard(g)).join("")}</div></section>`:""}`}function groupCard(g){const ms=(g.members||[]).map(charById).filter(Boolean)
+return ms.length?`<div class="sheet gcard"><b class="gname">${esc(g.name||"多人關係")}</b>${g.desc?`<p>${esc(g.desc)}</p>`:""}<div class="gmem">${ms.map(m=>{const a=affil(m)[0]
+return`<a href="#${esc(m.id)}">${mini(m)}<span>${esc(m.name)}${a?`<small style="--oc:${colOf(a.org)}">${esc(a.org.name)}</small>`:""}</span></a>`}).join("")}</div></div>`:""}function availH(box){return Math.max(300,innerHeight-(box.getBoundingClientRect().top+scrollY)-44)}function fitR(fn,W,AH,max,min){for(let R=max;R>min;R-=3)if(fn(R,!0)<=AH)return R
+return min}function placeMap(box,W,H,AH,inner){const top=Math.max(0,(AH-24-H)/2)
+box.style.height=Math.max(H+24,AH)+"px"
+box.innerHTML=`<div class="mapin" style="width:${W}px;height:${H}px;margin-top:${top}px">${inner}</div>`}function ringPts(n,d){if(n<=1)return[[0,0]]
+if(n===2)return[[-d/2,0],[d/2,0]]
+const rho=d/(2*Math.sin(Math.PI/n))
+return Array.from({length:n},(_,k)=>{const t=-Math.PI/2+2*Math.PI*k/n+(n%2?0:Math.PI/n)
+return[rho*Math.cos(t),rho*Math.sin(t)]})}function shapeSVG(pts,P,color,pid,alpha){if(pts.length<2)return""
+const f=v=>v.toFixed(1),el=at=>pts.length===2?`<line x1="${f(pts[0][0])}" y1="${f(pts[0][1])}" x2="${f(pts[1][0])}" y2="${f(pts[1][1])}" stroke-linecap="round" ${at}/>`:`<polygon points="${pts.map(q=>f(q[0])+","+f(q[1])).join(" ")}" stroke-linejoin="round" ${at}/>`
+return el(`fill="${mix(color,alpha)}" stroke="${mix(color,alpha)}" stroke-width="${f(2*P)}"`)+el(`fill="url(#${pid})" stroke="url(#${pid})" stroke-width="${f(2*P)}"`)}function groupBox(n,d,P,cw,ch){const pts=ringPts(n,d),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),hx=n>1?Math.max(P+3,cw/2):cw/2,hy=n>1?Math.max(P+3,ch/2):ch/2
+const minx=Math.min(...xs)-hx,maxx=Math.max(...xs)+hx,miny=Math.min(...ys)-hy,maxy=Math.max(...ys)+hy
+return{pts:pts,w:maxx-minx,h:maxy-miny,ox:-minx,oy:-miny}}const plateW=t=>String(t||"").length*17+44
+function drawAll(w,R,dry){const box=$("relmap")
+if(!box)return
+const W=Math.max(300,box.clientWidth-24),AH=availH(box)
+R||(R=fitR((r,d)=>drawAll(w,r,d),W,AH-24,Math.min(100,W/4.6),36))
+const cw=R*1.4,ch=R*1.65,d=ch+LMIN,P=Math.max(cw,ch)*.6,pad=14,IW=W-pad*2
+const ms=relMembers(w),secs=[]
+const mk=(u,mem)=>{const g=groupBox(mem.length,d,P,cw,ch)
+return{u:u,mem:mem,g:g,w:Math.max(g.w,u?plateW(u.name):0)+8,h:g.h+(u?34:6)}}
+for(const o of w.orgs||[]){const mem=ms.filter(c=>(c.orgs||[]).includes(o.id))
+if(!mem.length)continue
+const placed=new Set,items=[]
+for(const u of o.units||[]){const um=mem.filter(c=>(c.units||[]).includes(u.id)&&!placed.has(c.id))
+um.forEach(c=>placed.add(c.id))
+um.length&&items.push(mk(u,um))}const rest=mem.filter(c=>!placed.has(c.id))
+rest.length&&items.unshift(mk(null,rest))
+secs.push({o:o,items:items,n:mem.length})}const none=ms.filter(c=>!(c.orgs||[]).some(id=>orgById(w,id)))
+none.length&&secs.push({o:null,items:none.map(c=>mk(null,[c])),n:none.length})
+let y=0
+const done=new Set
+const lw=Math.max(0,...(w.rels||[]).map(r=>String(r.label||"").length*12+30)),gap=Math.round(Math.min(Math.max(LMIN,lw),IW*.45))
+for(const sc of secs){const head=sc.o?56:6
+const ih=pack(sc.items,IW,gap,0)
+sc.y=y
+sc.h=head+ih+pad
+sc.head=head
+y+=sc.h+18}const H=Math.max(y-18,120)
+if(dry)return H
+const pos={},ctrOf=(sc,it)=>[pad+it.x+it.w/2,sc.y+sc.head+it.y+(it.u?30:2)+it.g.oy]
+for(const sc of secs)for(const it of sc.items){const[cx,cy]=ctrOf(sc,it)
+it.mem.forEach((c,k)=>{if(pos[c.id])return
+const[x,yy]=it.g.pts[k]
+pos[c.id]=[cx+x,cy+yy]})}const rels=(w.rels||[]).filter(r=>pos[r.a]&&pos[r.b]&&charById(r.a)&&charById(r.b))
+let svg=`<svg width="${W}" height="${H}" aria-hidden="true"><defs>${secs.map((sc,k)=>sc.o?dotPat("pa"+k,colOf(sc.o)):"").join("")}</defs>`
+secs.forEach((sc,k)=>{if(!sc.o)return
+const col=colOf(sc.o)
+sc.n>=2&&(svg+=`<rect x="1" y="${sc.y+1}" width="${W-2}" height="${sc.h-2}" rx="18" fill="${mix(col,.08)}"/>`)
+for(const it of sc.items){const[cx,cy]=ctrOf(sc,it)
+svg+=shapeSVG(it.g.pts.map(([x,yy])=>[cx+x,cy+yy]),P,col,"pa"+k,it.u?.32:.18)}})
+for(const r of rels){const[a,b]=[pos[r.a],pos[r.b]]
+const xy=`x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"`
+svg+=`<line ${xy} data-rl="${esc(r.id)}" stroke="#2B2A27" stroke-width="1.4"/>`}svg+="</svg>"
+let html=""
+for(const sc of secs){if(sc.o){const col=colOf(sc.o)
+html+=`<div class="orgh" id="sec-${esc(sc.o.id)}" style="--oc:${col};left:${pad}px;top:${sc.y+10}px">${sc.o.logo?`<img src="${esc(src(sc.o.logo))}" alt="">`:`<b class="ol">${esc((sc.o.name||"?")[0])}</b>`}<span class="plate" style="position:static"><b>${esc(sc.o.name)}</b></span></div>`
+for(const it of sc.items)it.u&&(html+=`<span class="plate unitp ctr" style="--oc:${col};--r:${R}px;left:${pad+it.x+it.w/2}px;top:${sc.y+sc.head+it.y}px">${logoImg(it.u,"ul")}<b>${esc(it.u.name)}</b></span>`)}for(const it of sc.items)for(const c of it.mem){if(done.has(c.id))continue
+done.add(c.id)
+const[x,yy]=pos[c.id]
+html+=`<button type="button" class="ccard" data-rc="${esc(c.id)}" style="left:${x-cw/2}px;top:${yy-ch/2}px;width:${cw}px;--r:${R}px">${c.img?`<img src="${esc(src(c.img))}" alt="">`:`<span class="ph2">${esc((c.name||"?")[0])}</span>`}<b>${esc(c.name)}</b></button>`}}for(const r of rels)if(r.label||r.love){const[a,b]=[pos[r.a],pos[r.b]]
+html+=`<button type="button" class="rlabel${r.label?"":" solo"}" data-rr="${esc(r.id)}" data-l="${a[0]},${a[1]},${b[0]},${b[1]}" style="left:${(a[0]+b[0])/2}px;top:${(a[1]+b[1])/2}px"${r.love?' aria-label="情侶'+(r.label?"："+esc(r.label):"")+'"':""}>${r.love?RHEART:""}${esc(r.label||"")}</button>`}placeMap(box,W,H,AH,svg+html)
+placeLabels(box)}function placeLabels(box){const rc=e=>({x:e.offsetLeft,y:e.offsetTop,w:e.offsetWidth,h:e.offsetHeight})
+const hit=(a,b)=>a.x<b.x+b.w+3&&b.x<a.x+a.w+3&&a.y<b.y+b.h+3&&b.y<a.y+a.h+3
+const blocks=[...box.querySelectorAll(".ccard,.unitp,.orgh")].map(e=>{const r=rc(e)
+e.classList.contains("ctr")&&(r.x-=r.w/2)
+return r})
+const lbs=[...box.querySelectorAll(".rlabel[data-l]")],segs=lbs.map(e=>e.dataset.l.split(",").map(Number))
+const segHit=(r,[x1,y1,x2,y2])=>{const L=r.x,R=r.x+r.w,T=r.y,B=r.y+r.h
+let t0=0,t1=1
+const dx=x2-x1,dy=y2-y1
+for(const[p,q]of[[-dx,x1-L],[dx,R-x1],[-dy,y1-T],[dy,B-y1]])if(p===0){if(q<0)return!1}else{const t=q/p
+if(p<0){if(t>t1)return!1
+t>t0&&(t0=t)}else{if(t<t0)return!1
+t<t1&&(t1=t)}}return!0}
+const ts=[.5]
+for(let k=.04;k<.47;k+=.04)ts.push(+(.5-k).toFixed(2),+(.5+k).toFixed(2))
+lbs.forEach((lb,i)=>{const[x1,y1,x2,y2]=segs[i],w=lb.offsetWidth,h=lb.offsetHeight,up=lb.querySelector(".rh")&&!lb.classList.contains("solo")?12:0
+const at=t=>{const cx=x1+(x2-x1)*t,cy=y1+(y2-y1)*t
+return[cx,cy,{x:cx-w/2,y:cy-h/2-up,w:w,h:h+up}]}
+const others=segs.filter((_,k)=>k!==i)
+let best=null
+for(const strict of[!0,!1]){for(const t of ts){const c=at(t)
+if(!blocks.some(b=>hit(c[2],b))&&(!strict||!others.some(sg=>segHit(c[2],sg)))){best=c
+break}}if(best)break}best||(best=at(.5))
+lb.style.left=best[0]+"px"
+lb.style.top=best[1]+"px"
+blocks.push(best[2])})}function openPanel(html){$("rpin").innerHTML=html
+$("rp").classList.add("on")
+$("rpin").scrollTop=0
+$("rpx").focus()}const closePanel=()=>$("rp").classList.remove("on")
+function charPanel(id){const c=charById(id)
+if(!c)return
+const af=affil(c)
+openPanel(`<div class="rph">${photo(c)}<div><h3>${esc(c.name)}</h3><div class="stamps">${af.map(affStamp).join("")}</div><a class="maplink" href="#${esc(c.id)}">詳細 →</a></div>${affLogo(c)?`<img class="afflogo" src="${esc(src(affLogo(c)))}" alt="">`:""}</div>\n    <div class="psub">${relList(c,"theirs")}</div>`)}function pairPanel(rid){const w=works[relW]
+const r=(w?.rels||[]).find(x=>x.id===rid)
+if(!r)return
+const a=charById(r.a),b=charById(r.b)
+a&&b&&openPanel(`<div class="pairh"><a href="#${esc(a.id)}">${mini(a)}<b>${esc(a.name)}</b></a>${relTag(r)||'<span class="stamp">關係</span>'}<a href="#${esc(b.id)}">${mini(b)}<b>${esc(b.name)}</b></a></div>\n    ${r.ab?say(a,r.ab):""}${r.ba?say(b,r.ba,"",!0):""}`)}let relW=null,relO=null
+function render(){const id=decodeURIComponent(location.hash.slice(1))
+const m=/^rel-([^-]+)(?:-(.+))?$/.exec(id),rw=m&&works[m[1]]
+relW=rw?rw.id:null
+relO=rw&&m[2]||null
+const gm=!rw&&/^gal-(.+)$/.exec(id),gw=gm&&works[gm[1]]
+const c=!rw&&!gw&&id&&D.characters.find(x=>x.id===id&&visible(x))
+document.body.classList.toggle("wide",!!c||!!rw||!!gw)
+$("app").innerHTML=safe("頁面",()=>rw?renderRelOverview(rw):gw?renderGallery(gw):c?renderChar(c):renderList())
+document.title=gw?gw.name+"的相關創作｜腦迴迷走":rw?rw.name+"的人際關係｜腦迴迷走":c?c.name+"｜腦迴迷走":"原創作品｜腦迴迷走"
+if(rw)try{drawAll(rw)
+if(relO){const t=$("sec-"+relO)
+t&&setTimeout(()=>scrollTo(0,t.getBoundingClientRect().top+scrollY-12),0)}}catch(e){console.error(e)
+const b=$("relmap")
+b&&(b.innerHTML=oops("關係圖",e))}if(gw)try{setupGallery(gw)}catch(e){console.error(e)}if(c){try{setupViewer(c)}catch(e){console.error(e)
+const s=$("stage")
+s&&(s.outerHTML=oops("圖片檢視",e))}document.querySelectorAll("[data-z]").forEach(st=>{try{zoomable(st)}catch(e){console.error(e)}})}const qi=$("q")
+qi&&qi.addEventListener("input",e=>{q=e.target.value
+refresh()})}document.addEventListener("click",async e=>{if(e.target.closest("#rpx")||e.target.id==="rp"){closePanel()
+return}const rc=e.target.closest("[data-rc]")
+if(rc){charPanel(rc.dataset.rc)
+return}const rr=e.target.closest("[data-rr]")
+if(rr){pairPanel(rr.dataset.rr)
+return}const ch=e.target.closest(".wtab")
+if(ch){filter=ch.dataset.w
+refresh()
+return}const gb=e.target.closest("[data-g]")
+gb&&V&&V.show(+gb.dataset.g)})
+addEventListener("hashchange",()=>{closePanel()
+render()
+HP.afterNav()})
+let rzT
+addEventListener("resize",()=>{V&&$("stage")&&V.fit()
+clearTimeout(rzT)
+rzT=setTimeout(()=>{!relW||drawAll(works[relW])},150)})
+document.addEventListener("keydown",e=>{e.key==="Escape"&&closePanel()});(async()=>{try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"})
+if(!r.ok)throw new Error("data.json "+r.status)
+D=await r.json()}catch(e){$("app").innerHTML='<div class="oops">資料載入失敗，請檢查網路後重新整理。</div>'
+return}migrate(D)
+indexWorks()
+render()})()
+
+});
+</script>
+<script>
+new MutationObserver(()=>{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1'+(document.body.classList.contains('editing')?', maximum-scale=1':'')}).observe(document.body,{attributes:true,attributeFilter:['class']});
+</script>
+<script>{const s=document.createElement('script');s.src='../assets/menu.js?'+Date.now();s.dataset.menu='';document.body.appendChild(s)}</script>
+<script src="../assets/paper.js"></script>
+</body>
+</html>

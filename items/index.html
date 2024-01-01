@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="腦迴迷走歷年的刊物與周邊：介紹、試閱、場次紀錄和通販資訊。">
+<title>刊物/周邊｜腦迴迷走</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="../assets/archive.css">
+<style>
+.ihead{padding:18px 2px 2px}
+.ihead h1{margin:4px 0 0;font:900 30px/1.25 "Noto Serif TC",serif}
+.binfo{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+@media(min-width:700px){.binfo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.binfo .sheet{margin:0;border:0;box-shadow:0 10px 24px -14px var(--shadow)}
+.binfo h2{margin:0 0 6px;font:700 17px "Noto Serif TC",serif}
+.next b{display:block;font:700 18px/1.5 "Noto Serif TC",serif}
+.next .booth{display:inline-block;margin-left:6px;padding:0 8px;border-radius:3px;background:var(--acc);color:var(--acc-ink);font:700 13px/1.7 "Noto Sans TC","PingFang TC",sans-serif;vertical-align:2px}
+.next time{font-size:14px;color:var(--mute)}
+.shops{display:grid;gap:6px}
+.shops a{display:flex;align-items:baseline;gap:8px;min-height:40px;align-items:center;text-decoration:none;font-weight:700}
+.shops a i{font-style:normal;color:var(--acc)}
+.shops a small{font-weight:400;font-size:13px;color:var(--mute)}
+.drawer{position:relative;margin-top:40px;background:var(--folder);border-radius:0 14px 14px 14px;padding:16px 14px 18px}
+.drawer+.drawer{margin-top:44px}
+.dtab{position:absolute;left:0;top:-28px;width:84px;height:30px;background:var(--folder);border-radius:10px 14px 0 0}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.dh h2{margin:0;font:700 20px "Noto Serif TC",serif}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 14px}
+@media(min-width:600px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bgrid.goods{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+@media(min-width:760px){.bgrid.goods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1100px){.bgrid.goods{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bk{display:block;padding:10px 10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:3px;box-shadow:0 10px 20px -14px var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s}
+.bk:hover{transform:translateY(-2px) rotate(-.4deg)}
+.cov{aspect-ratio:297/210;margin:4px 2px 12px;transform:rotate(-.6deg)}
+.bk:nth-child(even) .cov{transform:rotate(.6deg)}
+.cov img{object-position:center}
+.bk .meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:start}
+.cov::after{display:none}
+.cov .ph{font-size:18px;padding:10px;text-align:center;line-height:1.4}
+.goods .cov{aspect-ratio:1}
+.goods .cov img{object-fit:contain;object-position:center;background:var(--paper)}
+.bk time,.bh2 time{display:block;font:500 12px "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.04em;color:var(--mute)}
+.bk h3{margin:2px 0 0;font:900 17px/1.35 "Noto Serif TC",serif}
+.bk p{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.5}
+.bk .stamps{margin-top:6px;gap:4px}
+.bk .meta>.stamps{justify-content:flex-end;margin-top:20px;max-width:9em}
+.goods .bk .meta{grid-template-columns:minmax(0,1fr)}
+.goods .bk .meta>.stamps{justify-content:flex-start;margin-top:6px;max-width:none}
+.stamp.r18{border-color:var(--warn);color:var(--warn);font-weight:700}
+.stamp.so{border-style:dashed}
+.evs{display:grid;gap:14px}
+.evd>summary{list-style:none;cursor:pointer}
+.evd>summary::-webkit-details-marker{display:none}
+.evd .dh .lab i{display:inline-block;margin-left:8px;font-style:normal;transition:transform .2s}
+.evd[open] .dh .lab i{transform:rotate(180deg)}
+.evd .evall{display:none}.evd[open] .evall{display:grid}.evd[open] .evone{display:none}
+.np+.np{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.evmore{justify-self:center;font-size:13px;color:var(--mute)}
+.evone .ev a{pointer-events:auto}
+.circ{display:block;font-size:14px;color:var(--mute)}
+.evy{display:grid;grid-template-columns:4em minmax(0,1fr);gap:10px}
+.evy>b{font:700 18px "Noto Serif TC",serif;color:var(--mute)}
+.evl{display:grid;gap:2px}
+.ev{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:36px;font-size:15px}
+.ev time{flex:none;width:3.4em;font-size:13px;color:var(--mute)}
+.ev a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink)}
+.ev a i{font-style:normal;color:var(--acc)}
+.ev a:hover,.ev a:focus-visible{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.ev .booth{font-size:12px;padding:0 6px;border:1px solid var(--gray);border-radius:3px;color:var(--mute)}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 24px 0 4px;margin-left:-4px;font-size:14px!important;text-decoration:none}
+.dossier{position:relative;margin-top:36px;background:var(--folder);border-radius:0 14px 14px 14px;padding:14px}
+.dossier>.dtab{position:absolute;left:0;top:-28px;width:84px;height:30px;background:var(--folder);border-radius:10px 14px 0 0}
+.bcols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.bcols>.sheet{margin:0}
+.bcols:not(.two){max-width:820px}
+@media(min-width:820px){.bcols.two{grid-template-columns:minmax(0,10fr) minmax(0,11fr);align-items:start}.bcols.two .vw{position:sticky;top:12px}}
+.bhero{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.bhero .cov{width:100%;max-width:620px;margin:4px 0 0}
+.bhero.goods{grid-template-columns:120px minmax(0,1fr);gap:18px}
+.bhero.goods .cov{aspect-ratio:1;width:120px}
+@media(min-width:820px){.bhero.goods{grid-template-columns:170px minmax(0,1fr)}.bhero.goods .cov{width:170px}}
+.bhero h2{margin:2px 0 6px;font:900 clamp(24px,7vw,34px)/1.2 "Noto Serif TC",serif}
+.bhero .sub{margin:0;font-size:15px}
+.spec{margin:8px 0 0;font-size:15px}
+.lks{display:flex;flex-wrap:wrap;gap:2px 4px;margin:14px 0 0 -8px}
+.lk{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 8px;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink)}
+.lk i{font-style:normal;color:var(--acc);font-weight:700}
+.lk:hover,.lk:focus-visible{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:3px}
+.bdesc{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;white-space:pre-line}
+.bsheet{padding:14px}
+.bhero2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.bhero2 .cov{width:100%;margin:2px 0 0;transform:rotate(-.4deg)}
+.bhero2 h2{margin:2px 0 4px;font:900 clamp(22px,6vw,30px)/1.25 "Noto Serif TC",serif}
+.bhero2 .sub{margin:0;font-size:15px;color:var(--mute)}
+.bhero2 .lks{margin-top:44px}
+.bhero2 .btags{margin-top:14px}
+.mrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.langsw{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg)}
+.langsw button{min-height:34px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mute);font-size:13px;cursor:pointer}
+.langsw button[aria-pressed=true]{background:var(--ink);color:var(--paper);font-weight:700}
+.stamp.tg{border-left:4px solid var(--acc);color:var(--ink)}
+.stamp.tg.so{border-left-color:var(--gray);color:var(--mute)}
+.r18t{margin-left:8px;color:var(--warn);font-size:.48em;vertical-align:baseline}
+.bhero2 .bdesc{margin-top:44px;padding-top:0;border-top:0}
+.bhero2.goods .cov{aspect-ratio:1;max-width:360px}
+@media(min-width:820px){.bhero2{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}.bhero2.goods{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+body.itempage:not(.editing) .wrap{padding-bottom:0}
+body.itempage .totop{display:none!important}
+.reader{margin:28px calc(50% - 50vw + var(--navw,0px)/2) 0;padding:16px 0 20px;background:#2B2A27;color:#EDE9E0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.reader .rbook{flex:1}
+.reader .rhead,.reader .rprog{width:100%;box-sizing:border-box}
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;max-width:1120px;margin:0 auto 12px;padding:0 16px}
+.rhead h2{margin:0;font:700 18px "Noto Serif TC",serif;letter-spacing:.14em}
+.rhead .lab{color:#BDB8AD;font-size:13px}
+.rbook{position:relative;-webkit-user-select:none;user-select:none}
+.rscroll{display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.rscroll::-webkit-scrollbar{display:none}
+.rscroll.grabbing{cursor:grabbing}
+.rscroll img{flex:none;display:block;width:auto;max-width:none;margin:0 auto;background:#fff;box-shadow:0 10px 28px -12px rgba(0,0,0,.6);-webkit-user-drag:none;pointer-events:none}
+.rprog{display:flex;max-width:1120px;height:3px;margin:14px auto 0;background:rgba(255,255,255,.15)}
+.rprog i{display:block;height:100%;background:var(--acc);transition:width .2s}
+.reader.gview{height:100vh;height:100dvh;min-height:420px}
+.gview .rhead{margin-bottom:8px}
+.gstage{flex:1;min-height:0;position:relative;width:100%;max-width:1120px;margin:0 auto;overflow:hidden;touch-action:none;cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.gstage.nozoom{cursor:default}.gstage.zoomed{cursor:grab}.gstage.grabbing{cursor:grabbing}
+.gstage img{position:absolute;max-width:none;max-height:none;display:block;-webkit-user-drag:none;pointer-events:none}
+.gstage img.anim{transition:width .18s ease-out,height .18s ease-out,left .18s ease-out,top .18s ease-out}
+.gnav{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:12px;font-size:14px;color:#BDB8AD;font-variant-numeric:tabular-nums}
+.gnav button{width:56px;height:48px;border:1px solid rgba(255,255,255,.22);border-radius:8px;background:none;color:#EDE9E0;font-size:24px;line-height:1;cursor:pointer}
+.gnav button:disabled{opacity:.3;cursor:default}
+.gnav span{min-width:4.5em;text-align:center}
+.pgrid .pt{padding:0;border:2px solid transparent;background:var(--stage);overflow:hidden;aspect-ratio:1;cursor:pointer}
+.pgrid .pt[aria-current=true]{border-color:var(--acc)}
+.pgrid .pt img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.tog{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true],.tog[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper);font-weight:700}
+.tog.r18[aria-pressed=true]{border-color:var(--warn);background:var(--warn);color:#fff}
+.tog.so[aria-pressed=true]{border-style:dashed;background:var(--folder);color:var(--ink);border-color:var(--ink)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.covedit{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.covedit .cov{width:100%;max-width:420px;margin:0}
+.covedit.goods{grid-template-columns:120px minmax(0,1fr);align-items:center}
+.covedit.goods .cov{width:120px;aspect-ratio:1}
+.covedit .tools{flex-direction:row!important}
+.lrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) 44px;gap:6px;margin-top:8px}
+.erow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 44px;gap:6px;margin-top:8px}
+.erow2{grid-column:2/3;display:grid;grid-template-columns:5em minmax(0,1fr);gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{min-height:34px;padding:0 12px;border:1px dashed var(--gray);border-radius:999px;background:transparent;color:var(--ink);font-size:13px;cursor:pointer}
+.pstage{display:flex;align-items:center;justify-content:center;height:260px;background:var(--stage);border:1px solid var(--line);margin-bottom:10px}
+.pstage img{max-width:100%;max-height:100%;display:block}
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.pgrid .pt{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.pgrid .pt img{pointer-events:none}
+.pgrid .pt.dragging{opacity:.55;outline:2px dashed var(--ink);outline-offset:1px}
+.ed{margin:12px auto 0}
+.edtitle{font:700 17px "Noto Serif TC",serif}
+</style>
+<link rel="stylesheet" href="../assets/paper.css">
+<script src="../assets/cover.js"></script>
+</head>
+<body>
+<div class="top"><a class="brand" href="../"><img class="logo" src="../img/logo.png" alt="腦迴迷走" style="height:105px;width:auto"></a></div>
+<div class="wrap" id="app"><p class="empty">載入中…</p></div>
+
+<script src="../assets/core.js"></script>
+<script>
+HP.open('items',()=>{
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
+const oops=(where,e)=>'<div class="oops">這部分暫時無法顯示，請稍後再試。</div>'
+const safe=(where,fn)=>{try{return fn()}catch(e){console.error(e)
+return oops(where,e)}}
+const today=()=>{const d=new Date
+return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+let D={info:{shops:[]},items:[],events:[]}
+const KINDS=[["book","刊物"],["goods","周邊"],["free","其他"]]
+const kindName=k=>(KINDS.find(x=>x[0]===k)||KINDS[0])[1]
+const upl={}
+const src=p=>upl[p]||p
+const visible=x=>!!x&&!0
+const LANGS=[["zh","中文"],["ja","日本語"],["en","English"],["ko","한국어"]]
+const langName=c=>(LANGS.find(x=>x[0]===c)||[c,c])[1]
+let LANG=(()=>{try{return localStorage.getItem("items-lang")||"zh"}catch(e){return"zh"}})()
+const langsOf=it=>["zh",...LANGS.map(x=>x[0]).filter(c=>c!=="zh"&&it.langs&&it.langs[c])]
+const viewOf=(it,lang)=>{const L=lang!=="zh"&&it.langs&&it.langs[lang]
+return L?{...it,title:L.title||it.title,desc:L.desc||"",links:L.links||[],soldout:!!L.soldout,noSample:!!L.noSample,pics:L.pics&&L.pics.length?L.pics:it.pics,cover:L.cover||it.cover,coverThumb:L.cover?L.coverThumb:it.coverThumb,lang:lang}:it}
+const norm=R=>{R.info=R.info||{}
+R.info.shops=R.info.shops||[]
+R.items=R.items||[]
+R.events=R.events||[]
+R.plan=R.plan||[]
+for(const it of R.items){it.links=it.links||[]
+it.pics=it.pics||[]
+it.kind=it.kind||"book"
+it.langs=it.langs||{}
+for(const L of Object.values(it.langs)){L.links=L.links||[]
+L.pics=L.pics||[]}}return R}
+const fmtDate=d=>String(d||"").replace(/-/g,".")
+const byDate=(a,b)=>String(b.date||"").localeCompare(String(a.date||""))
+const covImg=(it,big)=>it.cover?`<img src="${esc(src(big?it.cover:it.coverThumb||it.cover))}" alt="" loading="lazy">`:`<div class="ph">${esc(it.title||"未命名")}</div>`
+const stampsOf=it=>`${it.r18?'<span class="stamp r18">R18</span>':""}${it.soldout?'<span class="stamp so">已完售</span>':""}`
+const specOf=it=>[it.price!==""&&it.price!=null?"NT"+it.price:"",it.pages?it.pages+"p":"",it.spec||""].filter(Boolean).join(" / ")
+function card(it0){const it=viewOf(it0,langsOf(it0).includes(LANG)?LANG:"zh")
+return`<a class="bk" href="#${esc(it.id)}"><div class="photo cov">${covImg(it)}</div>\n    <div class="meta"><div>${it.date?`<time>${esc(fmtDate(it.date))}</time>`:""}<h3>${esc(it.title||"（未命名）")}</h3>${it.cast?`<p>${esc(it.cast)}</p>`:""}</div>\n    ${stampsOf(it)?`<div class="stamps">${stampsOf(it)}</div>`:""}</div></a>`}const upcoming=()=>D.plan.filter(p=>!p.date||p.date>=today()).sort((a,b)=>String(a.date||"9").localeCompare(String(b.date||"9")))
+const archived=P=>P.filter(p=>p.date&&p.date<today()).map(p=>({id:p.id||"e"+p.date.replace(/-/g,""),date:p.date,name:p.name||"",booth:p.booth||"",url:p.url||""}))
+const allEvents=()=>[...D.events,...archived(D.plan)].sort(byDate)
+function renderInfo(){const nx=upcoming(),sh=D.info.shops.filter(s=>s.name||s.url)
+return nx.length||sh.length?`<div class="binfo">${nx.length?`<section class="sheet next"><h2>直參預定</h2>${nx.map(e=>`<div class="np"><time>${esc(fmtDate(e.date))}</time><b>${esc(e.name)}${e.booth?`<span class="booth">${esc(e.booth)}</span>`:""}</b>${e.circle?`<span class="circ">${esc(e.circle)}</span>`:""}${e.url?`<a class="lk" style="margin-top:6px" href="${esc(e.url)}" target="_blank" rel="noopener">攤位宣傳<i>${HP.ico(!0)}</i></a>`:""}</div>`).join("")}</section>`:""}\n    ${sh.length?`<section class="sheet"><h2>通販</h2><div class="shops">${sh.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}<i>${HP.ico(!0)}</i>${s.note?`<small>${esc(s.note)}</small>`:""}</a>`).join("")}</div></section>`:""}</div>`:""}let EVO=!1
+const evRow=e=>`<div class="ev"><time>${esc(String(e.date||"").slice(5).replace("-","/"))}</time><span>${esc(e.name)}</span>${e.booth?`<span class="booth">${esc(e.booth)}</span>`:""}${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener">宣傳噗<i>${HP.ico(!0)}</i></a>`:""}</div>`
+function renderEvents(){const ev=allEvents()
+if(!ev.length)return""
+const ys=[]
+for(const e of ev){const y=String(e.date||"").slice(0,4)||"—"
+let g=ys.find(x=>x.y===y)
+g||ys.push(g={y:y,l:[]})
+g.l.push(e)}const yr=g=>`<div class="evy"><b>${esc(g.y)}</b><div class="evl">${g.l.map(evRow).join("")}</div></div>`
+return`<details class="drawer evd"${EVO?" open":""}><summary><span class="dtab" aria-hidden="true"></span><div class="dh"><h2>場次紀錄</h2><span class="lab"><i aria-hidden="true">▾</i></span></div>\n    <div class="sheet evs evone">${yr({y:ys[0].y,l:[ev[0]]})}<span class="evmore">展開全部 ▾</span></div></summary><div class="sheet evs evall">${ys.map(yr).join("")}</div></details>`}function renderList(){let h='<header class="ihead"><h1>刊物/周邊</h1></header>'
+h+=safe("場次與通販",renderInfo)
+for(const[k,name]of KINDS){const l=D.items.filter(it=>it.kind===k&&visible(it))
+if(!l.length)continue
+const dated=l.filter(i=>i.date).sort(byDate),rest=l.filter(i=>!i.date)
+h+=safe(name,()=>`<div class="drawer"><span class="dtab" aria-hidden="true"></span><div class="dh"><h2>${name}</h2></div><div class="bgrid${k==="book"?"":" goods"}">${[...dated,...rest].map(card).join("")}</div></div>`)}D.items.some(visible)||(h+='<p class="empty">還沒有任何項目</p>')
+h+=safe("場次紀錄",renderEvents)
+return h}function renderItem(it0){const av=langsOf(it0),cur=av.includes(LANG)?LANG:"zh",it=viewOf(it0,cur)
+const g=it.pics||[],book=it.kind==="book"
+const sw=av.length>1?`<div class="langsw" role="group" aria-label="語言">${av.map(c=>`<button type="button" data-lang="${c}" aria-pressed="${c===cur}" lang="${c}">${langName(c)}</button>`).join("")}</div>`:""
+const links=it.links.filter(l=>l.url)
+return`<div class="navrow"><a class="back lab" href="#">← 刊物/周邊</a></div>\n  <div class="dossier"><span class="dtab" aria-hidden="true"></span>\n    <div class="sheet bsheet"><div class="bhero2${book?"":" goods"}"><div class="photo cov">${covImg(it,!0)}</div><div class="bmeta">\n      <div class="mrow"><span class="lab">${kindName(it.kind)}${it.date?"・"+esc(fmtDate(it.date)):""}</span>${sw}</div>\n      <h2${cur!=="zh"?` lang="${cur}"`:""}>${esc(it.title||"（未命名）")}${it.r18?'<span class="r18t">R18</span>':""}</h2>\n      ${(()=>{const t=[it.cast,specOf(it)].filter(Boolean).map(x=>`<span class="stamp tg">${esc(x)}</span>`).join("")+(it.soldout?'<span class="stamp tg so">已完售</span>':"")
+return t?`<div class="stamps btags">${t}</div>`:""})()}\n      ${it.desc?`<p class="bdesc"${cur!=="zh"?` lang="${cur}"`:""}>${esc(it.desc)}</p>`:""}\n      ${links.length?`<div class="lks">${links.map(l=>`<a class="lk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label||"連結")}<i>${HP.ico(!0)}</i></a>`).join("")}</div>`:""}</div></div></div></div>\n  ${g.length?book?`<section class="reader" aria-label="試閱" data-nobar><div class="rhead">${it.noSample?"<span></span>":"<h2>SAMPLE</h2>"}<span class="lab" id="rpg"></span></div>\n    <div class="rbook" id="rbook"><div class="rscroll" id="rscroll" tabindex="0" aria-label="試閱頁面：點左右兩邊翻頁，比畫面寬的圖可以左右拖曳"></div>\n</div>\n    <div class="rprog"><i id="rprog"></i></div></section>`:`<section class="reader gview" aria-label="圖片" data-nobar><div class="rhead">${it.noSample?"<span></span>":"<h2>SAMPLE</h2>"}<span></span></div>\n    <div class="gstage" id="stage" tabindex="0" aria-label="圖片：點一下放大，雙指也可以縮放"><img id="vimg" alt=""></div>\n    ${g.length>1?'<div class="gnav"><button type="button" id="gPrev" aria-label="上一張">‹</button><span id="gNo"></span><button type="button" id="gNext" aria-label="下一張">›</button></div>':""}</section>`:""}`}let RD=null
+function setupReader(it){RD=null
+const box=$("rbook")
+if(!box)return
+const g=it.pics,rtl=(it.dir||"rtl")==="rtl",sc=$("rscroll")
+let i=0,dragged=!1
+const pre=k=>{if(g[k]){const im=new Image
+im.src=src(g[k].src)}}
+const rd=box.closest(".reader")
+const avail=()=>{const cs=getComputedStyle(rd)
+let chrome=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)
+for(const el of rd.children)if(el!==box){const c=getComputedStyle(el)
+chrome+=el.offsetHeight+parseFloat(c.marginTop)+parseFloat(c.marginBottom)}return Math.max(260,Math.floor(innerHeight-chrome))}
+const imgH=A=>matchMedia("(min-width:820px)").matches?A:Math.min(A,sc.clientWidth*1.414)
+const over=()=>sc.scrollWidth-sc.clientWidth
+const toStart=()=>{sc.scrollLeft=rtl?sc.scrollWidth:0}
+function draw(keep){const A=avail()
+sc.style.height=A+"px"
+let img=sc.querySelector("img")
+if(!img||img.dataset.i!=i){sc.innerHTML=`<img src="${esc(src(g[i].src))}" alt="第 ${i+1} 頁" draggable="false" data-i="${i}">`
+img=sc.firstChild
+img.onload=()=>toStart()
+keep=!1}img.style.height=Math.round(imgH(A))+"px"
+keep||toStart()
+$("rpg").textContent=i+1+" / "+g.length
+const pr=$("rprog")
+pr.style.width=(i+1)/g.length*100+"%"
+pr.style.marginLeft=rtl?"auto":"0"
+pre(i+1)
+pre(i-1)}const go=d=>{const ni=i+d
+if(!(ni<0||ni>=g.length)){i=ni
+draw()}}
+const side=s=>go(s==="l"===rtl?1:-1)
+sc.addEventListener("click",e=>{if(dragged){dragged=!1
+return}const r=sc.getBoundingClientRect()
+side(e.clientX-r.left<r.width/2?"l":"r")})
+let md=null
+sc.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&!e.button){md={x:e.clientX,s:sc.scrollLeft}
+dragged=!1
+e.preventDefault()}})
+addEventListener("pointermove",e=>{if(!md)return
+const dx=e.clientX-md.x
+if(Math.abs(dx)>4){dragged=!0
+sc.classList.add("grabbing")}sc.scrollLeft=md.s-dx})
+addEventListener("pointerup",()=>{if(md){md=null
+sc.classList.remove("grabbing")}})
+let T=null
+sc.addEventListener("touchstart",e=>{const t=e.touches[0]
+T={x:t.clientX,y:t.clientY,s:sc.scrollLeft,ax:null}},{passive:!0})
+sc.addEventListener("touchmove",e=>{if(!T)return
+const t=e.touches[0],dx=t.clientX-T.x,dy=t.clientY-T.y
+T.ax===null&&Math.abs(dx)+Math.abs(dy)>8&&(T.ax=Math.abs(dx)>Math.abs(dy)?"x":"y")
+T.ax==="x"&&over()>8&&(sc.scrollLeft=T.s-dx)},{passive:!0})
+sc.addEventListener("touchend",e=>{if(!T)return
+const t=e.changedTouches[0],dx=t.clientX-T.x,dy=t.clientY-T.y,o=over(),s0=T.s
+T=null
+if(Math.abs(dx)<30||Math.abs(dx)<Math.abs(dy))return
+const room=o<=8?0:dx>0?s0:o-s0
+room<=4&&side(dx>0?"l":"r")},{passive:!0})
+RD={draw:()=>draw(!0),side:side}
+draw()}addEventListener("keydown",e=>{const R=RD||V
+if(R&&!e.target.closest?.("input,textarea"))if(e.key==="ArrowLeft"){e.preventDefault()
+R.side("l")}else if(e.key==="ArrowRight"){e.preventDefault()
+R.side("r")}})
+addEventListener("resize",()=>{RD&&$("rscroll")&&RD.draw()})
+let V=null
+function setupViewer(g){V=null
+const stage=$("stage")
+if(!stage||!g.length)return
+const img=$("vimg"),Z={s:1,x:0,y:0}
+let gi=0
+const base=()=>{const W=stage.clientWidth,H=stage.clientHeight,nw=img.naturalWidth||W,nh=img.naturalHeight||H,k=Math.min(W/nw,H/nh)
+return[nw*k,nh*k,W,H]}
+const MAX=()=>{const[bw]=base()
+return Math.max(1,(img.naturalWidth||bw)/HP.dpr()/bw)}
+const apply=anim=>{img.classList.toggle("anim",!!anim)
+const[bw,bh,W,H]=base(),w=bw*Z.s,h=bh*Z.s
+Object.assign(img.style,{width:w+"px",height:h+"px",left:(W-w)/2+Z.x+"px",top:(H-h)/2+Z.y+"px"})
+stage.classList.toggle("zoomed",Z.s>1.01)
+stage.classList.toggle("nozoom",MAX()<1.02)}
+const clamp=()=>{const[bw,bh,W,H]=base(),mx=Math.max(0,(bw*Z.s-W)/2),my=Math.max(0,(bh*Z.s-H)/2)
+Z.x=Math.min(mx,Math.max(-mx,Z.x))
+Z.y=Math.min(my,Math.max(-my,Z.y))}
+const zoomAt=(ns,px,py,anim)=>{ns=Math.min(MAX(),Math.max(1,ns))
+Z.x=px-(px-Z.x)*ns/Z.s
+Z.y=py-(py-Z.y)*ns/Z.s
+Z.s=ns
+if(ns===1){Z.x=0
+Z.y=0}clamp()
+apply(anim)}
+const rel=(cx,cy)=>{const r=stage.getBoundingClientRect()
+return[cx-r.left-r.width/2,cy-r.top-r.height/2]}
+const reset=anim=>{Z.s=1
+Z.x=0
+Z.y=0
+apply(anim)}
+const toggle=(cx,cy)=>{const[px,py]=rel(cx,cy)
+Z.s>1.01?reset(!0):zoomAt(2.5,px,py,!0)}
+const show=i=>{if(i<0||i>=g.length)return
+gi=i
+const ns=src(g[gi].src)
+if(img.getAttribute("src")!==ns){img.style.visibility="hidden"
+img.src=ns}reset(!1)
+img.alt="第 "+(gi+1)+" 張"
+if($("gNo")){$("gNo").textContent=gi+1+" / "+g.length
+$("gPrev").disabled=gi===0
+$("gNext").disabled=gi===g.length-1}for(const k of[gi+1,gi-1])g[k]&&((new Image).src=src(g[k].src))}
+img.onload=()=>{clamp()
+apply(!1)
+img.style.visibility=""}
+if($("gPrev")){$("gPrev").onclick=()=>show(gi-1)
+$("gNext").onclick=()=>show(gi+1)}stage.addEventListener("wheel",e=>{if(Z.s<=1.01&&!e.ctrlKey)return
+e.preventDefault()
+const[px,py]=rel(e.clientX,e.clientY)
+zoomAt(Z.s*Math.exp(.0018*-e.deltaY),px,py,!1)},{passive:!1})
+const P=new Map
+let pinch=null,swipe=null,lastTap=0
+stage.addEventListener("pointerdown",e=>{if(!(e.button>0)){stage.setPointerCapture(e.pointerId)
+P.set(e.pointerId,{x:e.clientX,y:e.clientY})
+if(P.size===2){const[a,b]=[...P.values()]
+pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s:Z.s,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}
+swipe=null}else if(P.size===1){swipe={x0:e.clientX,y0:e.clientY,type:e.pointerType,moved:!1}
+Z.s>1.01&&stage.classList.add("grabbing")}}})
+stage.addEventListener("pointermove",e=>{const p=P.get(e.pointerId)
+if(!p)return
+const dx=e.clientX-p.x,dy=e.clientY-p.y
+p.x=e.clientX
+p.y=e.clientY
+if(P.size===2&&pinch){const[a,b]=[...P.values()]
+const d=Math.hypot(a.x-b.x,a.y-b.y),mx=(a.x+b.x)/2,my=(a.y+b.y)/2
+Z.x+=mx-pinch.mx
+Z.y+=my-pinch.my
+pinch.mx=mx
+pinch.my=my
+const[px,py]=rel(mx,my)
+zoomAt(pinch.s*d/pinch.d,px,py,!1)
+return}if(swipe){Math.abs(e.clientX-swipe.x0)+Math.abs(e.clientY-swipe.y0)>8&&(swipe.moved=!0)
+if(Z.s>1.01){Z.x+=dx
+Z.y+=dy
+clamp()
+apply(!1)}else swipe.type!=="mouse"&&Math.abs(e.clientY-swipe.y0)>Math.abs(e.clientX-swipe.x0)&&scrollBy(0,-dy)}})
+const end=e=>{if(P.has(e.pointerId)){P.delete(e.pointerId)
+stage.classList.remove("grabbing")
+P.size<2&&(pinch=null)
+if(P.size===1){const[p]=[...P.values()]
+swipe={x0:p.x,y0:p.y,type:e.pointerType,moved:!0}}if(P.size===0&&swipe){const ddx=e.clientX-swipe.x0,ddy=e.clientY-swipe.y0
+if(e.type==="pointercancel");else if(Z.s<=1.01&&swipe.type!=="mouse"&&Math.abs(ddx)>60&&Math.abs(ddx)>Math.abs(ddy)*1.3)show(gi+(ddx<0?1:-1))
+else if(!swipe.moved)if(swipe.type==="mouse")toggle(e.clientX,e.clientY)
+else{const now=Date.now()
+if(now-lastTap<320){toggle(e.clientX,e.clientY)
+lastTap=0}else lastTap=now}swipe=null}}}
+stage.addEventListener("pointerup",end)
+stage.addEventListener("pointercancel",end)
+V={show:show,side:s=>show(gi+(s==="l"?-1:1)),fit:()=>{clamp()
+apply(!1)}}
+show(0)}document.addEventListener("focusin",e=>{})
+document.addEventListener("input",e=>{e.target})
+function render(){const id=decodeURIComponent(location.hash.slice(1)),it=id&&D.items.find(x=>x.id===id&&visible(x))
+document.body.classList.toggle("wide",!!it)
+document.body.classList.toggle("itempage",!!it)
+$("app").innerHTML=safe("頁面",()=>it?renderItem(it):renderList())
+document.title=(it?it.title+"｜":"")+"刊物/周邊｜腦迴迷走"
+RD=null
+V=null
+if(it){const v=viewOf(it,langsOf(it).includes(LANG)?LANG:"zh")
+if(v.pics.length)try{v.kind==="book"?setupReader(v):setupViewer(v.pics)}catch(e){console.error(e)}}}document.addEventListener("click",async e=>{const lb=e.target.closest("[data-lang]")
+if(lb){LANG=lb.dataset.lang
+try{localStorage.setItem("items-lang",LANG)}catch(_){}const y=scrollY
+render()
+scrollTo(0,y)
+return}})
+addEventListener("hashchange",()=>{render()
+HP.afterNav()})
+document.addEventListener("toggle",e=>{e.target.matches?.(".evd")&&(EVO=e.target.open)},!0)
+addEventListener("resize",()=>{V&&$("stage")&&V.fit()});(async()=>{try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"})
+if(!r.ok)throw new Error("data.json "+r.status)
+D=norm(await r.json())}catch(e){$("app").innerHTML='<div class="oops">資料載入失敗，請檢查網路後重新整理。</div>'
+return}render()})()
+
+});
+</script>
+<script>
+new MutationObserver(()=>{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1'+(document.body.classList.contains('editing')?', maximum-scale=1':'')}).observe(document.body,{attributes:true,attributeFilter:['class']});
+</script>
+<script>{const s=document.createElement('script');s.src='../assets/menu.js?'+Date.now();s.dataset.menu='';document.body.appendChild(s)}</script>
+<script src="../assets/paper.js"></script>
+</body>
+</html>
