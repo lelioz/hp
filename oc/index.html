@@ -1641,7 +1641,7 @@ function render(){
   $('app').innerHTML=safe('頁面',()=>rw?renderRelOverview(rw):gw?renderGallery(gw):c?renderChar(c):renderList());
   document.title=gw?gw.name+'的相關創作｜腦迴迷走':rw?rw.name+'的人際關係｜腦迴迷走':c?c.name+'｜腦迴迷走':'原創作品｜腦迴迷走';
   if(rw){try{drawAll(rw);if(relO){const t=$('sec-'+relO);if(t)setTimeout(()=>scrollTo(0,t.getBoundingClientRect().top+scrollY-12),0)}}catch(e){console.error(e);const b=$('relmap');if(b)b.innerHTML=oops('關係圖',e)}}
-  if(isAdmin())$('app').insertAdjacentHTML('afterbegin','<div class="adm"><span class="lab">管理員・只有你看得到</span><button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a></div>');
+  if(isAdmin())$('app').insertAdjacentHTML('afterbegin','<div class="adm"><span class="lab">管理員・只有你看得到</span><button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a>'+HP.outBtn()+'</div>');
   if(gw){try{setupGallery(gw)}catch(e){console.error(e)}}
   if(c){try{setupViewer(c)}catch(e){console.error(e);const s=$('stage');if(s)s.outerHTML=oops('圖片檢視',e)}
     document.querySelectorAll('[data-z]').forEach(st=>{try{zoomable(st)}catch(e){console.error(e)}})}

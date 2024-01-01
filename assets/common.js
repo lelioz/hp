@@ -193,5 +193,24 @@
     if(u.pathname===location.pathname){history.replaceState(null,'',u.pathname);location.reload()}else location.href=u.href},true);
   const pendingEditor=()=>{try{const k=sessionStorage.getItem(OPEN);sessionStorage.removeItem(OPEN);return k}catch(_){return null}};
 
-  window.HP={ico,link,afterNav,commit,dpr,draw,big,ext,capBox,capLoad,adminBar,setLeave,pendingEditor};
+  const BOX='https://lelioz.github.io';
+  if(location.hash==='#ltb'){
+    history.replaceState(null,'',location.pathname);
+    const from=window.opener;
+    if(from&&location.protocol==='https:'){
+      const get=async e=>{
+        if(e.origin!==BOX||e.source!==from||typeof e.data?.ltb!=='string')return;
+        removeEventListener('message',get);
+        try{await crypto.subtle.importKey('pkcs8',Uint8Array.from(atob(e.data.ltb),c=>c.charCodeAt(0)),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt']);
+          sessionStorage.setItem('ltb-key',e.data.ltb);if(e.data.keep===true)localStorage.setItem('ltb-key',e.data.ltb);
+          window.opener=null;location.reload()}catch(_){}
+      };
+      addEventListener('message',get);from.postMessage('ltb-ready',BOX);
+    }
+  }
+  const outBtn=()=>location.origin===BOX?'':'<button class="pill" type="button" data-hpout>登出</button>';
+  document.addEventListener('click',e=>{if(!e.target.closest('[data-hpout]'))return;e.preventDefault();e.stopPropagation();
+    try{for(const k of ['ltb-key','oc-token']){sessionStorage.removeItem(k);localStorage.removeItem(k)}sessionStorage.removeItem('ltb-preview')}catch(_){}location.reload()},true);
+
+  window.HP={outBtn,ico,link,afterNav,commit,dpr,draw,big,ext,capBox,capLoad,adminBar,setLeave,pendingEditor};
 })();

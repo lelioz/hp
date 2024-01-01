@@ -530,7 +530,7 @@ const kvAll=()=>{const H=ED?ED.E.hero:SITE.hero;document.querySelectorAll('[data
 addEventListener('resize',()=>kvAll());
 function renderHome(){
   const s=SITE;let h='';
-  const admBar=cls=>`<div class="adm ${cls}"><span class="lab">管理員・只有你看得到</span><button class="pill" type="button" data-act="edit">✎ 編輯首頁</button><button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a></div>`;
+  const admBar=cls=>`<div class="adm ${cls}"><span class="lab">管理員・只有你看得到</span><button class="pill" type="button" data-act="edit">✎ 編輯首頁</button><button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a>${HP.outBtn()}</div>`;
   if(isAdmin())h+=admBar('adm-top');
   if(s.tagline||s.intro)h+=`<header class="hero">${s.tagline?`<p class="tl"><span class="hl">${esc(s.tagline)}</span></p>`:''}${s.intro?`<p class="intro">${esc(s.intro)}</p>`:''}</header>`;
   const vis=x=>!x.draft||isAdmin();

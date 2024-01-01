@@ -575,7 +575,7 @@ function render(){
   document.body.classList.toggle('itempage',!!it);
   $('app').innerHTML=safe('頁面',()=>it?renderItem(it):renderList());
   document.title=(it?it.title+'｜':'')+'刊物/周邊｜腦迴迷走';
-  if(isAdmin())$('app').insertAdjacentHTML('afterbegin',`<div class="adm"><span class="lab">管理員・只有你看得到</span>${it?'':'<button class="pill" type="button" data-act="new">＋ 新增</button><button class="pill" type="button" data-act="info">✎ 直參、場次與通販</button>'}<button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a></div>`);
+  if(isAdmin())$('app').insertAdjacentHTML('afterbegin',`<div class="adm"><span class="lab">管理員・只有你看得到</span>${it?'':'<button class="pill" type="button" data-act="new">＋ 新增</button><button class="pill" type="button" data-act="info">✎ 直參、場次與通販</button>'}<button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a>${HP.outBtn()}</div>`);
   RD=null;V=null;if(it){const v=viewOf(it,langsOf(it).includes(LANG)?LANG:'zh');if(v.pics.length){try{v.kind==='book'?setupReader(v):setupViewer(v.pics)}catch(e){console.error(e)}}}
 }
 document.addEventListener('click',async e=>{
