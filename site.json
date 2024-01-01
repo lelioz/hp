@@ -1,0 +1,77 @@
+{
+  "name": "腦迴迷走",
+  "tagline": "",
+  "intro": "",
+  "news": [
+    {
+      "date": "",
+      "text": "《美鈴(又!!)消失了》實體通販中",
+      "url": "https://lelioz.github.io/hp/items/#b2025a"
+    }
+  ],
+  "units": [
+    {
+      "title": "原創作品",
+      "desc": "",
+      "href": "oc/"
+    },
+    {
+      "title": "刊物/周邊",
+      "desc": "",
+      "href": "items/",
+      "id": "mx7gnmi4d2o"
+    },
+    {
+      "title": "已公開漫畫",
+      "desc": "CxC",
+      "href": "https://cxc.today/zh/@lelioz/work",
+      "id": "mx7gnnvbe19"
+    }
+  ],
+  "links": [
+    {
+      "label": "噗浪",
+      "url": "https://www.plurk.com/wolf0712",
+      "icon": "img/icon-mx7g1ilt3ja.png"
+    },
+    {
+      "label": "Bluesky",
+      "url": "https://bsky.app/profile/lelioz.bsky.social",
+      "icon": "img/icon-mx7gqpqnmfa.png"
+    },
+    {
+      "label": "Pixiv",
+      "url": "https://www.pixiv.net/users/2691356",
+      "icon": "img/icon-mx7gt30hewh.png"
+    },
+    {
+      "label": "BOOTH電子書",
+      "url": "https://lelioz.booth.pm/",
+      "icon": "img/icon-mx7gbneqecw.png"
+    },
+    {
+      "label": "同人誌中心",
+      "url": "https://www.doujin.com.tw/groups/info/5046/books",
+      "icon": "img/icon-mx8sk5s2uzu.png"
+    }
+  ],
+  "authorBio": "百合 制服 もふもふ",
+  "authorImg": "img/author-mxhnuezwugg.jpg",
+  "authorName": "糯米/Lelioz",
+  "hero": {
+    "img": "img/kv-mxhntqximwb.jpg",
+    "w": 2166,
+    "h": 2165,
+    "d": {
+      "x": 0.5586924186397113,
+      "y": 0.4672406611371994,
+      "z": 1.5683121854901685
+    },
+    "m": {
+      "x": 0.4768946066946076,
+      "y": 0.4859932045509408,
+      "z": 1.8221188003905082
+    },
+    "ink": "light"
+  }
+}
