@@ -155,7 +155,7 @@ details.fd[open]>summary{border-bottom:1px solid var(--line)}
 .hgrid .kv-m{order:0;margin:8px calc(50% - 50vw) 4px}
 @media(max-width:899px){
   body.haskv:not(.editing) .top{position:absolute;top:0;left:0;right:0;z-index:2}
-  body.haskv:not(.editing):not(.kvdark) .top .logo{filter:invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+  body.haskv:not(.editing):not(.kvdark) .top .logo{filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
   body.haskv:not(.editing) .hgrid .kv-m{margin-top:-6px}
   body.haskv .adm-top{display:none}
   .hgrid .adm-m{order:0;margin:12px 0 0}
@@ -163,11 +163,11 @@ details.fd[open]>summary{border-bottom:1px solid var(--line)}
 .adm-m{display:none}
 @media(max-width:899px){body.haskv .adm-m{display:flex}}
 .kved{container-type:inline-size}
-.kved.dark .kvlogo{filter:none!important}
+.kved.dark .kvlogo{filter:none!important;content:url(img/logo-dark.png)}
 .kvink{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .kvink .lab{margin-right:4px}
 .kvink .pill[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.kvlogo{position:absolute;left:calc(16 / 390 * 100cqw);top:calc(14 / 390 * 100cqw);height:calc(105 / 390 * 100cqw);width:auto;max-width:none;filter:invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55));opacity:.85;pointer-events:none;z-index:1}
+.kvlogo{position:absolute;left:calc(16 / 390 * 100cqw);top:calc(14 / 390 * 100cqw);height:calc(105 / 390 * 100cqw);width:auto;max-width:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));opacity:.85;pointer-events:none;z-index:1}
 .hright .kv-d{display:none}
 @media(min-width:900px){.hgrid .kv-m{display:none}.hright .kv-d{display:block;margin:-28px -36px 28px}}
 .kvtabs{display:flex;gap:6px;margin:4px 0 10px}
@@ -612,7 +612,7 @@ function renderEditor(){
   {const H=E.hero,m=ED.kvm||'d';
   h+=`<div class="sheet"><h3>主視覺</h3><p class="note">電腦版在右欄最上面，手機版在 logo 和消息中間。上傳原圖就好，不用先裁切；電腦版和手機版的顯示範圍分開設定。</p>
     ${H?.img?`<div class="kvtabs"><button type="button" data-act="kvm" data-v="d" aria-pressed="${m==='d'}">電腦版</button><button type="button" data-act="kvm" data-v="m" aria-pressed="${m==='m'}">手機版</button></div>
-      ${kvBox(H,m,' kved'+(m==='m'?' kvedm':'')).replace('</div>',m==='m'?'<img class="kvlogo" src="img/logo.png" alt=""></div>':'</div>')}<p class="note" style="margin:8px 0 0">拖曳圖片移動顯示範圍；放大用下面的拉桿，或滑鼠滾輪、兩指縮放。</p>
+      ${kvBox(H,m,' kved'+(m==='m'?' kvedm':'')).replace('</div>',m==='m'?'<img class="kvlogo" src="img/logo-light.png" alt=""></div>':'</div>')}<p class="note" style="margin:8px 0 0">拖曳圖片移動顯示範圍；放大用下面的拉桿，或滑鼠滾輪、兩指縮放。</p>
       <div class="kvz"><span class="lab">縮放</span><input type="range" id="kvz" min="1" max="4" step="0.01" value="${kvCrop(H,m).z}" aria-label="縮放"><button class="ib" type="button" data-act="kvreset">置中</button></div>
       ${m==='m'?`<div class="kvink"><span class="lab">疊在圖上的 logo 和選單鈕</span>${[['auto','自動'],['dark','黑色'],['light','白色']].map(([v,t])=>`<button type="button" class="pill" data-act="kvink" data-v="${v}" aria-pressed="${(H.ink||'auto')===v}">${t}</button>`).join('')}<span class="lab" id="kvinkr"></span></div>`:''}
       <div class="tools" style="margin-top:10px"><button class="ib" type="button" data-act="kvup">換一張</button><button class="ib del" type="button" data-act="kvdel">拿掉主視覺</button></div>`

@@ -16,6 +16,11 @@ a{color:inherit}
 .brand b{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;white-space:nowrap}
 .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .logo{display:block;height:105px;width:auto}
+/* LOGO：電腦是白底黑框，手機是深灰實心，疊在主視覺上時依後台設定換成白色 */
+@media(max-width:899px){
+  .logo,.mbar img,.mnav .nlogo img{content:url(../img/logo-dark.png)}
+  body.haskv:not(.editing):not(.kvdark) .top .logo,html.onkv .mbar img{content:url(../img/logo-light.png)}
+}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none}
 .wrap{max-width:1120px;margin:0 auto;padding:6px 16px 56px}
 .wrap.narrow{max-width:760px}

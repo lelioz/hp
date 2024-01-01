@@ -64,7 +64,7 @@ body.editing .hamb{display:none}
 }
 body.editing .mbar{display:none}
 html.onkv body:not(.editing) .hamb:not(.x) i{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.55)}
-html.onkv .mbar img{filter:invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+html.onkv .mbar img{filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
 .mbar img{transition:filter .15s}
 .totop{display:grid;place-items:center;width:52px;height:52px;margin:24px 8px calc(20px + env(safe-area-inset-bottom)) auto;padding:0;border:0;border-radius:50%;background:none;color:var(--acc);font:700 34px/1 "Noto Sans TC","PingFang TC",sans-serif;cursor:pointer}
 .totop:hover,.totop:focus-visible{background:var(--folder)}
