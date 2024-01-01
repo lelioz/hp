@@ -1,4 +1,4 @@
-/* 首頁的 LOGO：點了四個字往四周彈飛，像彈珠一樣碰撞到停；再點字可以彈它，按哨子叫回原位 */
+/* 首頁的 LOGO：點了四個字往四周彈飛，像彈珠一樣碰撞到停，之後偶爾各自亂晃一小段；再點字可以彈它，按哨子叫回原位 */
 {
 const st=document.createElement('style');
 st.textContent=`
@@ -6,9 +6,9 @@ st.textContent=`
 .lgch{position:absolute;cursor:pointer;will-change:translate}
 .lgch,.lgback{touch-action:manipulation}.lgch::after{content:'';position:absolute;inset:-6px}
 .lgch i{position:absolute;inset:0;overflow:hidden}.lgch img{position:absolute!important;display:block;max-width:none;height:auto!important}
-.lgback{position:absolute;z-index:3;width:52px;height:52px;padding:6px;border:0;background:none;color:#000;cursor:pointer}
+.lgback{position:absolute;z-index:3;width:44px;height:44px;margin:0 0 0 -6px;padding:12px;border:0;background:none;color:#000;cursor:pointer}
 @media(max-width:899px){.lgback{color:#595959}body.haskv:not(.kvdark) .lgback{color:#FBFAF6;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}}
-.lgback svg{display:block;width:40px;height:40px}
+.lgback svg{display:block;width:20px;height:20px}
 .lgback:focus-visible{outline:3px solid #F7A44A;outline-offset:2px}`;
 document.head.append(st);
 /* 四個字在圖裡的範圍（左、上、寬、高）與沿斜縫切開的形狀，圖是 480×480 */
@@ -23,16 +23,25 @@ function room(a){
   else r=(k=>k&&{l:k.left,t:k.top,r:k.right,b:k.bottom})(document.querySelector('.kv-m')?.getBoundingClientRect());
   if(!b.width||!r||r.r-r.l<120||r.b-r.t<120)return null;
   return {l:r.l-b.left+3,t:r.t-b.top+3,r:r.r-b.left-3,b:r.b-b.top-3,k:b.width/480,ox:b.left,oy:b.top}}
-const btnBox=()=>{const q=R.btn.getBoundingClientRect(),o=R.box;R.bb={l:q.left-o.ox,t:q.top-o.oy,r:q.right-o.ox,b:q.bottom-o.oy}};
+const btnBox=()=>{const q=R.btn.firstChild.getBoundingClientRect(),o=R.box;R.bb={l:q.left-o.ox-4,t:q.top-o.oy-4,r:q.right-o.ox+4,b:q.bottom-o.oy+4}};
 /* 給一個字外力：往 (dx,dy) 方向彈出去 */
-function kick(c,dx,dy,v){const d=Math.hypot(dx,dy)||1;c.vx=dx/d*v;c.vy=dy/d*v;c.w=rnd(160,420)*(Math.random()<.5?-1:1)}
+function kick(c,dx,dy,v){const d=Math.hypot(dx,dy)||1;c.vx=dx/d*v;c.vy=dy/d*v;c.w=rnd(160,420)*(Math.random()<.5?-1:1);c.walk=null}
+/* 亂晃：挑附近一個空位，小跳著走過去；找不到空位就再等等 */
+function stroll(c){
+  const o=R.box,D=205*o.k,b=R.bb,m=D/2+9;
+  for(let i=0;i<14;i++){const a=rnd(0,6.283),d=rnd(24,60),x=c.x+Math.cos(a)*d,y=c.y+Math.sin(a)*d;
+    if(x<o.l+m||x>o.r-m||y<o.t+m||y>o.b-m)continue;
+    if(R.C.some(q=>q!==c&&Math.hypot(q.x-x,q.y-y)<D+6)||Math.hypot(x-clamp(x,b.l,b.r),y-clamp(y,b.t,b.b))<D/2+3)continue;
+    c.rot-=Math.round(c.rot/360)*360;c.walk={ux:Math.cos(a),uy:Math.sin(a),d,go:0,r0:c.rot};return}
+  c.due=0}
+const moving=c=>c.vx||c.vy||c.w||c.walk||!c.free||c.s-S>.002;
 function burst(){const m=240*R.box.k;for(const c of R.C){const a=Math.atan2(c.y-m,c.x-m)+rnd(-.45,.45);kick(c,Math.cos(a),Math.sin(a),rnd(720,900))}wake()}
-function wake(){if(R&&!R.id){R.last=performance.now();R.id=requestAnimationFrame(step)}}
+function wake(){if(R&&!R.id){clearTimeout(R.tm);R.last=performance.now();R.id=requestAnimationFrame(step)}}
 function start(a){
   const img=a.querySelector('img'),box=img&&room(a);if(!box)return false;
   const C=G.map(([x,y,w,h,p])=>{const el=document.createElement('span');el.className='lgch';el.setAttribute('aria-hidden','true');el.style.cssText=`left:${pc(x)};top:${pc(y)};width:${pc(w)};height:${pc(h)}`;
     el.innerHTML=`<i><img class="${img.className}" alt="" decoding="sync" draggable="false" style="width:${48000/w}%;left:${-x/w*100}%;top:${-y/h*100}%;clip-path:polygon(${p.split(',').map(q=>q.split(' ').map(pc).join(' ')).join(',')})"></i>`;el.querySelector('img').src=img.src;
-    const hx=(x+w/2)*box.k,hy=(y+h/2)*box.k;return {el,hx,hy,x:hx,y:hy,vx:0,vy:0,rot:0,w:0,s:1,hw:w*box.k*S/2,hh:h*box.k*S/2,free:false,age:0}});
+    const hx=(x+w/2)*box.k,hy=(y+h/2)*box.k;return {el,hx,hy,x:hx,y:hy,vx:0,vy:0,rot:0,w:0,s:1,hop:0,tilt:0,walk:null,due:0,hw:w*box.k*S/2,hh:h*box.k*S/2,free:false,age:0}});
   a.classList.add('lgrun');a.append(...C.map(c=>c.el));
   const btn=document.createElement('button');btn.type='button';btn.className='lgback';btn.innerHTML=WH;btn.setAttribute('aria-label','吹哨子，把 LOGO 叫回原位');a.after(btn);
   R={a,img,btn,C,box,t0:performance.now(),id:0};btnBox();
@@ -43,7 +52,11 @@ function walls(c){
   if(c.y<o.t+h){c.y=o.t+h;if(c.vy<0){c.vy*=-.84;c.w=c.w*.6+c.vx*.4}}else if(c.y>o.b-h){c.y=o.b-h;if(c.vy>0){c.vy*=-.84;c.w=c.w*.6-c.vx*.4}}}
 function sim(dt){
   const C=R.C,D=205*R.box.k,b=R.bb;
-  for(const c of C){c.x+=c.vx*dt;c.y+=c.vy*dt;c.rot+=c.w*dt;c.s+=(S-c.s)*Math.min(1,dt*12);c.age+=dt;
+  for(const c of C){
+    if(c.walk){const k=c.walk,m=Math.min(52*dt,k.d-k.go);if(c.vx||c.vy)c.walk=null;else{k.go+=m;c.x+=k.ux*m;c.y+=k.uy*m;c.rot=k.r0*Math.max(0,1-k.go/12);if(k.go>=k.d-.01){c.walk=null;c.rot=0}
+      const n=Math.max(2,Math.round(k.d/13)),p=k.go/k.d*n*Math.PI;c.hop=Math.abs(Math.sin(p))*4;c.tilt=Math.sin(p)*5}}
+    if(!c.walk)c.hop=c.tilt=0;
+    c.x+=c.vx*dt;c.y+=c.vy*dt;c.rot+=c.w*dt;c.s+=(S-c.s)*Math.min(1,dt*12);c.age+=dt;
     /* 哨子是障礙物；一開始疊在它底下的字，先離開才算數 */
     let dx=c.x-clamp(c.x,b.l,b.r),dy=c.y-clamp(c.y,b.t,b.b),d=Math.hypot(dx,dy);const r=D/2;
     if(d>=r||c.age>2.5)c.free=true;
@@ -52,19 +65,21 @@ function sim(dt){
     if(c.free){const v=Math.hypot(c.vx,c.vy),q=v-(v*.6+95)*dt;if(q<=0)c.vx=c.vy=0;else{c.vx*=q/v;c.vy*=q/v}
       const u=Math.abs(c.w)-(Math.abs(c.w)*.9+60)*dt;c.w=u<=0||!c.vx&&!c.vy&&u<25?0:Math.sign(c.w)*u}}
   /* 字和字互撞：交換撞擊方向的速度 */
-  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const p=C[i],q=C[j],dx=q.x-p.x||.01,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>=D)continue;
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const p=C[i],q=C[j],dx=q.x-p.x||.01,dy=q.y-p.y,d=Math.hypot(dx,dy);if(d>=D)continue;if(p.walk||q.walk)p.walk=q.walk=null;
     const nx=dx/d,ny=dy/d,n=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny,e=(D-d)/2;p.x-=nx*e;p.y-=ny*e;q.x+=nx*e;q.y+=ny*e;
     if(n<0){const g=n*.96,s=((q.vx-p.vx)*-ny+(q.vy-p.vy)*nx)*.5;p.vx+=g*nx;p.vy+=g*ny;q.vx-=g*nx;q.vy-=g*ny;p.w+=s;q.w+=s}}
   C.forEach(walls)}
-const paint=()=>{for(const c of R.C){c.el.style.translate=`${(c.x-c.hx).toFixed(1)}px ${(c.y-c.hy).toFixed(1)}px`;c.el.style.rotate=c.rot.toFixed(1)+'deg';c.el.style.scale=c.s.toFixed(3)}};
+const paint=()=>{for(const c of R.C){c.el.style.translate=`${(c.x-c.hx).toFixed(1)}px ${(c.y-c.hy-c.hop).toFixed(1)}px`;c.el.style.rotate=(c.rot+c.tilt).toFixed(1)+'deg';c.el.style.scale=c.s.toFixed(3)}};
 function step(t){
   if(!R)return;if(!R.a.isConnected||!R.a.getClientRects().length||document.body.classList.contains('editing')){stop();return}
   const dt=clamp((t-R.last)/1000,0,.04);R.last=t;const n=Math.ceil(dt/.006);for(let i=0;i<n;i++)sim(dt/n);paint();
-  /* 全部停了就不再更新，等下一次外力 */
-  R.id=R.C.some(c=>c.vx||c.vy||c.w||!c.free||c.s-S>.002)?requestAnimationFrame(step):0}
+  /* 停下的字各自等約 5 秒再晃一下；大家都停著時先不更新，等時間到或下一次外力 */
+  for(const c of R.C)if(moving(c))c.due=0;else if(!c.due)c.due=t+rnd(4000,6000);else if(t>=c.due)stroll(c);
+  if(R.C.some(moving)){R.id=requestAnimationFrame(step);return}
+  R.id=0;R.tm=setTimeout(wake,Math.max(50,Math.min(...R.C.map(c=>c.due||t+2000))-performance.now()))}
 /* 收起來。run：吹哨子，四個字先嚇一跳立正，再小跑步回原位 */
 function stop(run){
-  if(!R)return;const {a,btn,C,id}=R,had=document.activeElement===btn;R=null;cancelAnimationFrame(id);btn.remove();
+  if(!R)return;const {a,btn,C,id,tm}=R,had=document.activeElement===btn;R=null;cancelAnimationFrame(id);clearTimeout(tm);btn.remove();
   const end=()=>{C.forEach(c=>c.el.remove());if(!R)a.classList.remove('lgrun')};if(!run){end();return}
   a.dataset.back=1;if(had)a.focus({preventScroll:true});
   Promise.all(C.map((c,i)=>{
@@ -84,5 +99,5 @@ document.addEventListener('click',e=>{
   if(start(a))e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(e.target.closest?.(SEL))e.preventDefault()});
 new MutationObserver(()=>{if(R&&document.body.classList.contains('editing'))stop()}).observe(document.body,{attributes:true,attributeFilter:['class']});
-addEventListener('resize',()=>{if(!R)return;const B=R.a.isConnected&&R.a.getClientRects().length&&room(R.a);if(!B){stop();return}R.box=B;btnBox();R.C.forEach(walls);paint()});
+addEventListener('resize',()=>{if(!R)return;const B=R.a.isConnected&&R.a.getClientRects().length&&room(R.a);if(!B){stop();return}R.box=B;btnBox();R.C.forEach(c=>{c.walk=null;c.hop=c.tilt=0;walls(c)});paint();wake()});
 }
