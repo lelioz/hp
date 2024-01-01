@@ -155,7 +155,8 @@ details.fd[open]>summary{border-bottom:1px solid var(--line)}
 .hgrid .kv-m{order:0;margin:8px calc(50% - 50vw) 4px}
 @media(max-width:899px){
   body.haskv:not(.editing) .top{position:absolute;top:0;left:0;right:0;z-index:2}
-  body.haskv:not(.editing):not(.kvdark) .top .logo{filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+  .top .logo{content:url(img/logo-dark.png)}
+  body.haskv:not(.editing):not(.kvdark) .top .logo{content:url(img/logo-light.png);filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
   body.haskv:not(.editing) .hgrid .kv-m{margin-top:-6px}
   body.haskv .adm-top{display:none}
   .hgrid .adm-m{order:0;margin:12px 0 0}
@@ -543,7 +544,7 @@ function renderHome(){
     if(n.plan){const p=n.plan;return `<div class="nwi"><div><time>${esc(String(p.date||'').replace(/-/g,'.'))}</time><p><b class="pl">直參預定</b>${esc(p.name)}${p.booth?`<span class="pbooth">${esc(p.booth)}</span>`:''}</p><a class="more" href="items/">詳細資訊${arrowOf('items/')}</a></div></div>`}
     const pub=n.draft?`<div><button class="pubnow" type="button" data-act="pubnow" data-k="news" data-i="${s.news.indexOf(n)}">發布這則消息</button></div>`:'';
     return `<div class="nwi${n.draft?' isdraft':''}"><div><time>${esc(n.date||'')}</time><p>${n.draft?'<span class="drb">草稿</span>':''}${esc(n.text)}</p>${n.url?`<a class="more" href="${esc(n.url)}" ${linkAttr(n.url)}>詳細資訊${arrowOf(n.url)}</a>`:''}${pub}</div></div>`};
-  h+='<div class="hgrid"><div class="hleft"><a class="hlogo" href="./"><img src="img/logo.png" alt="腦迴迷走"></a>';
+  h+='<div class="hgrid"><div class="hleft"><a class="hlogo" href="./"><img src="img/logo-fill.png" alt="腦迴迷走"></a>';
   if(s.hero?.img){h+=kvBox(s.hero,'m');if(isAdmin())h+=admBar('adm-m')}
   const units=(s.units||[]).filter(u=>String(u.title||'').trim()&&vis(u));
   const isExt=u=>/^https?:/i.test(u.href||'');
