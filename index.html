@@ -426,7 +426,8 @@ const CR_NOTE='網站內的圖文禁止轉載、二次加工與 AI 學習。';
 const crYears=s=>{const a=parseInt(s.crStart??2016,10),b=new Date().getFullYear();return !a||a<1900||a>=b?String(b):a+'–'+b};
 const crNote=s=>String(s.crNote??CR_NOTE).trim();
 /* 圖示出處：有填作者就一起寫出來 */
-const crIcon=s=>{const a=String(s.crIcon||'').trim();return `<p class="cr crn">部分圖示${a?`由 ${esc(a)} 製作，`:''}來自 <a href="https://www.flaticon.com/" target="_blank" rel="noopener">Flaticon</a></p>`};
+const CR_ICON='Hilmy Abiyyu A. 等';
+const crIcon=s=>{const a=String(s.crIcon??CR_ICON).trim();return `<p class="cr crn">圖示：${a?esc(a)+'／':''}<a href="https://www.flaticon.com/" target="_blank" rel="noopener">Flaticon</a></p>`};
 const publicOf=R=>({...R,news:(R.news||[]).filter(x=>!x.draft),units:(R.units||[]).filter(x=>!x.draft)});
 const siteFiles=async R=>Object.assign([{path:'site.json',b64:u8b64(JSON.stringify(publicOf(R),null,2)+'\n')},{path:'site.admin.enc',b64:u8b64(await encJSON(R))}],{prune:{re:/^img\/(news|icon|author|kv)-[^/]+\.(jpe?g|png|webp)$/,refs:JSON.stringify(R)}});
 const ghText=j=>new TextDecoder().decode(ub(j.content.replace(/\n/g,'')));
@@ -628,7 +629,7 @@ function renderEditor(){
     <div class="f"><span><b>大頭貼</b>（建議 <b>400 × 400</b> 以上的正方形；不是正方形會自動裁中間）</span><div class="imgrow"><div class="pv">${E.authorImg?`<img src="${esc(src(E.authorImg))}" alt="" style="object-fit:cover">`:'沒有'}</div><button class="ib" type="button" data-act="aimg">${E.authorImg?'換一張':'上傳'}</button>${E.authorImg?'<button class="ib del" type="button" data-act="aimgdel">移除</button>':''}</div></div>
     ${inp('authorName',E.authorName,'<b>名字</b>')}${txa('authorBio',E.authorBio,'<b>簡介</b>')}</div>`;
   h+=`<div class="sheet"><h3>版權聲明</h3><p class="note">顯示在首頁最下面。年份會自動寫成「起始年份–今年」。使用規範清空就不顯示。</p>
-    ${inp('crStart',E.crStart??2016,'<b>起始年份</b>','inputmode="numeric"')}${txa('crNote',E.crNote??CR_NOTE,'<b>使用規範</b>')}${inp('crIcon',E.crIcon??'','<b>Flaticon 圖示作者</b>（有好幾位用頓號隔開，可留空）')}</div>`;
+    ${inp('crStart',E.crStart??2016,'<b>起始年份</b>','inputmode="numeric"')}${txa('crNote',E.crNote??CR_NOTE,'<b>使用規範</b>')}${inp('crIcon',E.crIcon??CR_ICON,'<b>Flaticon 圖示作者</b>（有好幾位用頓號隔開，可留空）')}</div>`;
   h+=`<div class="sheet"><h3>社群與通販</h3><p class="note">有上傳圖示的連結，首頁只顯示圖示；名稱會變成滑鼠移上去時的提示文字。</p><div class="fdl">${E.links.map((l,i)=>fold(l,'links',i,`${l.icon?`<img class="si" src="${esc(src(l.icon))}" alt="">`:''}<span class="sx"><b>${esc(cut(l.label)||'（還沒有名稱）')}</b></span>`,`${inp(`links.${i}.label`,l.label,'<b>名稱</b>（例如 X、噗浪、BOOKY 通販）')}${inp(`links.${i}.url`,l.url,'<b>網址</b>','inputmode="url" placeholder="https://"')}${imgRow('links',i,l.icon,'<b>圖示</b>（可空白）<br>建議 <b>160 × 160</b> 以上的正方形 PNG，會自動裁成圓角','licon','licondel')}${tools('links',i,E.links.length)}`)).join('')}</div>
     <button class="add" type="button" data-act="add" data-k="links">＋ 新增連結</button></div></div>`;
   $('app').innerHTML=h;document.querySelectorAll('.ed textarea').forEach(grow);kvAll();kvEdit();
