@@ -163,6 +163,8 @@ body.itempage .totop{display:none!important}
 .ed{margin:12px auto 0}
 .edtitle{font:700 17px "Noto Serif TC",serif}
 </style>
+<link rel="stylesheet" href="../assets/paper.css">
+<script src="../assets/cover.js"></script>
 </head>
 <body>
 <div class="top"><a class="brand" href="../"><img class="logo" src="../img/logo.png" alt="腦迴迷走" style="height:105px;width:auto"></a></div>
@@ -601,5 +603,6 @@ addEventListener('beforeunload',e=>{if(window.HP_LEAVING)return;if(dirty()){e.pr
 new MutationObserver(()=>{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1'+(document.body.classList.contains('editing')?', maximum-scale=1':'')}).observe(document.body,{attributes:true,attributeFilter:['class']});
 </script>
 <script>{const s=document.createElement('script');s.src='../assets/menu.js?'+Date.now();s.dataset.menu='';document.body.appendChild(s)}</script>
+<script src="../assets/paper.js"></script>
 </body>
 </html>

@@ -365,6 +365,8 @@ details.fd[open]>summary{border-bottom:1px solid var(--line)}
 @media(min-width:900px){.ob,.bk{margin-left:-36px;margin-right:-36px}.hright .exsec{margin-left:-36px;margin-right:-36px;padding:44px 20px 0}}
 
 </style>
+<link rel="stylesheet" href="assets/paper.css">
+<script src="assets/cover.js" data-home></script>
 </head>
 <body class="home">
 <div class="top"><a class="brand" href="./" id="brand"><img class="logo" src="img/logo.png" alt="腦迴迷走" style="height:105px;width:auto"></a></div>
@@ -470,14 +472,15 @@ function ocBandIn(){const L=ocWorks();OCI=(OCI%L.length+L.length)%L.length;const
     ${n>1?`<div class="obnav"><span class="dots">${L.map((x,k)=>`<button type="button" data-ocg="${k}" aria-label="${esc(x.w.name)}" aria-current="${k===OCI}"><i></i></button>`).join('')}</span></div>`:'<div class="obnav" aria-hidden="true"></div>'}`}
 function ocBand(u){if(!ocWorks().length)return '';
   return `<section class="ob${u.draft?' isdraft':''}" id="ocFeat" aria-label="${esc(u.title||'原創作品')}"><div class="obin" id="obin">${ocBandIn()}</div></section>`}
-function ocGo(d,to){const L=ocWorks();if(L.length<2)return;OCI=to??OCI+d;OCI=(OCI%L.length+L.length)%L.length;const el=$('obin');if(!el)return;
+let ocBusy=false;
+async function ocGo(d,to){const L=ocWorks();if(L.length<2||ocBusy)return;if(window.PAPER){ocBusy=true;await PAPER.toss(d);ocBusy=false}OCI=to??OCI+d;OCI=(OCI%L.length+L.length)%L.length;const el=$('obin');if(!el)return;
   const {w,cs}=L[OCI],a=' anim';el.style.setProperty('--dx',(d<0?-16:16)+'px');
   el.querySelector('.obtx').outerHTML=obTx(w,a);
   const lk=el.querySelectorAll('.oblk a');lk[0].href='oc/#rel-'+w.id;lk[1].href='oc/#gal-'+w.id;
   el.querySelector('.obimg').outerHTML=obImg(w,a);
   el.querySelectorAll('.idc').forEach(x=>x.remove());el.querySelector('.obv').insertAdjacentHTML('beforeend',obCards(w,cs,a));
   {const ic=el.querySelector('.obic');ic.innerHTML=obIcons(w);ic.classList.remove('anim');void ic.offsetWidth;ic.classList.add('anim')}
-  el.querySelectorAll('[data-ocg]').forEach((b,k)=>b.setAttribute('aria-current',k===OCI))}
+  el.querySelectorAll('[data-ocg]').forEach((b,k)=>b.setAttribute('aria-current',k===OCI));window.PAPER?.cards(true)}
 function setupFeat(){const f=$('ocFeat');if(!f)return;
   setTimeout(()=>ocWorks().forEach(({w,cs})=>{const b=ocBig(w);[b?.src,...ocCards(w,cs).map(c=>c.img?'oc/'+c.img:ocPic(w,c))].filter(Boolean).forEach(u=>{const i=new Image();i.src=u})}),1500);
   f.addEventListener('click',e=>{const b=e.target.closest('[data-oc],[data-ocg]');if(!b)return;if(b.dataset.ocg!=null){const k=+b.dataset.ocg;if(k!==OCI)ocGo(k>OCI?1:-1,k)}else ocGo(+b.dataset.oc)});
@@ -740,5 +743,6 @@ addEventListener('beforeunload',e=>{if(window.HP_LEAVING)return;if(dirty()){e.pr
 new MutationObserver(()=>{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1'+(document.body.classList.contains('editing')?', maximum-scale=1':'')}).observe(document.body,{attributes:true,attributeFilter:['class']});
 </script>
 <script>{const s=document.createElement('script');s.src='assets/menu.js?'+Date.now();s.dataset.menu='';s.dataset.home="";document.body.appendChild(s)}</script>
+<script src="assets/paper.js"></script>
 </body>
 </html>
