@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>腦迴迷走</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="stylesheet" href="assets/archive.css">
+<style>
+.hero{position:relative;padding:22px 2px 4px}
+.hero h1{margin:6px 0 0;font:900 clamp(44px,13vw,88px)/1.02 "Noto Serif TC",serif;letter-spacing:.02em}
+.hero .tl{margin:12px 0 0;font-size:17px;font-weight:700}
+.hero .intro{margin:12px 0 0;font-size:16px;max-width:40em;white-space:pre-line}
+.hero .rule{display:flex;gap:12px;align-items:center;margin-top:18px}
+.hero .rule i{flex:1;height:1px;background:var(--ink);opacity:.5}
+.sec{margin-top:30px}
+.units{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 14px}
+.units{gap:14px}
+/* 原創作品、刊物/周邊：一列一個的大卡片（作品＋第一位角色／最新刊物） */
+.feat{padding:18px 18px 14px;touch-action:pan-y}
+.feat .fslide{display:grid;grid-template-columns:minmax(0,1fr) min(46%,300px);gap:18px;align-items:center;animation:fin .3s ease}
+@keyframes fin{from{opacity:0;transform:translateX(var(--fdx,0))}to{opacity:1;transform:none}}
+.feat .lab{display:block;font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.feat h3{margin:2px 0 0;font:900 clamp(22px,5.6vw,30px)/1.25 "Noto Serif TC",serif;overflow-wrap:anywhere}
+.feat .fdesc{margin:6px 0 0;font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feat .fchar{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.feat .fchar b{display:block;font:900 20px/1.3 "Noto Serif TC",serif}
+.feat .fchar small{display:block;margin-top:2px;font-size:12px;color:var(--mute)}
+.feat .fchar p{margin:6px 0 0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat .fgo{display:inline-block;margin-top:12px;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--acc)}
+.feat .fpic{display:block;aspect-ratio:3/4;transform:rotate(2deg);transition:transform .25s}
+.feat .fpic:hover{transform:rotate(0) translateY(-4px)}
+.feat .fcov{display:block;aspect-ratio:297/210;transform:rotate(-1.5deg);transition:transform .25s}
+.feat .fcov:hover{transform:rotate(0) translateY(-4px)}
+.feat .fcov img{object-position:center}
+.feat .fslide.bk{grid-template-columns:min(58%,480px) minmax(0,1fr)}
+@media(max-width:599px){.feat .fslide.bk{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:900px){.feat .fslide{grid-template-columns:minmax(0,1fr) min(40%,360px)}.feat .finfo{max-width:40em}}
+.feat .fbot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;min-height:44px}
+.feat .fnav{display:flex;align-items:center;gap:10px}
+.feat .fnav .ib{min-width:44px;font-size:20px;background:var(--paper)}
+.feat .fmore{margin-left:auto;color:var(--ink);font-size:14px;text-decoration:none;white-space:nowrap}
+.feat .fmore i{font-style:normal;color:var(--acc);font-weight:700}
+.unit{display:block;text-decoration:none;color:var(--ink);transition:transform .15s}
+.unit:hover{transform:none}
+/* 檔案夾：照片像扇子一樣從檔案夾裡露出來，標題在檔案夾左下 */
+.unit .fold{position:relative}
+.unit .fan{position:relative;display:flex;justify-content:center;align-items:flex-end;margin:0 7% -4.5% 90px;padding-top:18px}
+.unit .fan .photo{position:relative;flex:0 0 31%;max-width:160px;aspect-ratio:3/4;padding:4px;margin:0 1%;transform-origin:50% 100%;transition:transform .25s ease}
+.unit .fan .photo::after{display:none}
+.unit .fan .photo:nth-child(1){transform:rotate(-7deg)}
+.unit .fan .photo:nth-child(2){transform:rotate(-2deg)}
+.unit .fan .photo:nth-child(3){transform:rotate(3deg)}
+.unit .fan .photo:nth-child(4){transform:rotate(8deg)}
+.unit .fan .photo:nth-child(2):last-child{transform:rotate(3deg)}
+.unit .fan .photo:nth-child(3):last-child{transform:rotate(6deg)}
+/* 互動時所有照片一起往外散開、往上抽出一點 */
+.unit:is(:hover,:focus-visible,:active) .fan .photo:nth-child(1){transform:rotate(-11deg) translate(-6px,-10px)}
+.unit:is(:hover,:focus-visible,:active) .fan .photo:nth-child(2){transform:rotate(-4deg) translate(-2px,-14px)}
+.unit:is(:hover,:focus-visible,:active) .fan .photo:nth-child(3){transform:rotate(5deg) translate(2px,-14px)}
+.unit:is(:hover,:focus-visible,:active) .fan .photo:nth-child(4){transform:rotate(12deg) translate(6px,-10px)}
+.unit:is(:hover,:focus-visible,:active) .fan .photo:nth-child(2):last-child{transform:rotate(6deg) translate(4px,-12px)}
+.unit:is(:hover,:focus-visible,:active) .fan .photo:nth-child(3):last-child{transform:rotate(10deg) translate(6px,-10px)}
+.unit .folder{display:block;min-height:0;margin-top:30px;padding:16px 16px 14px}
+.unit .fan+.folder{margin-top:0;padding-top:40px;z-index:1}
+.unit h3{margin:0;font:900 19px/1.3 "Noto Serif TC",serif}
+.unit p{margin:2px 0 0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 每個入口一樣高：沒有敘述也留一行；刊物/周邊只放一張橫向封面，高度跟三張直的一樣 */
+.unit .fan.one .photo{flex:0 0 58.5%;max-width:302px;aspect-ratio:297/210;transform:rotate(-2deg)}
+.unit .fan.one .photo img{object-position:center}
+.unit:is(:hover,:focus-visible,:active) .fan.one .photo{transform:rotate(-3.5deg) translate(0,-14px)}
+/* 頁尾 credit：滿版灰色底，作者介紹與連結置中 */
+.credit{margin:44px calc(50% - 50vw) 0;padding:34px 16px 28px;background:var(--folder);border-top:1px solid var(--folder2)}
+.cin{max-width:820px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.author{display:flex;flex-direction:column;align-items:center;gap:6px}
+.author .photo{flex:none;width:96px;height:96px;padding:4px;transform:rotate(-2deg);margin-bottom:6px}
+.author .an{font-size:15px;font-weight:700}
+.author p{margin:0;max-width:32em;font-size:15px;white-space:pre-line}
+.credit .lnks{display:flex;flex-direction:column;align-items:center;gap:2px}.credit .links{justify-content:center;margin:0}
+.links a.txt i{font-style:normal;color:var(--acc);font-weight:700;margin-left:-4px}
+/* 版權聲明獨立放在作者區塊下面 */
+.crbox{padding:16px 16px calc(18px + env(safe-area-inset-bottom));text-align:center}
+.crbox .crn{margin-top:2px}.crbox .cr{margin:0;font-size:12px;line-height:1.7;color:var(--mute)}
+.exts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@media(min-width:700px){.exts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ext{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.ext>div{flex:1}
+.ext b{display:block;font:700 16px/1.4 "Noto Serif TC",serif}
+.ext span{display:block;font-size:13px;color:var(--mute)}
+.ext i{flex:none;font-style:normal;color:var(--acc);font-weight:700;font-size:18px}
+.ext:hover{border-color:var(--gray)}
+.news{padding:4px 16px}
+/* 消息分頁：左右滑動，每頁一張紙 */
+.ntrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start;overscroll-behavior-x:contain}
+.ntrack::-webkit-scrollbar{display:none}
+.npage{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.npage+.npage{margin-top:0}
+.nnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.nnav .ib{min-width:44px;font-size:20px;background:var(--paper)}
+.dots{display:flex;gap:6px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--folder2)}
+.dots i.on{background:var(--acc)}
+/* 草稿：虛線框＋斜紋底，只有管理員看得到 */
+.isdraft{outline:1.5px dashed var(--gray);outline-offset:-1px;background-image:repeating-linear-gradient(135deg,transparent 0 10px,rgba(128,120,100,.07) 10px 20px)}
+.news .n.isdraft{padding-left:8px;padding-right:8px;margin:6px -8px;border-radius:4px}
+.drb{display:inline-block;margin-right:6px;padding:0 7px;border:1px dashed var(--mute);border-radius:3px;color:var(--mute);font:500 11px/1.8 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.06em;vertical-align:1px}
+.pubnow{display:inline-flex;align-items:center;min-height:36px;margin-top:8px;padding:0 14px;border:0;border-radius:6px;background:var(--acc);color:var(--acc-ink);font-size:14px;font-weight:700;cursor:pointer}
+.strow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.strow .stx{font-size:13px;color:var(--mute)}
+.strow .stx b{color:var(--ink)}
+.news .n.pin{position:relative}
+.news .plan .pl{display:inline-block;margin-right:8px;padding:0 7px;border-radius:3px;background:var(--acc);color:var(--acc-ink);font:700 11px/1.8 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.06em;vertical-align:1px}
+.news .plan .pbooth{margin-left:8px;padding:0 6px;border:1px solid var(--gray);border-radius:3px;font-size:12px;color:var(--mute);white-space:nowrap}
+.news .plan .pcirc{margin-left:8px;font-size:13px;color:var(--mute);white-space:nowrap}
+.pinb{display:inline-block;margin-right:6px;padding:0 7px;border-radius:3px;background:var(--acc);color:var(--acc-ink);font:500 11px/1.8 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.06em;vertical-align:1px}
+/* 首頁在寬螢幕維持閱讀寬度，橫幅圖片不會過大 */
+.top,.wrap{max-width:820px}
+body:not(.editing) .wrap{padding-bottom:0}
+.news .n.hasimg{display:block;padding:12px 0}
+.nban{position:relative;display:block;aspect-ratio:32/9;border-radius:4px;overflow:hidden;background:#3a3834;color:#fff;text-decoration:none}
+.nban .pic{position:absolute;inset:0;display:block}
+.nban .more{display:none}
+.nban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .3s}
+a.nban:hover img{transform:scale(1.03)}
+@media(max-width:560px){.nban{aspect-ratio:3/1}}
+.nban .ov{position:absolute;left:0;right:0;bottom:0;padding:24px 48px 8px 12px;background:linear-gradient(rgba(24,22,18,0),rgba(24,22,18,.55) 40%,rgba(24,22,18,.88))}
+.nban time{display:inline-block;padding:0 7px;border-radius:3px;background:rgba(24,22,18,.6);color:#fff;font-size:12px;line-height:1.8}
+.nban p{margin:2px 0 0;color:#fff;font-size:15px;font-weight:700;line-height:1.45;text-shadow:0 1px 2px rgba(0,0,0,.4);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nban .go{position:absolute;bottom:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:700}
+.nban .drb{color:#fff;border-color:rgba(255,255,255,.8)}
+.imgrow .pv.wide{width:128px;height:36px}
+.imgrow .pv.wide img{object-fit:cover}
+.news .n{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.news .n:last-child{border-bottom:0}
+.news time{font:500 12px/1.9 "Noto Sans TC","PingFang TC",sans-serif;color:var(--mute);letter-spacing:.04em}
+.news p{margin:0;font-size:15px;white-space:pre-line}
+.news a{font-size:14px;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+@media(max-width:420px){.news .n{grid-template-columns:minmax(0,1fr)}}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+.links a.ico{padding:10px;width:44px;min-height:44px;height:44px;justify-content:center}
+/* 按鈕外框不變；裡面的圖示裁成 App 圖示那種圓角方形（參考噗浪圖示，圓角約邊長 22.5%） */
+.links a.ico::after{display:none}
+.links a.ico img{width:100%;height:100%;object-fit:cover;display:block;border-radius:22.5%}
+.imgrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.imgrow .pv{width:72px;height:72px;border:1px solid var(--line);background:var(--stage);display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--mute)}
+.imgrow .pv img{width:100%;height:100%;object-fit:contain}
+.imgrow .pv.ico{padding:8px}
+.imgrow .pv.ico img{object-fit:cover;border-radius:22.5%}
+.ib.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;text-decoration:none;font-weight:700;font-size:13px}
+
+.fdl{max-height:min(62vh,560px);overflow-y:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px;scrollbar-width:thin}
+details.it.fd{padding:0}
+details.fd>summary{display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 12px;cursor:pointer;list-style:none;font-size:14px}
+details.fd>summary::-webkit-details-marker{display:none}
+details.fd>summary .sd{flex:none;font-size:13px;color:var(--mute)}
+details.fd>summary .sx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.fd>summary .si{width:26px;height:26px;border-radius:22.5%;object-fit:cover;flex:none}
+details.fd>summary .chev{flex:none;font-style:normal;color:var(--gray);font-size:20px;transition:transform .15s}
+details.fd[open]>summary .chev{transform:rotate(90deg)}
+details.fd[open]>summary{border-bottom:1px solid var(--line)}
+.fdb{padding:10px 12px 12px}
+.hlogo{display:none}
+/* 手機版：左欄的內容攤平，照 logo、消息、右欄、作者資訊的順序 */
+.hgrid{display:flex;flex-direction:column}
+.hleft{display:contents}
+.kv{position:relative;overflow:hidden;background:var(--stage)}
+.kv img{position:absolute;left:0;top:0;max-width:none;display:block;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.kv-d{aspect-ratio:16/7}.kv-m{aspect-ratio:4/3}
+/* 手機：左右滿版；電腦：佔滿右欄上方 */
+.hgrid .kv-m{order:0;margin:8px calc(50% - 50vw) 4px}
+/* 手機有主視覺時：主視覺從最上面開始，logo 和選單鈕疊在上面（白色＋淡陰影才看得清楚） */
+@media(max-width:899px){
+  body.haskv:not(.editing) .top{position:absolute;top:0;left:0;right:0;z-index:2}
+  body.haskv:not(.editing):not(.kvdark) .top .logo{filter:invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+  body.haskv:not(.editing) .hgrid .kv-m{margin-top:-6px}
+  body.haskv .adm-top{display:none}
+  .hgrid .adm-m{order:0;margin:12px 0 0}
+}
+.adm-m{display:none}
+@media(max-width:899px){body.haskv .adm-m{display:flex}}
+/* 編輯手機版範圍時，疊上 logo 的位置當參考 */
+.kved{container-type:inline-size}
+.kved.dark .kvlogo{filter:none!important}
+.kvink{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.kvink .lab{margin-right:4px}
+.kvink .pill[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kvlogo{position:absolute;left:calc(16 / 390 * 100cqw);top:calc(14 / 390 * 100cqw);height:calc(105 / 390 * 100cqw);width:auto;max-width:none;filter:invert(1) drop-shadow(0 1px 3px rgba(0,0,0,.55));opacity:.85;pointer-events:none;z-index:1}
+.hright .kv-d{display:none}
+@media(min-width:900px){.hgrid .kv-m{display:none}.hright .kv-d{display:block;margin:-28px -36px 28px}}
+/* 編輯：主視覺拖曳 */
+.kvtabs{display:flex;gap:6px;margin:4px 0 10px}
+.kvtabs button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer}
+.kvtabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper);font-weight:700}
+.kved{touch-action:none;cursor:grab}
+.kved.grab{cursor:grabbing}
+.kved::after{content:"";position:absolute;inset:0;border:2px dashed rgba(255,255,255,.75);pointer-events:none}
+.kvedm{max-width:360px}
+.kvz{display:flex;align-items:center;gap:10px;margin-top:10px}
+.kvz input{flex:1;accent-color:var(--acc)}
+.hgrid .npager{order:1}.hgrid>.hright{order:2}.hgrid .credit{order:3}.hgrid .crbox{order:4}
+@media(min-width:900px){
+  /* 電腦版：滿版兩欄。左欄窄、固定不捲；右欄自己捲動 */
+  body.home:not(.editing){overflow:hidden}
+  body.home:not(.editing) .top{display:none}
+  body.home:not(.editing) .wrap{max-width:none;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:0}
+  body.home .wrap>.adm{margin:12px 24px 0;flex:none}
+  .hgrid{flex:1;min-height:0;display:grid;grid-template-columns:clamp(210px,18.9%,294px) minmax(0,1fr)}
+  .hleft{display:flex;flex-direction:column;min-height:0;overflow-y:auto;scrollbar-width:none;padding:22px 16px 20px 22px;border-right:1px solid var(--line)}
+  .hleft::-webkit-scrollbar{display:none}
+  .hlogo{display:block;width:max-content;flex:none}.hlogo img{display:block;height:105px;width:auto}
+  .hleft .npager{margin-top:18px;margin-bottom:28px;flex:none}
+  /* 消息在窄欄：日期放在內文上面；有圖片的消息，文字移到圖片下面 */
+  .hleft .news{padding:2px 16px}
+  .hleft .news .n{grid-template-columns:minmax(0,1fr);gap:0}
+  .hleft .nban{aspect-ratio:auto;overflow:visible;background:none;color:var(--ink);border-radius:0}
+  .hleft .nban .pic{position:relative;aspect-ratio:3/1;border-radius:4px;overflow:hidden;background:var(--stage)}
+  .hleft .nban .ov{position:static;padding:8px 0 0;background:none}
+  .hleft .nban time{padding:0;background:none;color:var(--mute);font:500 12px/1.9 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.04em}
+  .hleft .nban p{margin:0;color:var(--ink);font-size:15px;font-weight:400;text-shadow:none;-webkit-line-clamp:4}
+  .hleft .nban .drb{color:var(--mute);border-color:var(--mute)}
+  .hleft .nban .go{display:none}
+  .hleft .nban .more{display:inline;font-size:14px;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px}
+  .hleft .credit{margin:auto 0 0;padding:20px 16px;border:0;border-radius:14px;flex:none}
+  .hleft .credit .cin{gap:12px}
+  .hleft .crbox{flex:none;padding:12px 0 0}
+  .hleft .author .photo{width:72px;height:72px}
+  .hgrid>.hright{overflow-y:auto;overscroll-behavior:contain;padding:28px 36px 48px}
+  .hright>.sec:first-child{margin-top:0}
+  .hright .exts{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+</style>
+</head>
+<body class="home">
+<div class="top"><a class="brand" href="./" id="brand"><img class="logo" src="img/logo.png" alt="腦迴迷走" style="height:105px;width:auto"></a></div>
+<button id="pv" type="button" title="結束訪客檢視" aria-label="結束訪客檢視">✕</button>
+<div class="wrap" id="app"></div>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box"><h3 id="dlgT"></h3><p id="dlgP"></p>
+  <div class="row"><button id="dlgNo" type="button">取消</button><button id="dlgYes" type="button"></button></div></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const S=crypto.subtle,ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=b=>{let s='';const u=b instanceof Uint8Array?b:new Uint8Array(b);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const u8b64=str=>b64(new TextEncoder().encode(str));
+function ask(t,p,y){return new Promise(res=>{$('dlgT').textContent=t;$('dlgP').textContent=p;$('dlgYes').textContent=y;$('dlg').style.display='flex';
+  const done=v=>{$('dlg').style.display='none';res(v)};$('dlgYes').onclick=()=>done(true);$('dlgNo').onclick=()=>done(false)})}
+let toastT;function toast(t,ms=3200){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>el.style.display='none',ms)}
+
+const upl={}; // 這次上傳、還沒出現在網站上的圖片：路徑 → dataURL
+const src=p=>upl[p]||p;
+let SITE={name:'腦迴迷走',tagline:'',intro:'',news:[],units:[],links:[]},OC=null,BK=null,OCPICK=null;
+// 外人看到的錯誤訊息不提技術細節；登入的人才看到詳細內容
+const oops=(where,e)=>`<div class="oops">${isAdmin()?`「${esc(where)}」顯示失敗：${esc(e&&e.message||e)}\n請把這段文字貼給 Claude。`:'這部分暫時無法顯示，請稍後再試。'}</div>`;
+const safe=(where,fn)=>{try{return fn()}catch(e){console.error(e);return oops(where,e)}};
+
+// ===== 登入（後台）與 GitHub =====
+const REPO='https://api.github.com/repos/lelioz/hp';
+const auth={priv:null,token:null};
+async function initAuth(){
+  let s=null;try{s=sessionStorage.getItem('ltb-key')||localStorage.getItem('ltb-key')}catch(e){}
+  if(!s)return;
+  try{auth.priv=await S.importKey('pkcs8',ub(s),{name:'RSA-OAEP',hash:'SHA-256'},false,['decrypt'])}catch(e){auth.priv=null;return}
+  try{const r=await fetch('editor-token.enc?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){const env=await r.json();const raw=await S.decrypt({name:'RSA-OAEP'},auth.priv,ub(env.k));
+      const aes=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);auth.token=new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:ub(env.iv)},aes,ub(env.ct)))}}catch(e){console.warn(e)}
+  auth.token=auth.token||ls.get('oc-token')||null;
+}
+const ghErr=e=>e.status===401?'GitHub 權杖無效或過期了，請重新設定。':e.status===403||e.status===404?'權杖沒有 hp 的寫入權限。':e.status===409||e.status===422?'網站剛好被別處更新，請再按一次儲存。':e.status?'GitHub 回應錯誤（'+e.status+'）':'連不上 GitHub，請確認網路後再試。';
+async function gh(path,opt={}){
+  const r=await fetch(REPO+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+auth.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){const e=new Error('GitHub '+r.status);e.status=r.status;throw e}return r.status===204?null:r.json();
+}
+async function commit(files,msg){
+  const ref=await gh('/git/ref/heads/main'),head=ref.object.sha,cm=await gh('/git/commits/'+head);
+  const tree=[];for(const f of files){const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:f.b64,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
+  // 順便清掉已經沒有用到的上傳圖片（含草稿在內都沒用到才刪；檢查失敗就略過，不影響儲存）
+  if(files.prune)try{const all=await gh('/git/trees/'+cm.tree.sha+'?recursive=1');for(const e of all.tree||[])if(e.type==='blob'&&files.prune.re.test(e.path)&&!files.prune.refs.includes(e.path.split('/').pop())&&!files.some(f=>f.path===e.path))tree.push({path:e.path,mode:'100644',type:'blob',sha:null})}catch(e){console.warn('略過清理',e)}
+  const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree})});
+  // 不留修改紀錄：每次都是唯一的一筆、固定時間與說明
+  const who={name:'lelioz',email:'34747044+lelioz@users.noreply.github.com',date:'2024-01-01T00:00:00Z'};
+  const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'update',tree:t.sha,parents:[],author:who,committer:who})});
+  await gh('/git/refs/heads/main',{method:'PATCH',body:JSON.stringify({sha:c.sha,force:true})});
+}
+// ===== 草稿加密 =====
+// 公開的 site.json 只放已發布的消息和檔案；含草稿的完整版用網站公鑰加密存成 site.admin.enc，只有登入的人解得開
+let pubKey=null;
+async function encJSON(obj){
+  if(!pubKey){const v=await (await fetch('vault-key.json?t='+Date.now(),{cache:'no-store'})).json();pubKey=await S.importKey('spki',ub(v.pub),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt'])}
+  const aes=await S.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await S.encrypt({name:'AES-GCM',iv},aes,new TextEncoder().encode(JSON.stringify(obj)));const k=await S.encrypt({name:'RSA-OAEP'},pubKey,await S.exportKey('raw',aes));
+  return JSON.stringify({v:1,k:b64(k),iv:b64(iv),ct:b64(ct)});
+}
+async function decEnv(env){const raw=await S.decrypt({name:'RSA-OAEP'},auth.priv,ub(env.k));const aes=await S.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  return new TextDecoder().decode(await S.decrypt({name:'AES-GCM',iv:ub(env.iv)},aes,ub(env.ct)))}
+// 版權：起始年份到今年（今年自動更新）；使用規範沒填過就用預設文字，清空則不顯示
+const CR_NOTE='網站內的圖文禁止轉載、二次加工與 AI 學習。';
+const crYears=s=>{const a=parseInt(s.crStart??2016,10),b=new Date().getFullYear();return !a||a<1900||a>=b?String(b):a+'–'+b};
+const crNote=s=>String(s.crNote??CR_NOTE).trim();
+const publicOf=R=>({...R,news:(R.news||[]).filter(x=>!x.draft),units:(R.units||[]).filter(x=>!x.draft)});
+const siteFiles=async R=>Object.assign([{path:'site.json',b64:u8b64(JSON.stringify(publicOf(R),null,2)+'\n')},{path:'site.admin.enc',b64:u8b64(await encJSON(R))}],{prune:{re:/^img\/(news|icon|author|kv)-[^/]+\.(jpe?g|png|webp)$/,refs:JSON.stringify(R)}});
+const ghText=j=>new TextDecoder().decode(ub(j.content.replace(/\n/g,'')));
+async function remoteSite(){
+  try{return JSON.parse(await decEnv(JSON.parse(ghText(await gh('/contents/site.admin.enc?ref=main')))))}catch(e){if(e.status!==404)throw e}
+  try{return JSON.parse(ghText(await gh('/contents/site.json?ref=main')))}catch(e){if(e.status!==404)throw e}
+  return clone(SITE);
+}
+async function saveToken(tok){
+  auth.token=tok;const me=await gh('');if(!me.permissions?.push){const e=new Error('no push');e.status=403;throw e}
+  const v=await (await fetch('vault-key.json?t='+Date.now(),{cache:'no-store'})).json();
+  const pub=await S.importKey('spki',ub(v.pub),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+  const aes=await S.generateKey({name:'AES-GCM',length:256},true,['encrypt']);const iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=await S.encrypt({name:'AES-GCM',iv},aes,new TextEncoder().encode(tok));const k=await S.encrypt({name:'RSA-OAEP'},pub,await S.exportKey('raw',aes));
+  await commit([{path:'editor-token.enc',b64:u8b64(JSON.stringify({v:1,k:b64(k),iv:b64(iv),ct:b64(ct)}))}],'腦迴迷走：設定編輯用權杖（已加密）');
+  ls.set('oc-token',tok);
+}
+
+// ===== 訪客檢視 =====
+// 管理員按「訪客檢視」後，這個分頁裡的公開頁面都會用外人的樣子顯示，左下角有按鈕可以結束
+const PV='ltb-preview';
+const preview=()=>{try{return sessionStorage.getItem(PV)==='1'}catch(e){return false}};
+const isAdmin=()=>!!auth.priv&&!preview();
+function setPreview(on){try{on?sessionStorage.setItem(PV,'1'):sessionStorage.removeItem(PV)}catch(e){}paintPv();renderHome();scrollTo(0,0)}
+const paintPv=()=>{$('pv').style.display=auth.priv&&preview()?'inline-flex':'none'};
+$('pv').onclick=()=>setPreview(false);
+
+// ===== 消息分頁 =====
+// 電腦版左欄不能捲：照左欄剩下的高度重新分頁，一頁放得下幾則就放幾則
+function fitNews(){
+  const sec=document.querySelector('.hleft .npager'),L=sec?.parentElement;
+  if(!sec||!matchMedia('(min-width:900px)').matches||document.body.classList.contains('editing'))return;
+  const items=[...sec.querySelectorAll('.npage>.n')];if(!items.length)return;
+  const cs=getComputedStyle(L),others=[...L.children].filter(e=>e!==sec).reduce((a,e)=>a+e.offsetHeight,0);
+  const room=L.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-others-parseFloat(getComputedStyle(sec).marginTop)-parseFloat(getComputedStyle(sec).marginBottom)-16;
+  const t=$('ntrack');t.innerHTML='';sec.querySelector('.nnav')?.remove();
+  const mk=()=>{const d=document.createElement('div');d.className='sheet news npage';t.appendChild(d);return d};
+  let pg=mk(),pages=[pg];items.forEach(n=>pg.appendChild(n));
+  if(pg.offsetHeight>room){
+    // 放不下：留出切頁按鈕的高度，一則一則往下排，滿了就換頁
+    pg.innerHTML='';
+    for(const n of items){pg.appendChild(n);if(pg.children.length>1&&pg.offsetHeight>room-64){pg.removeChild(n);pg=mk();pages.push(pg);pg.appendChild(n)}}
+  }
+  pages.forEach((x,k)=>x.setAttribute('aria-label',`第 ${k+1} 頁，共 ${pages.length} 頁`));
+  if(pages.length>1)sec.insertAdjacentHTML('beforeend',`<div class="nnav"><button class="ib" type="button" id="nPrev" aria-label="上一頁">‹</button><span class="dots" id="nDots">${pages.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</span><button class="ib" type="button" id="nNext" aria-label="下一頁">›</button></div>`);
+}
+// ===== 首頁大卡片：原創作品、刊物/周邊 =====
+let OCI=0; // 目前顯示第幾個作品；重畫畫面時沿用
+const ocWorks=()=>{const cs=(OC.characters||[]).filter(c=>!c.draft);return (OC.works||[]).filter(w=>!w.draft).map(w=>({w,c:cs.find(c=>c.work===w.id)})).filter(x=>x.c)};
+const ocPic=(w,c)=>{let p=null;if(Array.isArray(w.pics)&&c.picOrder?.length)p=w.pics.find(x=>x.id===c.picOrder[0]);if(!p&&Array.isArray(c.gallery))p=c.gallery[0];return 'oc/'+(p?.src||c.img||'')};
+const ocAff=(w,c)=>{const out=[];for(const o of w.orgs||[]){if(!(c.orgs||[]).includes(o.id))continue;const un=(o.units||[]).filter(x=>(c.units||[]).includes(x.id)).map(x=>x.name);out.push(o.name+(un.length?'・'+un.join('、'):''))}return out.join(' ／ ')};
+function ocSlide(){const L=ocWorks();if(!L.length)return '';OCI=(OCI%L.length+L.length)%L.length;const {w,c}=L[OCI],hasPic=!!(c.img||c.gallery?.length||c.picOrder?.length),aff=ocAff(w,c),first=String(w.desc||'').split('\n')[0];
+  return `<div class="fslide"><div class="finfo"><span class="lab">作品</span><h3>${esc(w.name)}</h3>${first?`<p class="fdesc">${esc(first)}</p>`:''}
+    <div class="fchar"><b>${esc(c.name)}</b>${aff?`<small>${esc(aff)}</small>`:''}${c.tagline?`<p>${esc(c.tagline)}</p>`:''}<a class="fgo" href="oc/#${esc(c.id)}">角色介紹 →</a></div></div>
+    <a class="fpic photo" href="oc/#${esc(c.id)}" aria-label="${esc(c.name)}">${hasPic?`<img src="${esc(ocPic(w,c))}" alt="" loading="lazy">`:`<span class="ph">${esc(c.name[0]||'?')}</span>`}</a></div>`}
+function ocFeat(u){const L=ocWorks();if(!L.length)return '';const n=L.length;
+  return `<div class="feat folder${u.draft?' isdraft':''}" id="ocFeat"><span class="tab">${esc(u.title)}${u.draft?'・草稿':''}</span><div id="ocSlide">${ocSlide()}</div>
+    <div class="fbot">${n>1?`<div class="fnav"><button class="ib" type="button" data-oc="-1" aria-label="上一個作品">‹</button><span class="dots" id="ocDots">${L.map((_,k)=>`<i${k===OCI?' class="on"':''}></i>`).join('')}</span><button class="ib" type="button" data-oc="1" aria-label="下一個作品">›</button></div>`:''}<a class="fmore" href="${esc(u.href)}">全部作品 <i>→</i></a></div></div>`}
+function ocGo(d){OCI+=d;const el=$('ocSlide');if(!el)return;el.style.setProperty('--fdx',(d>0?24:-24)+'px');el.innerHTML=ocSlide();const k=ocWorks().length?OCI:0;document.querySelectorAll('#ocDots i').forEach((x,i)=>x.classList.toggle('on',i===k))}
+function setupFeat(){const f=$('ocFeat');if(!f)return;
+  f.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>ocGo(+b.dataset.oc));
+  // 手指左右滑也能換作品；上下捲動頁面時不會切換
+  let x0=null,y0=0;f.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  f.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*2&&ocWorks().length>1)ocGo(dx<0?1:-1)},{passive:true})}
+function bkFeat(u){const b=(BK.items||[]).filter(i=>!i.draft&&(i.kind||'book')==='book').sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0];if(!b)return '';
+  const meta=[String(b.date||'').replace(/-/g,'.'),b.cast].filter(Boolean).join('・');
+  return `<div class="feat folder${u.draft?' isdraft':''}"><span class="tab">${esc(u.title)}${u.draft?'・草稿':''}</span><div class="fslide bk">
+    <a class="fcov photo" href="items/#${esc(b.id)}" aria-label="${esc(b.title)}">${b.cover?`<img src="items/${esc(b.cover)}" alt="" loading="lazy">`:`<span class="ph">${esc((b.title||'?')[0])}</span>`}</a>
+    <div class="finfo"><span class="lab">最新刊物</span><h3>${esc(b.title)}</h3>${meta?`<small class="lab" style="margin-top:4px">${esc(meta)}</small>`:''}${b.desc?`<p class="fdesc">${esc(String(b.desc).split('\n')[0])}</p>`:''}<a class="fgo" href="items/#${esc(b.id)}">詳細資訊 →</a></div></div>
+    <div class="fbot"><a class="fmore" href="${esc(u.href)}">全部刊物/周邊 <i>→</i></a></div></div>`}
+
+function setupPager(){
+  fitNews();
+  const t=$('ntrack');if(!t||!$('nNext'))return;
+  const n=t.children.length,go=k=>{k=Math.max(0,Math.min(n-1,k));t.scrollTo({left:t.children[k].offsetLeft-t.offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  const cur=()=>Math.round(t.scrollLeft/(t.clientWidth+12));
+  const paint=()=>{const k=cur();[...$('nDots').children].forEach((d,j)=>d.classList.toggle('on',j===k));$('nPrev').disabled=k===0;$('nNext').disabled=k===n-1};
+  $('nPrev').onclick=()=>go(cur()-1);$('nNext').onclick=()=>go(cur()+1);
+  t.onscroll=()=>requestAnimationFrame(paint);
+  t.tabIndex=0;t.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}};
+  t.scrollLeft=0;paint();
+}
+// 視窗大小改變：跨過手機／電腦版就整頁重排，電腦版只重新分頁消息
+{let wide=matchMedia('(min-width:900px)').matches,tm;
+addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(ED)return;const w=matchMedia('(min-width:900px)').matches;if(w!==wide){wide=w;renderHome()}else if(w)setupPager()},200)})}
+
+// ===== 首頁 =====
+const pad=n=>String(n).padStart(2,'0');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ===== 主視覺 =====
+// hero：{img, w, h, d:{x,y,z}, m:{x,y,z}}。x、y 是 0～1（圖片要往哪邊對齊），z 是放大倍率（1＝剛好填滿框）
+const KV_D=16/7,KV_M=4/3;
+const kvCrop=(H,mode)=>({x:.5,y:.5,z:1,...(H&&H[mode]||{})});
+const kvBox=(H,mode,cls='')=>`<div class="kv kv-${mode}${cls}" data-kv="${mode}"><img src="${esc(src(H.img))}" alt="" draggable="false"></div>`;
+function kvLay(el,H){
+  const img=el.querySelector('img');if(!img||!H)return;const c=kvCrop(H,el.dataset.kv);
+  const W=el.clientWidth,Hh=el.clientHeight,w=H.w||img.naturalWidth||W,h=H.h||img.naturalHeight||Hh;if(!W||!Hh)return;
+  const sc=Math.max(W/w,Hh/h)*c.z,iw=w*sc,ih=h*sc;
+  Object.assign(img.style,{width:iw+'px',height:ih+'px',left:(W-iw)*c.x+'px',top:(Hh-ih)*c.y+'px'})}
+// 疊在主視覺上的 logo 用黑色還是白色：可以在後台指定，或自動看 logo 和選單鈕底下那塊圖的亮度
+function kvInk(el,H){
+  const want=H.ink||'auto';if(want!=='auto')return want;
+  const img=el.querySelector('img');if(!img||!img.complete||!img.naturalWidth)return null;
+  const W=el.clientWidth,Hh=el.clientHeight,c=kvCrop(H,'m'),w=H.w||img.naturalWidth,h=H.h||img.naturalHeight,sc=Math.max(W/w,Hh/h)*c.z,iw=w*sc,ih=h*sc,L=(W-iw)*c.x,T=(Hh-ih)*c.y,k=img.naturalWidth/w,u=W/390;
+  const cv=document.createElement('canvas');cv.width=cv.height=24;const g=cv.getContext('2d',{willReadFrequently:true});let sum=0,n=0;
+  for(const [x1,y1,x2,y2] of [[16,14,112,119],[334,43,382,91]]){
+    try{g.drawImage(img,((x1*u-L)/sc)*k,((y1*u-T)/sc)*k,((x2-x1)*u/sc)*k,((y2-y1)*u/sc)*k,0,0,24,24);const d=g.getImageData(0,0,24,24).data;
+      for(let i=0;i<d.length;i+=4){sum+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;n++}}catch(e){return null}}
+  return n&&sum/n>.6?'dark':'light'}
+function kvInkApply(){
+  const H=ED?ED.E.hero:SITE.hero;
+  document.querySelectorAll('[data-kv="m"]').forEach(el=>{const r=H?kvInk(el,H):null;if(!r)return;
+    if(el.classList.contains('kved')){el.classList.toggle('dark',r==='dark');const t=$('kvinkr');if(t)t.textContent=(H.ink||'auto')==='auto'?'（目前自動判斷為'+(r==='dark'?'黑色':'白色')+'）':''}
+    else document.body.classList.toggle('kvdark',r==='dark')})}
+const kvAll=()=>{const H=ED?ED.E.hero:SITE.hero;document.querySelectorAll('[data-kv]').forEach(el=>{const im=el.querySelector('img');if(im&&!im.complete)im.addEventListener('load',()=>{kvLay(el,H);kvInkApply()},{once:true});kvLay(el,H)});kvInkApply()};
+addEventListener('resize',()=>kvAll());
+function renderHome(){
+  const s=SITE;let h='';
+  const admBar=cls=>`<div class="adm ${cls}"><span class="lab">管理員・只有你看得到</span><button class="pill" type="button" data-act="edit">✎ 編輯首頁</button><button class="pill" type="button" data-act="preview">👁 訪客檢視</button><a class="pill" href="https://lelioz.github.io/LToolBox/">LToolBox ›</a></div>`;
+  if(isAdmin())h+=admBar('adm-top');
+  if(s.tagline||s.intro)h+=`<header class="hero">${s.tagline?`<p class="tl"><span class="hl">${esc(s.tagline)}</span></p>`:''}${s.intro?`<p class="intro">${esc(s.intro)}</p>`:''}</header>`;
+  // 置頂的消息排最前面，其他照原本順序
+  const vis=x=>!x.draft||isAdmin(); // 草稿只有管理員看得到
+  const all=(s.news||[]).filter(n=>(String(n.text||'').trim()||n.img)&&vis(n));
+  // 刊物/周邊頁的直參預定：日期還沒過的排在消息最前面
+  const td=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+  const plans=(BK?.plan||[]).filter(p=>p.name&&(!p.date||p.date>=td)).sort((a,b)=>String(a.date||'9').localeCompare(String(b.date||'9'))).map(p=>({plan:p}));
+  const news=[...plans,...all.filter(n=>n.pin),...all.filter(n=>!n.pin)];
+  // 消息的連結：網站裡的頁面直接跳過去（平箭頭），其他網站開新分頁（斜箭頭）
+  const isIn=u=>{try{const x=new URL(u,location.href),root=new URL('./',location.href);return x.origin===root.origin&&x.pathname.startsWith(root.pathname)}catch(e){return false}};
+  const linkAttr=u=>isIn(u)?'':'target="_blank" rel="noopener"';
+  const arrowOf=u=>isIn(u)?'→':'↗';
+  const newsItem=n=>{
+    if(n.plan){const p=n.plan;return `<div class="n plan"><time>${esc(String(p.date||'').replace(/-/g,'.'))}</time><div><p><b class="pl">直參預定</b>${esc(p.name)}${p.booth?`<span class="pbooth">${esc(p.booth)}</span>`:''}${p.circle?`<span class="pcirc">${esc(p.circle)}</span>`:''}</p><a href="items/">刊物/周邊 →</a></div></div>`}
+    const badges=`${n.draft?'<span class="drb">草稿</span>':''}${n.pin&&isAdmin()?'<span class="pinb">置頂</span>':''}`;
+    const pub=n.draft?`<div><button class="pubnow" type="button" data-act="pubnow" data-k="news" data-i="${s.news.indexOf(n)}">發布這則消息</button></div>`:'';
+    // 有圖片：裁成橫幅，文字壓在圖上；有連結的話整張圖都可以點
+    // 手機版文字壓在圖上；電腦版兩欄時文字移到圖片下面，圖片不被遮住
+    if(n.img){const inner=`<span class="pic"><img src="${esc(src(n.img))}" alt="" loading="lazy"></span><div class="ov">${n.date?`<time>${esc(n.date)}</time>`:''}${String(n.text||'').trim()||badges?`<p>${badges}${esc(n.text)}</p>`:''}${n.url?`<span class="more">詳細資訊 ${arrowOf(n.url)}</span>`:''}</div>${n.url?`<span class="go" aria-hidden="true">${arrowOf(n.url)}</span>`:''}`;
+      return `<div class="n hasimg${n.draft?' isdraft':''}">${n.url?`<a class="nban" href="${esc(n.url)}" ${linkAttr(n.url)}>${inner}</a>`:`<div class="nban">${inner}</div>`}${pub}</div>`}
+    return `<div class="n${n.pin?' pin':''}${n.draft?' isdraft':''}"><time>${esc(n.date)}</time><div><p>${badges}${esc(n.text)}</p>${n.url?`<a href="${esc(n.url)}" ${linkAttr(n.url)}>詳細資訊 ${arrowOf(n.url)}</a>`:''}${pub}</div></div>`};
+  // 分頁：一頁最多 5 則純文字，或 1 則有圖片的＋1 則純文字（有圖片的算 4 則）；超過就左右滑到下一頁
+  const pages=[];{let cur=[],used=0;for(const n of news){const w=n.img?4:1;if(cur.length&&used+w>5){pages.push(cur);cur=[];used=0}cur.push(n);used+=w}if(cur.length)pages.push(cur)}
+  // 電腦版兩欄：左邊 logo、消息、作者資訊與版權；右邊其他區塊。手機版照原本順序由上往下
+  h+='<div class="hgrid"><div class="hleft"><a class="hlogo" href="./"><img src="img/logo.png" alt="腦迴迷走"></a>';
+  // 主視覺：手機版在 logo 和消息中間，電腦版在右欄最上面；兩種版面各自記住要顯示的範圍
+  if(s.hero?.img){h+=kvBox(s.hero,'m');if(isAdmin())h+=admBar('adm-m')}
+  if(news.length)h+=safe('最新消息',()=>`<section class="sec npager" aria-label="最新消息"><div class="ntrack" id="ntrack">${pages.map((pg,k)=>`<div class="sheet news npage" aria-label="第 ${k+1} 頁，共 ${pages.length} 頁">${pg.map(newsItem).join('')}</div>`).join('')}</div>
+    ${pages.length>1?`<div class="nnav"><button class="ib" type="button" id="nPrev" aria-label="上一頁">‹</button><span class="dots" id="nDots">${pages.map((_,k)=>`<i${k?'':' class="on"'}></i>`).join('')}</span><button class="ib" type="button" id="nNext" aria-label="下一頁">›</button></div>`:''}</section>`);
+  const units=(s.units||[]).filter(u=>String(u.title||'').trim()&&vis(u));
+  const isExt=u=>/^https?:/i.test(u.href||'');
+  const pubBtn=u=>u.draft?`<button class="pubnow" type="button" data-act="pubnow" data-k="units" data-i="${s.units.indexOf(u)}">發布這個檔案</button>`:'';
+  // 站內的頁面：檔案夾卡片；原創角色以角色照片為主
+  const inner=units.filter(u=>!isExt(u)),outer=units.filter(isExt);
+  const L=h;h='';
+  h+='<div class="hright">';
+  if(s.hero?.img)h+=kvBox(s.hero,'d');
+  if(inner.length)h+=safe('內容',()=>`<section class="sec"><div class="units">${inner.map(u=>{
+    const isOC=/^oc\/?$/.test(u.href||''),isBK=/^items\/?$/.test(u.href||'');
+    // 原創作品：作品＋作品的第一位角色，左右切換作品；刊物/周邊：只放最新出版的一本
+    const f=isOC&&OC?ocFeat(u):isBK&&BK?bkFeat(u):'';
+    if(f)return `<div>${f}${pubBtn(u)}</div>`;
+    return `<div><a class="unit" href="${esc(u.href||'#')}"><div class="fold"><div class="folder${u.draft?' isdraft':''}"><span class="tab">${u.draft?'草稿':''}</span><h3>${esc(u.title)}</h3><p>${u.desc?esc(u.desc):'&nbsp;'}</p></div></div></a>${pubBtn(u)}</div>`}).join('')}</div></section>`);
+  // 純外連的項目：另外一排
+  if(outer.length)h+=safe('外連',()=>`<section class="sec"><div class="exts">${outer.map(u=>`<div><a class="ext sheet${u.draft?' isdraft':''}" href="${esc(u.href)}" target="_blank" rel="noopener"><div>${u.draft?'<span class="drb">草稿</span>':''}<b>${esc(u.title)}</b>${u.desc?`<span>${esc(u.desc)}</span>`:''}</div><i aria-hidden="true">↗</i></a>${pubBtn(u)}</div>`).join('')}</div></section>`);
+  // 作者介紹：大頭貼＋簡介，在外連項目和連結列中間
+  // 頁尾 credit：作者介紹＋社群連結＋版權，同一個有底色的區塊，置中
+  const aName=String(s.authorName||'').trim(),aBio=String(s.authorBio||'').trim();
+  const links=(s.links||[]).filter(l=>(String(l.label||'').trim()||l.icon)&&String(l.url||'').trim());
+  h+='</div>';const R=h;h='';
+  h+=`<footer class="credit"><div class="cin">
+    ${s.authorImg||aName||aBio?`<div class="author">${s.authorImg?`<div class="photo"><img src="${esc(src(s.authorImg))}" alt="${esc(aName||'作者')}的大頭貼"></div>`:''}${aName?`<b class="an">${esc(aName)}</b>`:''}${aBio?`<p>${esc(s.authorBio)}</p>`:''}</div>`:''}
+    ${links.length?`<nav class="lnks" aria-label="社群與通販">${[links.filter(l=>l.icon),links.filter(l=>!l.icon)].filter(g=>g.length).map(g=>`<div class="links">${g.map(l=>l.icon?`<a class="ico" href="${esc(l.url)}" target="_blank" rel="noopener" title="${esc(l.label)}" aria-label="${esc(l.label)}"><img src="${esc(src(l.icon))}" alt=""></a>`:`<a class="txt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}<i aria-hidden="true">↗</i></a>`).join('')}</div>`).join('')}</nav>`:''}
+    </div></footer><div class="crbox"><p class="cr">© ${crYears(s)} ${esc(s.name||'腦迴迷走')}</p>${crNote(s)?`<p class="cr crn">${esc(crNote(s))}</p>`:''}</div>`;
+  h=L+h+'</div>'+R+'</div>';
+  $('app').innerHTML=h;document.title=s.name||'腦迴迷走';
+  document.body.classList.toggle('haskv',!!s.hero?.img);
+  kvAll();setupPager();setupFeat();
+}
+
+// ===== 編輯首頁 =====
+let ED=null;
+const stamp=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const pickFile=()=>new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>res(i.files[0]||null);i.click()});
+// 在瀏覽器裡縮小圖片：消息圖片存成 JPEG（最長邊 1400）；圖示存成 PNG（最長邊 160，保留透明）
+async function shrink(file,max,png,square,q=.82){
+  const url=URL.createObjectURL(file);
+  try{const im=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=()=>no(new Error('讀不到圖片：'+file.name));x.src=url});
+    let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(square){const m=Math.min(sw,sh);sx=(sw-m)/2;sy=(sh-m)/2;sw=sh=m}
+    const r=Math.min(1,max/Math.max(sw,sh)),w=Math.round(sw*r),h=Math.round(sh*r);
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');if(!png){g.fillStyle='#fff';g.fillRect(0,0,w,h)}g.drawImage(im,sx,sy,sw,sh,0,0,w,h);
+    return cv.toDataURL(png?'image/png':'image/jpeg',q)}finally{URL.revokeObjectURL(url)}
+}
+const saveDraft=()=>{if(!ED)return;const ups={};for(const p of ED.ups)ups[p]=upl[p];if(!ls.set('site-draft',JSON.stringify({E:ED.E,ups})))ls.set('site-draft',JSON.stringify({E:ED.E}))};
+const stateStr=()=>JSON.stringify(ED.E);
+const dirty=()=>!!ED&&(stateStr()!==ED.start||ED.ups.size>0);
+const grow=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+async function startEdit(){
+  let base=clone(SITE);
+  if(auth.token){try{base=await remoteSite()}catch(e){toast('讀不到網站最新資料，先用畫面上的內容編輯。',4000)}}
+  ED={E:clone(base),base,undo:[],saving:false,ups:new Set()};ED.start=stateStr();
+  let d=null;try{d=JSON.parse(ls.get('site-draft')||'null')}catch(e){}
+  if(d&&await ask('接著上次的編輯？','首頁有上次沒儲存的修改。','接著編輯')){if(d.E){ED.E=d.E;for(const [p,u] of Object.entries(d.ups||{}))if(u){upl[p]=u;ED.ups.add(p)}}else ED.E=d}else ls.del('site-draft');
+  ['news','units','links'].forEach(k=>ED.E[k]=ED.E[k]||[]);
+  document.body.classList.add('editing');renderEditor();scrollTo(0,0);
+}
+const tools=(k,i,n)=>`<div class="tools"><button class="ib" type="button" data-act="up" data-k="${k}" data-i="${i}" ${i?'':'disabled'} aria-label="往上">↑</button><button class="ib" type="button" data-act="down" data-k="${k}" data-i="${i}" ${i<n-1?'':'disabled'} aria-label="往下">↓</button><button class="ib del" type="button" data-act="del" data-k="${k}" data-i="${i}">刪除</button></div>`;
+const inp=(k,v,label,extra='')=>`<label class="f"><span>${label}</span><input class="in" data-f="${k}" value="${esc(v)}" ${extra}></label>`;
+const txa=(k,v,label)=>`<label class="f"><span>${label}</span><textarea class="ta" data-f="${k}" rows="2">${esc(v)}</textarea></label>`;
+const strow=(k,i,x,what)=>`<div class="strow"><span class="${x.draft?'drb':'stamp'}">${x.draft?'草稿':'已公開'}</span><span class="stx">${x.draft?'只有你看得到':'所有人都看得到'}</span><button class="ib${x.draft?' on':''}" type="button" data-act="tgl" data-k="${k}" data-i="${i}">${x.draft?'設為公開':'改回草稿'}</button></div>`;
+// 每一項可以收合：收起來只顯示一行摘要；整區太長時在區塊裡捲動
+const OPEN=new WeakSet();
+const fold=(x,k,i,sum,body,cls='')=>`<details class="it fd${cls}" data-o="${k}.${i}"${OPEN.has(x)?' open':''}><summary>${sum}<i class="chev" aria-hidden="true">›</i></summary><div class="fdb">${body}</div></details>`;
+const cut=(t,n=24)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n)+'…':t};
+document.addEventListener('toggle',e=>{const d=e.target;if(!ED||!d.matches?.('details[data-o]'))return;const [k,i]=d.dataset.o.split('.');const x=ED.E[k]?.[+i];if(x){if(d.open)OPEN.add(x);else OPEN.delete(x)}},true);
+function renderEditor(){
+  const E=ED.E;let h='<div class="ed">';
+  if(!auth.token)h+=`<div class="sheet tokc"><h3>先設定 GitHub 權杖</h3><p class="note">儲存時要用權杖把資料寫進網站。只要設定一次（在角色資料庫設定過的話就不用再設）。</p>
+    <ol><li>到 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 建立 fine-grained 權杖</a></li><li>Repository access 選 <b>hp</b></li><li>Repository permissions → <b>Contents</b> 設為 Read and write</li><li>複製權杖貼到下面</li></ol>
+    <label class="f" style="margin-top:10px"><span><b>權杖</b></span><input class="in" id="tok" type="password" autocomplete="off"></label><button class="add solid" type="button" data-act="savetok">驗證並儲存權杖</button></div>`;
+  const imgRow=(k,i,v,label,up,rm)=>`<div class="f"><span>${label}</span><div class="imgrow"><div class="pv${up==='licon'?' ico':' wide'}">${v?`<img src="${esc(src(v))}" alt="">`:'沒有'}</div><button class="ib" type="button" data-act="${up}" data-k="${k}" data-i="${i}">${v?'換一張':'上傳'}</button>${v?`<button class="ib del" type="button" data-act="${rm}" data-k="${k}" data-i="${i}">移除</button>`:''}</div></div>`;
+  {const H=E.hero,m=ED.kvm||'d';
+  h+=`<div class="sheet"><h3>主視覺</h3><p class="note">電腦版在右欄最上面，手機版在 logo 和消息中間。上傳原圖就好，不用先裁切；電腦版和手機版的顯示範圍分開設定。</p>
+    ${H?.img?`<div class="kvtabs"><button type="button" data-act="kvm" data-v="d" aria-pressed="${m==='d'}">電腦版</button><button type="button" data-act="kvm" data-v="m" aria-pressed="${m==='m'}">手機版</button></div>
+      ${kvBox(H,m,' kved'+(m==='m'?' kvedm':'')).replace('</div>',m==='m'?'<img class="kvlogo" src="img/logo.png" alt=""></div>':'</div>')}<p class="note" style="margin:8px 0 0">拖曳圖片移動顯示範圍；放大用下面的拉桿，或滑鼠滾輪、兩指縮放。</p>
+      <div class="kvz"><span class="lab">縮放</span><input type="range" id="kvz" min="1" max="4" step="0.01" value="${kvCrop(H,m).z}" aria-label="縮放"><button class="ib" type="button" data-act="kvreset">置中</button></div>
+      ${m==='m'?`<div class="kvink"><span class="lab">疊在圖上的 logo 和選單鈕</span>${[['auto','自動'],['dark','黑色'],['light','白色']].map(([v,t])=>`<button type="button" class="pill" data-act="kvink" data-v="${v}" aria-pressed="${(H.ink||'auto')===v}">${t}</button>`).join('')}<span class="lab" id="kvinkr"></span></div>`:''}
+      <div class="tools" style="margin-top:10px"><button class="ib" type="button" data-act="kvup">換一張</button><button class="ib del" type="button" data-act="kvdel">拿掉主視覺</button></div>`
+    :`<button class="add" type="button" data-act="kvup">＋ 上傳主視覺</button>`}</div>`}
+  h+=`<div class="sheet"><h3>最新消息</h3><p class="note">場次、新刊、通販開賣等。新增的消息先是<b>草稿</b>，按「設為公開」再儲存才會對外顯示。按「置頂」的會一直排在最前面。</p><div class="fdl">${E.news.map((n,i)=>fold(n,'news',i,`${n.draft?'<span class="drb">草稿</span>':''}${n.pin?'<span class="pinb">置頂</span>':''}<b class="sd">${esc(n.date||'')}</b><span class="sx">${esc(cut(n.text)||'（還沒有內容）')}</span>`,`${strow('news',i,n)}<button class="ib${n.pin?' on':''}" type="button" data-act="pin" data-k="news" data-i="${i}" aria-pressed="${!!n.pin}">📌 ${n.pin?'已置頂':'置頂'}</button>${inp(`news.${i}.date`,n.date,'<b>日期</b>（例如 2026/12/21 或 12/21–22）')}${txa(`news.${i}.text`,n.text,'<b>內容</b>')}${imgRow('news',i,n.img,'<b>圖片</b>（可空白）<br>建議 <b>1600 × 450</b>（細長橫幅）。首頁會從圖片中間裁成這個比例，文字壓在左下角，重點請放在中間偏右；有填連結的話，點圖片就會開連結','nimg','nimgdel')}${inp(`news.${i}.url`,n.url,'<b>連結</b>（可空白）','inputmode="url" placeholder="https://"')}${tools('news',i,E.news.length)}`,n.draft?' isdraft':'')).join('')}</div>
+    <button class="add" type="button" data-act="add" data-k="news">＋ 新增消息</button></div>`;
+  h+=`<div class="sheet"><h3>內容</h3><p class="note">首頁的大按鈕。原創角色資料庫的連結是 <b>oc/</b>，也可以填外部網址。新增的按鈕先是<b>草稿</b>。</p><div class="fdl">${E.units.map((u,i)=>fold(u,'units',i,`${u.draft?'<span class="drb">草稿</span>':''}<span class="sx"><b>${esc(cut(u.title)||'（還沒有標題）')}</b></span>`,`${strow('units',i,u)}${inp(`units.${i}.title`,u.title,'<b>標題</b>')}${inp(`units.${i}.desc`,u.desc,'<b>說明</b>')}${inp(`units.${i}.href`,u.href,'<b>連結</b>','inputmode="url"')}${tools('units',i,E.units.length)}`,u.draft?' isdraft':'')).join('')}</div>
+    <button class="add" type="button" data-act="add" data-k="units">＋ 新增按鈕</button></div>`;
+  h+=`<div class="sheet"><h3>作者介紹</h3><p class="note">顯示在外連項目和社群連結中間，置中排列。全部空白就不顯示。</p>
+    <div class="f"><span><b>大頭貼</b>（建議 <b>400 × 400</b> 以上的正方形；不是正方形會自動裁中間）</span><div class="imgrow"><div class="pv">${E.authorImg?`<img src="${esc(src(E.authorImg))}" alt="" style="object-fit:cover">`:'沒有'}</div><button class="ib" type="button" data-act="aimg">${E.authorImg?'換一張':'上傳'}</button>${E.authorImg?'<button class="ib del" type="button" data-act="aimgdel">移除</button>':''}</div></div>
+    ${inp('authorName',E.authorName,'<b>名字</b>')}${txa('authorBio',E.authorBio,'<b>簡介</b>')}</div>`;
+  h+=`<div class="sheet"><h3>版權聲明</h3><p class="note">顯示在首頁最下面。年份會自動寫成「起始年份–今年」。使用規範清空就不顯示。</p>
+    ${inp('crStart',E.crStart??2016,'<b>起始年份</b>','inputmode="numeric"')}${txa('crNote',E.crNote??CR_NOTE,'<b>使用規範</b>')}</div>`;
+  h+=`<div class="sheet"><h3>社群與通販</h3><p class="note">有上傳圖示的連結，首頁只顯示圖示；名稱會變成滑鼠移上去時的提示文字。</p><div class="fdl">${E.links.map((l,i)=>fold(l,'links',i,`${l.icon?`<img class="si" src="${esc(src(l.icon))}" alt="">`:''}<span class="sx"><b>${esc(cut(l.label)||'（還沒有名稱）')}</b></span>`,`${inp(`links.${i}.label`,l.label,'<b>名稱</b>（例如 X、噗浪、BOOKY 通販）')}${inp(`links.${i}.url`,l.url,'<b>網址</b>','inputmode="url" placeholder="https://"')}${imgRow('links',i,l.icon,'<b>圖示</b>（可空白）<br>建議 <b>160 × 160</b> 以上的正方形 PNG，會自動裁成圓角','licon','licondel')}${tools('links',i,E.links.length)}`)).join('')}</div>
+    <button class="add" type="button" data-act="add" data-k="links">＋ 新增連結</button></div></div>`;
+  $('app').innerHTML=h;document.querySelectorAll('.ed textarea').forEach(grow);kvAll();kvEdit();
+  if(!$('bar')){const b=document.createElement('div');b.className='savebar';b.id='bar';
+    b.innerHTML=`<div class="in2"><span class="st" id="st"></span><button class="bundo" type="button" data-act="undo" id="bUndo">↶ 復原</button><button class="bcancel" type="button" data-act="cancel">取消</button><button class="bsave" type="button" data-act="save" id="bSave">儲存</button></div>`;document.body.appendChild(b)}
+  paint();
+}
+// 主視覺：在框裡直接拖曳、縮放
+function kvEdit(){
+  const el=document.querySelector('.kved');if(!el||!ED?.E.hero)return;
+  const H=ED.E.hero,m=el.dataset.kv,c=()=>(H[m]&&H[m].z?H[m]:(H[m]=kvCrop(H,m)));
+  const geo=()=>{const W=el.clientWidth,Hh=el.clientHeight,k=c(),sc=Math.max(W/H.w,Hh/H.h)*k.z;return {W,Hh,iw:H.w*sc,ih:H.h*sc}};
+  const cl=v=>Math.min(1,Math.max(0,v));
+  const zoom=(nz,px,py)=>{const k=c(),g=geo();nz=Math.min(4,Math.max(1,nz));
+    // 以 (px,py) 為中心縮放：放大前後，這個點對到圖片上的同一個位置
+    const ix=(px-(g.W-g.iw)*k.x)/g.iw,iy=(py-(g.Hh-g.ih)*k.y)/g.ih;k.z=nz;const g2=geo();
+    k.x=g2.W-g2.iw?cl((px-ix*g2.iw)/(g2.W-g2.iw)):.5;k.y=g2.Hh-g2.ih?cl((py-iy*g2.ih)/(g2.Hh-g2.ih)):.5;
+    kvLay(el,H);const r=$('kvz');if(r)r.value=k.z};
+  const P=new Map();let pinch=null,moved=false;
+  el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(!moved){ED.undo.push(stateStr());moved=true}el.classList.add('grab');
+    if(P.size===2){const [a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:c().z}}};
+  el.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+    if(P.size===2&&pinch){const [a,b]=[...P.values()],r=el.getBoundingClientRect();zoom(pinch.z*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);return}
+    const k=c(),g=geo();if(g.W-g.iw)k.x=cl(k.x+dx/(g.W-g.iw));if(g.Hh-g.ih)k.y=cl(k.y+dy/(g.Hh-g.ih));kvLay(el,H)};
+  const end=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null;if(!P.size){el.classList.remove('grab');moved=false;kvInkApply();saveDraft();paint()}};
+  el.onpointerup=end;el.onpointercancel=end;
+  el.onwheel=e=>{e.preventDefault();const r=el.getBoundingClientRect();if(!el._wu){ED.undo.push(stateStr());el._wu=1}zoom(c().z*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top);clearTimeout(el._wt);el._wt=setTimeout(()=>{el._wu=0;saveDraft();paint()},300)};
+  const rg=$('kvz');if(rg){rg.onpointerdown=()=>ED.undo.push(stateStr());rg.oninput=()=>zoom(+rg.value,el.clientWidth/2,el.clientHeight/2);rg.onchange=()=>{kvInkApply();saveDraft();paint()}}
+}
+function paint(){if(!ED||!$('bar'))return;$('bUndo').disabled=!ED.undo.length;$('bSave').disabled=ED.saving||!auth.token;$('bSave').textContent=ED.saving?'儲存中…':'儲存';
+  const was=new Set([...(ED.base.news||[]),...(ED.base.units||[])].filter(x=>!x.draft).map(x=>x.id).filter(Boolean));
+  const goPub=[...ED.E.news,...ED.E.units].filter(x=>!x.draft&&x.id&&!was.has(x.id)).length;
+  $('st').textContent=!auth.token?'先設定權杖才能儲存':dirty()?(goPub?'儲存後會公開 '+goPub+' 項・':'')+'有未儲存的修改（已暫存在這台裝置）':'還沒有修改'}
+const rerender=()=>{const y=scrollY;renderEditor();scrollTo(0,y)};
+let pre=null,dT;
+document.addEventListener('focusin',e=>{const t=e.target;if(ED&&t.dataset?.f)pre=stateStr();
+  if((t.tagName==='INPUT'&&/^(text|password)$/.test(t.type))||t.tagName==='TEXTAREA')setTimeout(()=>{try{const n=t.value.length;t.setSelectionRange(n,n)}catch(_){}},0)});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset?.f;if(!ED||!k)return;if(t.tagName==='TEXTAREA')grow(t);
+  const p=k.split('.');if(p.length===1)ED.E[k]=t.value;else ED.E[p[0]][+p[1]][p[2]]=t.value;
+  clearTimeout(dT);dT=setTimeout(saveDraft,400);paint()});
+document.addEventListener('change',e=>{if(ED&&e.target.dataset?.f&&pre&&pre!==stateStr()){ED.undo.push(pre);pre=stateStr();paint()}});
+
+async function act(a,el){
+  const k=el.dataset.k,i=+el.dataset.i;
+  if(a==='edit')return startEdit();
+  if(a==='preview')return setPreview(true);
+  if(a==='savetok'){const v=$('tok').value.trim();if(!v)return toast('請先貼上權杖');el.disabled=true;el.textContent='驗證中…';
+    try{await saveToken(v);toast('權杖設定好了。');rerender()}catch(e){auth.token=null;toast(ghErr(e),5000);el.disabled=false;el.textContent='驗證並儲存權杖'}return}
+  if(a==='undo'){if(ED.undo.length){ED.E=JSON.parse(ED.undo.pop());rerender();saveDraft()}return}
+  if(a==='cancel'){if(dirty()&&!await ask('放棄這次的修改？','還沒儲存的修改會被丟掉，網站上的內容不會變。','放棄修改'))return;for(const p of ED.ups)delete upl[p];ls.del('site-draft');ED=null;document.body.classList.remove('editing');$('bar')?.remove();renderHome();return}
+  if(a==='pubnow'){
+    if(!auth.token){toast('先按「✎ 編輯首頁」設定 GitHub 權杖，才能發布。',5000);return}
+    const local=SITE[k][i];if(!local)return;el.disabled=true;el.textContent='發布中…';
+    const same=(x,y)=>{const a={...x},b={...y};delete a.draft;delete b.draft;return JSON.stringify(a)===JSON.stringify(b)};
+    try{const R=await remoteSite();
+      const t=(R[k]||[]).find(x=>(local.id&&x.id===local.id)||same(x,local));
+      if(!t){toast('網站上找不到這一項，可能剛在別處被改過，請重新整理。',5000);el.disabled=false;el.textContent='發布';return}
+      delete t.draft;
+      for(let n=0;n<2;n++){try{await commit(await siteFiles(R),'腦迴迷走：發布'+(k==='news'?'消息':'檔案'));break}catch(e){if((e.status===409||e.status===422)&&!n)continue;throw e}}
+      SITE=R;renderHome();toast('已發布！網站大約 1 分鐘後所有人都看得到。',5000)}
+    catch(e){console.error(e);toast('發布失敗：'+ghErr(e),6000);el.disabled=false;el.textContent='發布'}
+    return}
+  if(a==='save'){ED.saving=true;paint();
+    try{const C=clone(ED.E);C.news=C.news.filter(n=>String(n.text||'').trim()||n.img);C.units=C.units.filter(u=>String(u.title||'').trim());C.links=C.links.filter(l=>(String(l.label||'').trim()||l.icon)&&String(l.url||'').trim());if(C.hero&&!C.hero.img)delete C.hero;
+      const files=await siteFiles(C),used=JSON.stringify(C);
+      for(const p of ED.ups)if(upl[p]&&used.includes('"'+p+'"'))files.push({path:''+p,b64:upl[p].split(',')[1]});
+      for(let t=0;t<2;t++){try{await commit(files,'腦迴迷走：編輯首頁');break}catch(e){if((e.status===409||e.status===422)&&!t)continue;throw e}}
+      clearTimeout(dT);SITE=C;ls.del('site-draft');ED=null;document.body.classList.remove('editing');$('bar')?.remove();renderHome();scrollTo(0,0);toast('已儲存！網站大約 1 分鐘後更新，這台裝置現在就看得到。',5000)}
+    catch(e){console.error(e);toast('儲存失敗：'+ghErr(e)+' 修改還暫存在這台裝置。',7000);ED.saving=false;paint()}return}
+  if(a==='kvm'){ED.kvm=el.dataset.v;rerender();return}
+  ED.undo.push(stateStr());
+  const L=ED.E[k];
+  if(a==='kvdel'){delete ED.E.hero}
+  if(a==='kvink'){const v=el.dataset.v;if(v==='auto')delete ED.E.hero.ink;else ED.E.hero.ink=v}
+  if(a==='kvreset'){const H=ED.E.hero;if(H)H[ED.kvm||'d']={x:.5,y:.5,z:1}}
+  if(a==='kvup'){const f=await pickFile();if(!f){ED.undo.pop();return}
+    try{toast('處理圖片中…',30000);const p=`img/kv-${stamp()}.jpg`,u=await shrink(f,2560,false,false,.88);
+      const im=await new Promise((ok,no)=>{const x=new Image();x.onload=()=>ok(x);x.onerror=no;x.src=u});
+      upl[p]=u;ED.ups.add(p);ED.E.hero={img:p,w:im.naturalWidth,h:im.naturalHeight,d:{x:.5,y:.5,z:1},m:{x:.5,y:.5,z:1}};toast('已加入，按「儲存」後才會上傳')}catch(e){ED.undo.pop();toast(e.message||'讀不到圖片',5000);return}}
+  if(a==='aimgdel'){delete ED.E.authorImg}
+  if(a==='aimg'){const f=await pickFile();if(!f){ED.undo.pop();return}
+    try{const p=`img/author-${stamp()}.jpg`;upl[p]=await shrink(f,400,false,true);ED.ups.add(p);ED.E.authorImg=p;toast('已加入，按「儲存」後才會上傳')}catch(e){ED.undo.pop();toast(e.message,5000);return}}
+  if(a==='pin'){L[i].pin=!L[i].pin;if(!L[i].pin)delete L[i].pin}
+  if(a==='nimgdel'){delete L[i].img}
+  if(a==='licondel'){delete L[i].icon}
+  if(a==='nimg'||a==='licon'){const f=await pickFile();if(!f){ED.undo.pop();return}
+    try{const ic=a==='licon',p=`img/${ic?'icon':'news'}-${stamp()}.${ic?'png':'jpg'}`;upl[p]=await shrink(f,ic?160:1600,ic);ED.ups.add(p);L[i][ic?'icon':'img']=p;toast('已加入，按「儲存」後才會上傳')}catch(e){ED.undo.pop();toast(e.message,5000);return}}
+  if(a==='add'){if(k==='news')L.unshift({id:stamp(),draft:true,date:'',text:'',url:''});else L.push(k==='units'?{id:stamp(),draft:true,title:'',desc:'',href:''}:{label:'',url:''});OPEN.add(k==='news'?L[0]:L[L.length-1])}
+  if(a==='tgl'){if(L[i].draft)delete L[i].draft;else L[i].draft=true;if(!L[i].id)L[i].id=stamp()}
+  if(a==='up'){[L[i-1],L[i]]=[L[i],L[i-1]]}
+  if(a==='down'){[L[i+1],L[i]]=[L[i],L[i+1]]}
+  if(a==='del'){if(Object.values(L[i]).some(v=>String(v).trim())&&!await ask('刪除這一項？','刪錯可以按下方的「復原」。','刪除')){ED.undo.pop();return}L.splice(i,1)}
+  rerender();saveDraft();paint();
+  if(a==='add'){const idx=k==='news'?0:L.length-1;const f=document.querySelector(`[data-f="${k}.${idx}.${k==='news'?'date':k==='units'?'title':'label'}"]`);f?.focus();f?.scrollIntoView({block:'center'})}
+}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z)z.classList.toggle('big')});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;e.preventDefault();if(b.disabled)return;
+  try{await act(b.dataset.act,b)}catch(err){console.error(err);toast('出錯了：'+err.message,6000)}});
+addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}});
+
+(async()=>{
+  const get=async u=>{const r=await fetch(u+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(u+' '+r.status);return r.json()};
+  try{await initAuth()}catch(e){}
+  try{SITE=await get('site.json')}catch(e){console.warn(e)}
+  // 登入的人改讀含草稿的加密完整版
+  if(auth.priv){try{const r=await fetch('site.admin.enc?t='+Date.now(),{cache:'no-store'});if(r.ok)SITE=JSON.parse(await decEnv(await r.json()))}catch(e){console.warn('admin site',e)}}
+  try{OC=await get('oc/data.json')}catch(e){console.warn(e)}
+  try{BK=await get('items/data.json')}catch(e){console.warn(e)}
+  paintPv();renderHome();
+})();
+}
+</script>
+<script>
+// 編輯時鎖住自動放大（輸入框用 15px，避免 iPhone 點輸入框就放大畫面）；離開編輯就恢復
+new MutationObserver(()=>{const m=document.querySelector('meta[name=viewport]');if(m)m.content='width=device-width, initial-scale=1'+(document.body.classList.contains('editing')?', maximum-scale=1':'')}).observe(document.body,{attributes:true,attributeFilter:['class']});
+</script>
+<!-- 選單：每次都讀最新的，避免瀏覽器留著舊版 -->
+<script>{const s=document.createElement('script');s.src='assets/menu.js?'+Date.now();s.dataset.menu='';s.dataset.home="";document.body.appendChild(s)}</script>
+</body>
+</html>

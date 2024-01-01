@@ -1,0 +1,766 @@
+{
+  "works": [
+    {
+      "id": "yunxing",
+      "name": "殞星之下",
+      "desc": "入境許可尚未通過，請洽相關人員詢問\n（滋 ──）",
+      "orgs": [
+        {
+          "id": "o6l53pg",
+          "name": "天象圖",
+          "color": "orange",
+          "logo": "img/logo-mx7r382bv1i.png",
+          "units": [
+            {
+              "id": "uc3r8na",
+              "name": "外勤防衛部",
+              "logo": ""
+            },
+            {
+              "id": "u15gdqs4",
+              "name": "監測部",
+              "logo": ""
+            },
+            {
+              "id": "u80g3qh",
+              "name": "資訊處理部",
+              "logo": ""
+            },
+            {
+              "id": "u1kuhk3y",
+              "name": "行政總務部",
+              "logo": ""
+            },
+            {
+              "id": "u11az5ux",
+              "name": "後勤裝備部",
+              "logo": ""
+            }
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "id": "r1ta452s",
+          "a": "zhou-xiaohan",
+          "b": "cmx7fph7itg6",
+          "label": "搭檔兼室友",
+          "ab": "龜毛、講求規矩、不懂笑話、刺眼的自信跟榮譽感。\n不過捉弄起來很有趣，而且會批准我的外出單，明明是個貴族但沒那麼討人厭。",
+          "ba": "猜不透在想什麼的狡猾狐狸，感覺一不注意就會消失不見。\n常常越矩，但很少把交辦事項搞砸。其實是個蠻優秀的人……？",
+          "love": true
+        }
+      ],
+      "groups": [],
+      "pics": [
+        {
+          "id": "p1jznawh",
+          "src": "img/zhou-xiaohan-01.jpg",
+          "thumb": "img/thumb/zhou-xiaohan-01.jpg",
+          "cap": "外勤服",
+          "who": [
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": "zhou-xiaohan"
+        },
+        {
+          "id": "p1k073hu",
+          "src": "img/zhou-xiaohan-02.jpg",
+          "thumb": "img/thumb/zhou-xiaohan-02.jpg",
+          "cap": "便服",
+          "who": [
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": "zhou-xiaohan"
+        },
+        {
+          "id": "p1k0qw37",
+          "src": "img/zhou-xiaohan-03.jpg",
+          "thumb": "img/thumb/zhou-xiaohan-03.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": "zhou-xiaohan"
+        },
+        {
+          "id": "p1k1aook",
+          "src": "img/zhou-xiaohan-04.jpg",
+          "thumb": "img/thumb/zhou-xiaohan-04.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": "zhou-xiaohan"
+        },
+        {
+          "id": "p1k1uh9x",
+          "src": "img/zhou-xiaohan-05.jpg",
+          "thumb": "img/thumb/zhou-xiaohan-05.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": "zhou-xiaohan"
+        },
+        {
+          "id": "p1k2e9va",
+          "src": "img/zhou-xiaohan-06.jpg",
+          "thumb": "img/thumb/zhou-xiaohan-06.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": "zhou-xiaohan"
+        },
+        {
+          "id": "p1a95s0l",
+          "src": "img/w-yunxing-mx7uvi5l06u.jpg",
+          "thumb": "img/thumb/w-yunxing-mx7uvi5l06u.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan",
+            "cmx7fph7itg6"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "p1cq9qs5",
+          "src": "img/w-yunxing-mx7uvi8duc2.jpg",
+          "thumb": "img/thumb/w-yunxing-mx7uvi8duc2.jpg",
+          "cap": "",
+          "who": [
+            "cmx7fph7itg6",
+            "zhou-xiaohan"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "p19tcia6",
+          "src": "img/w-yunxing-mx7uvia9180.jpg",
+          "thumb": "img/thumb/w-yunxing-mx7uvia9180.jpg",
+          "cap": "",
+          "who": [
+            "cmx7fph7itg6"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "piv2qz8",
+          "src": "img/w-yunxing-mx7uvqke1iq.jpg",
+          "thumb": "img/thumb/w-yunxing-mx7uvqke1iq.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan",
+            "cmx7fph7itg6"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "ppqxosn",
+          "src": "img/w-yunxing-mx7uvqnrw0o.jpg",
+          "thumb": "img/thumb/w-yunxing-mx7uvqnrw0o.jpg",
+          "cap": "",
+          "who": [
+            "zhou-xiaohan",
+            "cmx7fph7itg6"
+          ],
+          "names": [],
+          "by": null
+        }
+      ]
+    },
+    {
+      "id": "wmx7kgip3ijy",
+      "name": "梗與白枳",
+      "desc": "梗還有白枳、還有一群人的高中日常。",
+      "orgs": [
+        {
+          "id": "omx7vsguham4",
+          "name": "千松高中",
+          "color": "olive",
+          "logo": "",
+          "units": [
+            {
+              "id": "umx7vszi6vuy",
+              "name": "一年一班",
+              "logo": ""
+            }
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "id": "rmx7vy7rca6e",
+          "a": "cmx7khafnl23",
+          "b": "cmx7ki7qwxpt",
+          "label": "雙向暗戀",
+          "ab": "",
+          "ba": "",
+          "love": true
+        },
+        {
+          "id": "rmx956npu3ys",
+          "a": "cmx94xp9y503",
+          "b": "cmx9520gb9do",
+          "label": "鄰居兼青梅",
+          "ab": "",
+          "ba": "",
+          "love": true
+        },
+        {
+          "id": "rmx95cj7u2h0",
+          "a": "cmx7khafnl23",
+          "b": "cmx94xp9y503",
+          "label": "球友",
+          "ab": "",
+          "ba": ""
+        },
+        {
+          "id": "rmx95cwd031s",
+          "a": "cmx7ki7qwxpt",
+          "b": "cmx9520gb9do",
+          "label": "小動物們",
+          "ab": "",
+          "ba": ""
+        },
+        {
+          "id": "rmx95d60788e",
+          "a": "cmx7khafnl23",
+          "b": "cmx9520gb9do",
+          "label": "家政技能同好",
+          "ab": "",
+          "ba": ""
+        },
+        {
+          "id": "rmx95fnhs0ft",
+          "a": "cmx7ki7qwxpt",
+          "b": "cmx94xp9y503",
+          "label": "損友(?)",
+          "ab": "",
+          "ba": ""
+        }
+      ],
+      "groups": [
+        {
+          "id": "gmx95ajk1h7i",
+          "name": "課後自習組",
+          "desc": "被老師託付重任的方梗+國文快被當掉的白枳+蹭免費家教的兩人。\n放學後聚在一起寫作業的組合，以此為契機變好了好麻吉。",
+          "members": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt",
+            "cmx94xp9y503",
+            "cmx9520gb9do"
+          ]
+        }
+      ],
+      "pics": [
+        {
+          "id": "p1c2wfp8",
+          "src": "img/cmx7khafnl23-mx7os0apr3i.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7os0apr3i.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "p181p7o5",
+          "src": "img/cmx7khafnl23-mx7os0e6gtp.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7os0e6gtp.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "ph02d4y",
+          "src": "img/cmx7khafnl23-mx7osgeqe9v.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osgeqe9v.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "phg1unf",
+          "src": "img/cmx7khafnl23-mx7osggu4ng.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osggu4ng.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "p1h5zg0n",
+          "src": "img/cmx7khafnl23-mx7osgjily7.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osgjily7.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt",
+            "cmx94xp9y503",
+            "cmx9520gb9do"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "pmx953rup38g0",
+          "src": "img/w-wmx7kgip3ijy-mx953rup38g0.jpg",
+          "thumb": "img/thumb/w-wmx7kgip3ijy-mx953rup38g0.jpg",
+          "cap": "",
+          "who": [
+            "cmx94xp9y503",
+            "cmx9520gb9do"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "pmx953rvuf961",
+          "src": "img/w-wmx7kgip3ijy-mx953rvuf961.jpg",
+          "thumb": "img/thumb/w-wmx7kgip3ijy-mx953rvuf961.jpg",
+          "cap": "",
+          "who": [
+            "cmx94xp9y503",
+            "cmx9520gb9do"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "p1ig9d0q",
+          "src": "img/cmx7khafnl23-mx7osgl3m6n.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osgl3m6n.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "pmx953rwmvyn2",
+          "src": "img/w-wmx7kgip3ijy-mx953rwmvyn2.jpg",
+          "thumb": "img/thumb/w-wmx7kgip3ijy-mx953rwmvyn2.jpg",
+          "cap": "",
+          "who": [
+            "cmx7ki7qwxpt",
+            "cmx94xp9y503"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "pmx953rxqwh03",
+          "src": "img/w-wmx7kgip3ijy-mx953rxqwh03.jpg",
+          "thumb": "img/thumb/w-wmx7kgip3ijy-mx953rxqwh03.jpg",
+          "cap": "",
+          "who": [
+            "cmx7ki7qwxpt",
+            "cmx9520gb9do"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "pmx953rysrh84",
+          "src": "img/w-wmx7kgip3ijy-mx953rysrh84.jpg",
+          "thumb": "img/thumb/w-wmx7kgip3ijy-mx953rysrh84.jpg",
+          "cap": "",
+          "who": [
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": null
+        },
+        {
+          "id": "p1iggtcy",
+          "src": "img/cmx7khafnl23-mx7osq5e1w6.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osq5e1w6.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "p1drnaq9",
+          "src": "img/cmx7khafnl23-mx7osq7b6os.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osq7b6os.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "p17qzgvh",
+          "src": "img/cmx7khafnl23-mx7osuoj3ul.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7osuoj3ul.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "peaj5fe",
+          "src": "img/cmx7khafnl23-mx7ot0t9hcv.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7ot0t9hcv.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt",
+            "cmx94xp9y503",
+            "cmx9520gb9do"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        },
+        {
+          "id": "p1psmtzy",
+          "src": "img/cmx7khafnl23-mx7otnlflkq.jpg",
+          "thumb": "img/thumb/cmx7khafnl23-mx7otnlflkq.jpg",
+          "cap": "",
+          "who": [
+            "cmx7khafnl23",
+            "cmx7ki7qwxpt"
+          ],
+          "names": [],
+          "by": "cmx7khafnl23"
+        }
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "zhou-xiaohan",
+      "name": "周小涵",
+      "work": "yunxing",
+      "img": "img/zhou-xiaohan-av-mx7dzkrvd51.jpg",
+      "tagline": "實習外勤隊員，伊潔的搭檔。總是笑嘻嘻的狐狸。",
+      "updated": "2026-12-04",
+      "intro": "實習外勤人員，到處打雜的體力工\n\n表面開朗、跟誰都能聊，但很難真的親近\n隊上的麻煩人物，不服從權威\n時常在犯規的邊緣試探\n\n來歷與故鄉都不明，對魔法的知識與其他人相比略顯不足\n\n加入天象圖前流浪了一段時間\n因為偷竊罪被逮捕，同時暴露了非法移民的身份\n透過某些條件輾轉來到天象圖就職\n目前是假釋狀態，出入受到限制",
+      "blocks": [
+        {
+          "type": "fields",
+          "title": "基本資料",
+          "rows": [
+            [
+              "職務",
+              "保護外勤研究團隊、進行例行巡邏"
+            ],
+            [
+              "專長",
+              "跑酷、巡路、街頭會用到的生存技能（個人談）"
+            ],
+            [
+              "喜歡",
+              "新鮮事、做甜點（超級甜）、騎車兜風"
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "個性",
+          "items": [
+            "表面開朗、自來熟，總是笑嘻嘻",
+            "討厭麻煩、照興致做事，對新鮮事行動力超強，遇到壓力就想溜走",
+            "不信任權威，愛試探規矩的底線（壓線打卡、在管制區邊界亂晃）",
+            "很難信任別人，如果被過度試探會選擇直接消失"
+          ]
+        },
+        {
+          "type": "fields",
+          "title": "能力",
+          "rows": [
+            [
+              "體能",
+              "身手敏捷，擅長跑酷與長棍近身戰"
+            ],
+            [
+              "糖果炸彈",
+              "摸過的糖果能變成炸彈，彈指能機率性引爆"
+            ]
+          ]
+        }
+      ],
+      "aliases": [
+        "小涵"
+      ],
+      "orgs": [
+        "o6l53pg"
+      ],
+      "units": [
+        "uc3r8na"
+      ],
+      "picOrder": [
+        "p1jznawh",
+        "p1k073hu",
+        "p1k0qw37",
+        "p1k1aook",
+        "p1k1uh9x",
+        "p1k2e9va",
+        "p1a95s0l",
+        "p1cq9qs5",
+        "piv2qz8",
+        "ppqxosn"
+      ]
+    },
+    {
+      "id": "cmx7fph7itg6",
+      "name": "伊潔‧芙莫茲",
+      "aliases": [],
+      "work": "yunxing",
+      "tagline": "研究員，小涵的搭檔。一板一眼的努力家。",
+      "intro": "",
+      "img": "img/cmx7fph7itg6-av-mx7fs2invd3.jpg",
+      "blocks": [
+        {
+          "type": "fields",
+          "title": "基本資料",
+          "rows": [
+            [
+              "所屬",
+              ""
+            ],
+            [
+              "年齡",
+              ""
+            ],
+            [
+              "身高",
+              ""
+            ],
+            [
+              "生日",
+              ""
+            ],
+            [
+              "喜歡",
+              ""
+            ],
+            [
+              "討厭",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "外觀",
+          "items": []
+        },
+        {
+          "type": "list",
+          "title": "個性",
+          "items": []
+        }
+      ],
+      "updated": "2026-12-04",
+      "orgs": [
+        "o6l53pg"
+      ],
+      "units": [
+        "u15gdqs4"
+      ],
+      "picOrder": [
+        "p1a95s0l",
+        "p1cq9qs5",
+        "p19tcia6",
+        "piv2qz8",
+        "ppqxosn"
+      ]
+    },
+    {
+      "id": "cmx7khafnl23",
+      "name": "方梗",
+      "aliases": [],
+      "work": "wmx7kgip3ijy",
+      "tagline": "",
+      "intro": "",
+      "img": "img/cmx7khafnl23-av-mx7sl88xmc9.jpg",
+      "orgs": [
+        "omx7vsguham4"
+      ],
+      "units": [
+        "umx7vszi6vuy"
+      ],
+      "blocks": [
+        {
+          "type": "fields",
+          "title": "基本資料",
+          "rows": [
+            [
+              "學校",
+              "千松高中"
+            ],
+            [
+              "班級",
+              "一年級"
+            ],
+            [
+              "喜歡",
+              ""
+            ],
+            [
+              "討厭",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "個性",
+          "items": []
+        }
+      ],
+      "updated": "2026-12-04",
+      "picOrder": [
+        "p1c2wfp8",
+        "p181p7o5",
+        "ph02d4y",
+        "phg1unf",
+        "p1h5zg0n",
+        "p1ig9d0q",
+        "p1iggtcy",
+        "p1drnaq9",
+        "p17qzgvh",
+        "peaj5fe",
+        "p1psmtzy"
+      ]
+    },
+    {
+      "id": "cmx7ki7qwxpt",
+      "name": "白枳",
+      "aliases": [],
+      "work": "wmx7kgip3ijy",
+      "tagline": "",
+      "intro": "",
+      "img": "img/cmx7ki7qwxpt-av-mx951llfn66.jpg",
+      "orgs": [
+        "omx7vsguham4"
+      ],
+      "units": [
+        "umx7vszi6vuy"
+      ],
+      "blocks": [
+        {
+          "type": "fields",
+          "title": "基本資料",
+          "rows": [
+            [
+              "所屬",
+              ""
+            ],
+            [
+              "年齡",
+              ""
+            ],
+            [
+              "身高",
+              ""
+            ],
+            [
+              "生日",
+              ""
+            ],
+            [
+              "喜歡",
+              ""
+            ],
+            [
+              "討厭",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "list",
+          "title": "個性",
+          "items": []
+        }
+      ],
+      "updated": "2026-12-04",
+      "picOrder": [
+        "p1c2wfp8",
+        "p181p7o5",
+        "p1ig9d0q",
+        "ph02d4y",
+        "phg1unf",
+        "p1h5zg0n",
+        "p1iggtcy",
+        "p1drnaq9",
+        "p17qzgvh",
+        "peaj5fe",
+        "p1psmtzy"
+      ]
+    },
+    {
+      "id": "cmx94xp9y503",
+      "name": "方椋牧",
+      "aliases": [],
+      "work": "wmx7kgip3ijy",
+      "tagline": "",
+      "intro": "",
+      "img": "img/cmx94xp9y503-av-mx95074q03e.jpg",
+      "picOrder": [],
+      "orgs": [
+        "omx7vsguham4"
+      ],
+      "units": [
+        "umx7vszi6vuy"
+      ],
+      "blocks": [],
+      "updated": "2026-12-04"
+    },
+    {
+      "id": "cmx9520gb9do",
+      "name": "陸槿",
+      "aliases": [],
+      "work": "wmx7kgip3ijy",
+      "tagline": "",
+      "intro": "",
+      "img": "img/cmx9520gb9do-av-mx952j37woa.jpg",
+      "picOrder": [],
+      "orgs": [
+        "omx7vsguham4"
+      ],
+      "units": [
+        "umx7vszi6vuy"
+      ],
+      "blocks": [],
+      "updated": "2026-12-04"
+    }
+  ]
+}

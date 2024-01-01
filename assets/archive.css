@@ -1,0 +1,115 @@
+/* 腦迴迷走：共用樣式（檔案夾／資料卷宗風格）
+   基色：米白紙張＋灰色檔案夾；輔色：橘黃 #F8982F */
+:root{color-scheme:light;
+  --bg:#F2EFE8;--paper:#FBFAF6;--folder:#E3DFD5;--folder2:#D6D2C7;--ink:#2B2A27;--mute:#76736B;--line:#D3CFC5;--gray:#8E8B84;
+  --acc:#F8982F;--acc-ink:#2B2A27;--acc-soft:#FCE6CB;--warn:#B4533F;--field:#FFFFFF;--stage:#E9E6DE;--shadow:rgba(60,50,30,.08)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button,input,textarea,select{font:inherit}
+a{color:inherit}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+.mono,.lab{font-family:"Noto Sans TC","PingFang TC",sans-serif}
+.lab{font-size:12px;letter-spacing:.04em;color:var(--mute);line-height:1.4}
+.lab b{color:var(--ink);font-weight:500}
+
+/* 頂部列 */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1120px;margin:0 auto;padding:14px 16px 4px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-width:0}
+.brand b{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;white-space:nowrap}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .logo{display:block;height:105px;width:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:6px 16px 56px}
+.wrap.narrow{max-width:760px}
+body.editing .wrap{padding-bottom:110px}
+
+/* 管理員列（便利貼） */
+.adm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 6px;padding:10px 12px;background:var(--acc-soft);border-left:4px solid var(--acc);border-radius:4px 10px 10px 4px;font-size:13px}
+.adm .lab{flex:1;color:var(--ink);white-space:nowrap}
+.adm .pill{min-height:38px;background:var(--paper);border-color:transparent}
+@media(max-width:520px){.adm .lab{flex-basis:100%}}
+#pv{position:fixed;right:12px;left:auto;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:none;justify-content:center;align-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:700 18px/1 sans-serif;box-shadow:0 2px 10px var(--shadow);cursor:pointer;opacity:.85}
+#pv:hover{opacity:1}
+
+/* 檔案夾（含頁籤） */
+.folder{position:relative;margin-top:30px;background:var(--folder);border-radius:0 14px 14px 14px;padding:16px}
+.folder>.tab{position:absolute;left:0;top:-28px;height:30px;min-width:84px;max-width:70%;padding:6px 16px 0;background:var(--folder);border-radius:10px 14px 0 0;
+  font:500 12px/1.6 "Noto Sans TC","PingFang TC",sans-serif;letter-spacing:.04em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:16px;box-shadow:0 1px 0 var(--line),0 10px 24px -14px var(--shadow)}
+.sheet+.sheet{margin-top:12px}
+
+/* 照片＋迴紋針 */
+.photo{position:relative;background:var(--paper);padding:6px 6px 6px;border:1px solid var(--line);box-shadow:0 8px 18px -10px var(--shadow);transform:rotate(-1.2deg)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--stage)}
+.photo .ph{display:grid;place-items:center;width:100%;height:100%;background:var(--stage);color:var(--gray);font:900 32px "Noto Serif TC",serif}
+.photo::after{content:"";position:absolute;top:-14px;right:16px;width:14px;height:38px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 38'%3E%3Cpath d='M4 12V5a3 3 0 0 1 6 0v24a5 5 0 0 1-10 0V9' fill='none' stroke='%238E8B84' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat}
+
+/* 印章式標籤 */
+.stamps{display:flex;flex-wrap:wrap;gap:6px}
+.stamp{display:inline-block;padding:1px 8px;border:1px solid var(--gray);border-radius:3px;font-size:12px;color:var(--mute);white-space:nowrap}
+.hl{background:linear-gradient(transparent 55%,var(--acc-soft) 55%);padding:0 2px}
+
+/* 按鈕 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{border-style:dashed;border-color:var(--gray);color:var(--mute);font-weight:400}
+
+.oops{margin:12px 0;padding:12px 14px;border:1px solid var(--warn);border-radius:6px;color:var(--warn);background:var(--paper);font-size:14px;white-space:pre-wrap;word-break:break-word}
+.empty{padding:24px 8px;text-align:center;color:var(--mute);font-size:14px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* 編輯器 */
+.ed{display:grid;gap:14px;max-width:760px}
+.ed .sheet{padding:14px}
+.ed h3{margin:0 0 6px;font:700 17px "Noto Serif TC",serif}
+.ehead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ehead .ti{flex:1;font:700 17px "Noto Serif TC",serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink)}
+.ehead .ty{flex:none}
+.f{display:block;margin-top:10px}
+.f:first-child{margin-top:0}
+.f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:3px;line-height:1.45}
+.f>span b{color:var(--ink);font-weight:700}
+.in,.ta,.sel{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--field);color:var(--ink);font-size:16px;line-height:1.6}
+.ta{min-height:44px;resize:none;overflow:hidden}
+/* 編輯框的字級、行高、寬度跟正式頁面一致，斷行位置才會接近實際顯示 */
+.ed .ta,.ed .in{font-size:15px;line-height:1.75}
+.ed .ta{padding:8px 16px}
+.in:focus,.ta:focus,.sel:focus,.ehead .ti:focus,.search:focus{outline:2px solid var(--acc);outline-offset:1px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.ib{min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--folder);color:var(--ink);font-size:15px;cursor:pointer;white-space:nowrap}
+.ib:disabled{opacity:.4}
+.ib.del{color:var(--warn);border-color:var(--warn);background:transparent}
+.add{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:10px;border:1px dashed var(--gray);border-radius:6px;background:transparent;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+.add.solid{border:0;background:var(--acc);color:var(--acc-ink)}
+.it,.pp,.gi{border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px;background:var(--bg)}
+.note{font-size:13px;color:var(--mute);margin:0 0 6px}
+.tokc{border-left:4px solid var(--acc)}
+.tokc ol{margin:6px 0 0;padding-left:1.3em;font-size:14px}
+.tokc a{color:var(--ink);text-decoration-color:var(--acc);text-decoration-thickness:2px}
+.danger{display:block;width:100%;min-height:48px;border:1px solid var(--warn);border-radius:6px;background:transparent;color:var(--warn);font-size:15px;font-weight:700;cursor:pointer}
+.savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.savebar .in2{max-width:1120px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.savebar .st{flex:1;font-size:12px;color:var(--mute);line-height:1.4}
+.savebar button{min-height:48px;padding:0 14px;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bcancel{border:1px solid var(--line);background:var(--folder);color:var(--ink)}
+.bundo{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:400!important}
+.bsave{border:0;background:var(--acc);color:var(--acc-ink);min-width:88px}
+.bsave:disabled,.bundo:disabled{opacity:.5}
+@media(max-width:400px){.savebar .st{display:none}}
+
+/* 對話框、提示 */
+#dlg{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(30,28,24,.5);z-index:30;padding:16px}
+#dlg .box{width:100%;max-width:420px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:18px 16px 14px}
+#dlg h3{margin:0 0 6px;font:700 18px "Noto Serif TC",serif}
+#dlg p{margin:0;color:var(--mute);font-size:14px;white-space:pre-line}
+#dlg .row{display:flex;gap:10px;margin-top:16px}
+#dlg .row button{flex:1;min-height:48px;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer}
+#dlgNo{border:1px solid var(--line);background:var(--folder);color:var(--ink)}
+#dlgYes{border:0;background:var(--acc);color:var(--acc-ink)}
+#dlgYes.warn{background:var(--warn);color:#fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:31;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:8px;background:#2B2A27;color:#F2EFE8;font-size:14px;display:none;box-shadow:0 4px 18px rgba(0,0,0,.2)}
+body.editing #toast{bottom:96px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
