@@ -1,0 +1,17 @@
+.wfcs .cf{touch-action:pan-y}.wfcs .cf img{pointer-events:none;-webkit-user-drag:none}
+html.paper .wfcs .cf{cursor:grab;user-select:none;-webkit-user-select:none}html.paper .wfcs .cf:hover{translate:0 0}
+html.paper .wfcs .cf.held{cursor:grabbing;z-index:20;transition:none;box-shadow:0 16px 24px -16px rgba(60,50,30,.3)}
+html.paper .hero .photo{transform-origin:calc(100% - 23px) -6px}
+html.paper .noclip::after{opacity:0}
+html.paper .clipin::after{animation:clipin .4s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes clipin{from{opacity:0;translate:0 -8px}}
+html.paper .wflk a{transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+html.paper .wflk a.nou{background-size:0 4px}
+html.paper .rpbox{translate:0 18px;transition:translate .32s cubic-bezier(.2,.7,.2,1)}html.paper .rpanel.on .rpbox{translate:0 0}
+.idc{touch-action:pan-y}.idc img{pointer-events:none;-webkit-user-drag:none}
+html.paper .idc{cursor:grab;user-select:none;-webkit-user-select:none}html.paper .idc:hover{transform:none}
+html.paper .idc.held{cursor:grabbing;z-index:20;transition:none;box-shadow:0 16px 24px -16px rgba(60,50,30,.22)}
+html.paper .ob .anim,html.paper .idc.anim .photo img,html.paper .idc.anim b{animation:none}
+html.paper .idc .photo,html.paper .bkcov,html.paper .author .photo{transform-origin:calc(100% - 23px) -6px}
+html.paper .oblk .big,html.paper .bkall b{transition:background-size .5s cubic-bezier(.2,.8,.2,1)}
+html.paper .oblk .big.nou,html.paper .bkall b.nou{background-size:0 4px}
